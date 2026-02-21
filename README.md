@@ -31,6 +31,37 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Quick Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/foxsys1/Portofolio)
+
+### Manual Deployment Steps
+
+1. **Create a Vercel account** at [vercel.com](https://vercel.com) if you don't have one.
+
+2. **Install the Vercel CLI** (optional):
+   ```bash
+   npm install -g vercel
+   ```
+
+3. **Deploy via CLI**:
+   ```bash
+   vercel
+   ```
+   Follow the prompts — Vercel will auto-detect this as a Next.js project.
+
+4. **Deploy via Vercel Dashboard**:
+   - Go to [vercel.com/new](https://vercel.com/new)
+   - Import your GitHub repository (`foxsys1/Portofolio`)
+   - Vercel auto-detects the Next.js framework. The following settings are pre-configured in `vercel.json` but can be confirmed in the dashboard:
+     | Setting | Value |
+     |---|---|
+     | **Framework Preset** | Next.js |
+     | **Build Command** | `npm run build` |
+     | **Install Command** | `npm install` |
+     | **Output Directory** | `.next` |
+   - Click **Deploy**.
+
+5. **Environment Variables**: If your project uses any environment variables (e.g., API keys), add them under **Project Settings → Environment Variables** in the Vercel dashboard before deploying.
+
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
