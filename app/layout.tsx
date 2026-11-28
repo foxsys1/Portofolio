@@ -1,62 +1,60 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, Archivo, DM_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const display = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const mono = Geist_Mono({
+const text = Archivo({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-text",
   display: "swap",
 });
 
-const title = "Yazid Ata, machine learning on tabular data";
-const description =
-  "Information Engineering student at Universitas Gadjah Mada. Three tabular machine learning projects with published hold-out numbers, plus the notes on what those numbers changed.";
+const mono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portofolio-blue-rho-28.vercel.app"),
-  title,
-  description,
-  authors: [{ name: "Muhammad Arifudin Yazid Ata" }],
+  title: "Yazid Ata, machine learning on tabular data",
+  description:
+    "Three tabular machine learning projects with hold-out numbers, printed as plates. Chess move prediction on a dataset I built, Ames housing, and Titanic.",
+  authors: [{ name: "Yazid Ata", url: "https://github.com/foxsys1" }],
   openGraph: {
-    title,
-    description,
+    title: "Yazid Ata, machine learning on tabular data",
+    description:
+      "Three tabular projects, hold-out numbers, and the figures that produced them.",
+    url: "https://portofolio-blue-rho-28.vercel.app",
     siteName: "Yazid Ata",
-    locale: "en_US",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+    locale: "en_GB",
     type: "profile",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Yazid Ata, machine learning on tabular data" }],
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
+    title: "Yazid Ata, machine learning on tabular data",
+    description: "Three tabular projects, hold-out numbers, and the figures behind them.",
     images: ["/og.png"],
   },
-  icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-  },
+  icons: { icon: "/favicon.svg" },
 };
 
-export const viewport: import("next").Viewport = {
-  themeColor: "#fdfdfd",
-  colorScheme: "light",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const fontClasses = `${inter.variable} ${mono.variable}`;
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={fontClasses}>
-      <body>{children}</body>
+    <html lang="en">
+      <body className={`${display.variable} ${text.variable} ${mono.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }

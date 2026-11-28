@@ -11,11 +11,11 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "public", "figs")
 
-INK = "#14130f"
-MUTED = "#666666"
-RULE = "#e2e2e2"
-ACCENT = "#0303bb"
-PAPER = "#fdfdfd"
+INK = "#14110F"
+MUTED = "#6F6553"
+RULE = "#D9CFBA"
+ACCENT = "#F2401F"
+PAPER = "#FBF7EC"
 FONT = "Helvetica Neue, Arial, Helvetica, sans-serif"
 
 # --- measured values -------------------------------------------------------
