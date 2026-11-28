@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio
 
-## Getting Started
+Personal site of Muhammad Arifudin Yazid Ata — frontend engineer in Yogyakarta.
 
-First, run the development server:
+Typographic, single-accent, no-imagery layout: a serif display face for voice, a
+sans for prose, and a mono for labels and metadata. Light paper background, one
+rust accent, hairline rules instead of cards, and zero gradients, shadows or
+blur.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+- Next.js 16 (App Router, Turbopack), React 19
+- TypeScript, strict
+- Tailwind CSS 4 — design tokens live in `@theme` inside `app/globals.css`
+- `next/font/google`: Newsreader (display), Geist (body), Geist Mono (labels)
+- No component library, no client-side JS except the mobile nav toggle
+
+## Design tokens
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-paper` | `#f7f5ef` | page background |
+| `--color-paper-2` | `#efebe0` | reserved for tinted surfaces |
+| `--color-ink` | `#17160f` | headings, body |
+| `--color-ink-2` | `#45433b` | secondary prose |
+| `--color-ink-3` | `#57544a` | labels, metadata (6.9:1 on paper) |
+| `--color-rule` | `#ddd8c9` | hairlines |
+| `--color-accent` | `#a63615` | links, emphasis, section index |
+
+Two custom utilities: `label` (11px mono, uppercase, 0.14em tracking) and
+`measure` (34rem). Everything else is Tailwind utilities with explicit values —
+no floating type scale, no per-component colour strings.
+
+## Structure
+
+```
+app/
+  layout.tsx        fonts, metadata, <body> theme
+  page.tsx          composes the six sections
+  globals.css       @theme tokens, base styles, custom utilities
+components/
+  Section.tsx       shared 12-column shell: index + label + sticky title, content right
+  Navbar.tsx        sticky hairline header
+  Hero.tsx          display headline + facts <dl>
+  About.tsx         02 — bio, education
+  Skills.tsx        03 — grouped tooling, no percentage bars
+  Experience.tsx    04 — timeline
+  Projects.tsx      05 — real repositories, grouped by year
+  Contact.tsx       06 — email, links, location
+  Footer.tsx        colophon
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build && npx next start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content rule
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Every project listed in `components/Projects.tsx` points at a real repository
+under [github.com/foxsys1](https://github.com/foxsys1?tab=repositories). Copy
+describes what the code actually does — no invented metrics, no skill
+percentages, no claimed features that are not in the repo.
