@@ -1,179 +1,144 @@
-const projects = [
+import Section from "./Section";
+
+type Project = {
+  name: string;
+  slug: string;
+  year: string;
+  description: string;
+  stack: string[];
+  href: string;
+};
+
+const projects: Project[] = [
   {
-    title: "E-Commerce Web App",
-    subtitle: "GDGOC Frontend Study Case",
+    name: "KosCheck",
+    slug: "hackathon-frontend",
+    year: "2026",
     description:
-      "A full-featured e-commerce frontend built as a study case for the Google Developer Groups on Campus (GDGOC) UGM Hacker Frontend Team. Includes product listing, shopping cart, wishlist, blog section, and responsive navigation — all built with Next.js 14 App Router, React, and TypeScript.",
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Context API"],
-    github: "https://github.com/foxsys1/study-case-gdgoc",
-    color: "from-cyan-500/20 to-blue-500/20",
-    borderColor: "border-cyan-500/20 hover:border-cyan-500/50",
-    badgeColor: "bg-cyan-500/10 text-cyan-400",
-    features: ["Shopping Cart", "Wishlist", "Blog", "Responsive"],
-    icon: "🛒",
+      "Rental-fraud screening for boarding-house listings. A guided assessment scores a listing's risk before anyone pays a deposit — built at the GDGOC UGM hackathon.",
+    stack: ["Flutter", "Dart"],
+    href: "https://github.com/foxsys1/hackathon-frontend",
   },
   {
-    title: "KPU KMTETI Website",
-    subtitle: "Head of Frontend Division – UGM",
+    name: "Chess analysis",
+    slug: "chess_analysis",
+    year: "2026",
     description:
-      "Designed and developed the header and landing UI for the official KPU (Komisi Pemilihan Umum) website of KMTETI – the student association at DTETI UGM. Led the frontend team, implemented the layout with clean HTML/CSS, and integrated a custom abstract gradient visual identity.",
-    tech: ["HTML", "CSS", "UI Design", "Team Lead"],
-    github: "https://github.com/foxsys1/mockup-website",
-    color: "from-indigo-500/20 to-purple-500/20",
-    borderColor: "border-indigo-500/20 hover:border-indigo-500/50",
-    badgeColor: "bg-indigo-500/10 text-indigo-400",
-    features: ["Custom Design", "Responsive Layout", "Team Project"],
-    icon: "🗳️",
+      "My own dataset out of Lichess games: parsing PGN exports, engineering features from the position stream, then modelling on top of it.",
+    stack: ["Python", "pandas", "CatBoost"],
+    href: "https://github.com/foxsys1/chess_analysis",
   },
   {
-    title: "Catatan Belanja",
-    subtitle: "Next.js Shopping Notes App",
+    name: "GDGOC UGM API",
+    slug: "gdgoc-ugm-api",
+    year: "2026",
     description:
-      "A lightweight shopping notes (grocery list) application built to explore and experiment with Next.js features. Demonstrates state management, component architecture, and CRUD-style interactions within a Next.js app. A hands-on learning project for mastering the framework.",
-    tech: ["Next.js", "React", "JavaScript"],
-    github: "https://github.com/foxsys1/catatan-belanja",
-    color: "from-green-500/20 to-teal-500/20",
-    borderColor: "border-green-500/20 hover:border-green-500/50",
-    badgeColor: "bg-green-500/10 text-green-400",
-    features: ["CRUD", "State Management", "Next.js App Router"],
-    icon: "📝",
+      "Content API for the GDGOC UGM chapter — one typed route handler per content type, so the chapter's copy lives in data instead of inside components.",
+    stack: ["TypeScript", "Next.js"],
+    href: "https://github.com/foxsys1/gdgoc-ugm-api",
   },
   {
-    title: "Web Development Training",
-    subtitle: "DTETI UGM – Pelatihan Ganjil",
+    name: "Ames housing",
+    slug: "ames_housing_dataset",
+    year: "2026",
     description:
-      "Project developed during the official Web Development & Data Science training program organized by DTETI UGM. Applied concepts from the curriculum including React components, routing, and styling with Tailwind CSS, building a structured multi-page Next.js application.",
-    tech: ["Next.js", "React", "JavaScript", "Tailwind CSS"],
-    github: "https://github.com/foxsys1/pelatihan1-ganjil",
-    color: "from-yellow-500/20 to-orange-500/20",
-    borderColor: "border-yellow-500/20 hover:border-yellow-500/50",
-    badgeColor: "bg-yellow-500/10 text-yellow-400",
-    features: ["Training Project", "Multi-page", "DTETI UGM"],
-    icon: "🎓",
+      "Kaggle's Ames housing set, worked feature by feature. Less about the leaderboard, more about what a validation split is actually telling you.",
+    stack: ["Python", "scikit-learn", "Jupyter"],
+    href: "https://github.com/foxsys1/ames_housing_dataset",
   },
   {
-    title: "C++ Distance Calculator",
-    subtitle: "Object-Oriented C++ Program",
+    name: "Titanic",
+    slug: "titanic_dataset",
+    year: "2026",
     description:
-      "A C++ program that calculates the Euclidean distance between two points in 2D space. Demonstrates solid understanding of object-oriented programming, mathematical functions, and clean C++ syntax. Part of a series of programming assignments focused on C++ proficiency.",
-    tech: ["C++", "OOP", "Mathematics"],
-    github: "https://github.com/foxsys1/SOURCE_CODE_CPP",
-    color: "from-purple-500/20 to-pink-500/20",
-    borderColor: "border-purple-500/20 hover:border-purple-500/50",
-    badgeColor: "bg-purple-500/10 text-purple-400",
-    features: ["C++", "OOP", "Algorithms"],
-    icon: "📐",
+      "Six submitted variants of the Titanic problem, each one an exercise in finding the leak rather than the trick.",
+    stack: ["Python", "scikit-learn", "Jupyter"],
+    href: "https://github.com/foxsys1/titanic_dataset",
   },
   {
-    title: "C++ Programming Assignments",
-    subtitle: "Tarvos TLS25 – DTETI UGM",
+    name: "GDGOC study case",
+    slug: "study-case-gdgoc",
+    year: "2025",
     description:
-      "A collection of C++ programming assignments and exercises completed as part of the TLS (Tarvos Learning Series) 25 curriculum at DTETI UGM. Covers fundamental programming concepts, algorithms, and data structures implemented in modern C++.",
-    tech: ["C++", "Algorithms", "Data Structures"],
-    github: "https://github.com/foxsys1/Program-CPP-Muhammad-Arifudin-Yazid-Ata_Tarvos_TLS25",
-    color: "from-rose-500/20 to-red-500/20",
-    borderColor: "border-rose-500/20 hover:border-rose-500/50",
-    badgeColor: "bg-rose-500/10 text-rose-400",
-    features: ["Algorithms", "TLS25", "DTETI UGM"],
-    icon: "⚙️",
+      "E-commerce frontend study case: catalogue, cart and checkout state held in React context, with the layout built on Tailwind and server components.",
+    stack: ["Next.js", "TypeScript", "Tailwind"],
+    href: "https://github.com/foxsys1/study-case-gdgoc",
   },
 ];
 
+const years = [...new Set(projects.map((project) => project.year))];
+
 export default function Projects() {
+  let counter = 0;
+
   return (
-    <section id="projects" className="py-20 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-500/3 to-transparent pointer-events-none" />
+    <Section id="work" index="05" label="Selected work" title="Work">
+      <p className="max-w-[46ch] text-[17px] leading-[1.62] text-ink-2">
+        Most of these are public repositories rather than live sites. Open the
+        source if you want to see how something was built.
+      </p>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        {/* Section header */}
-        <div className="text-center mb-14">
-          <p className="text-cyan-400 text-sm font-semibold tracking-widest uppercase mb-2">
-            My Work
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Projects</h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full mx-auto mb-4" />
-          <p className="text-slate-400 max-w-xl mx-auto">
-            A collection of real projects from my GitHub repositories, ranging from
-            full-stack web apps to security tools and algorithmic programs.
-          </p>
-        </div>
+      {years.map((year) => (
+        <section key={year} aria-label={`Projects from ${year}`} className="mt-10">
+          <h3 className="label flex items-baseline gap-3 border-b border-rule pb-2 text-ink">
+            {year}
+          </h3>
+          <ol>
+            {projects
+              .filter((project) => project.year === year)
+              .map((project) => {
+                counter += 1;
+                return (
+                  <li key={project.slug} className="border-b border-rule">
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.name} — ${project.slug} on GitHub`}
+                      className="group grid grid-cols-[1.75rem_1fr] gap-x-4 py-6 sm:grid-cols-[2rem_1fr]"
+                    >
+                      <span className="label tabular-nums pt-2">
+                        {String(counter).padStart(2, "0")}
+                      </span>
 
-        {/* Projects grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, idx) => (
-            <div
-              key={idx}
-              className={`glass rounded-2xl p-6 border ${project.borderColor} transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl group flex flex-col`}
-            >
-              {/* Header */}
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <div className={`inline-block text-2xl mb-2`}>{project.icon}</div>
-                  <h3 className="text-white font-semibold text-lg leading-snug group-hover:text-cyan-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-slate-500 text-sm mt-0.5">{project.subtitle}</p>
-                </div>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-500 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/5 flex-shrink-0"
-                  aria-label="View on GitHub"
-                >
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                </a>
-              </div>
+                      <div>
+                        <h4 className="flex items-baseline gap-2 font-serif text-[25px] font-normal leading-[1.15] tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
+                          {project.name}
+                          <span
+                            aria-hidden="true"
+                            className="text-[14px] text-ink-3 transition-all duration-150 group-hover:-translate-y-0.5 group-hover:text-accent"
+                          >
+                            ↗
+                          </span>
+                        </h4>
+                        <p className="mt-2 max-w-[46ch] text-[15px] leading-[1.6] text-ink-2">
+                          {project.description}
+                        </p>
+                        <p className="mt-3 font-mono text-[12px] leading-[1.5] tracking-[0.03em] text-ink-3">
+                          {project.slug} · {project.stack.join(" · ")}
+                        </p>
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
+          </ol>
+        </section>
+      ))}
 
-              {/* Description */}
-              <p className="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
-                {project.description}
-              </p>
-
-              {/* Feature badges */}
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {project.features.map((feature) => (
-                  <span
-                    key={feature}
-                    className={`px-2 py-0.5 rounded-full text-xs font-medium ${project.badgeColor}`}
-                  >
-                    {feature}
-                  </span>
-                ))}
-              </div>
-
-              {/* Tech stack */}
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/5">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded-md bg-white/5 text-slate-400 text-xs"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* GitHub CTA */}
-        <div className="text-center mt-12">
-          <a
-            href="https://github.com/foxsys1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 text-white font-medium hover:bg-white/5 hover:border-white/20 transition-all duration-200"
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-            View all repositories on GitHub
-          </a>
-        </div>
-      </div>
-    </section>
+      <p className="mt-8 text-[15px] leading-[1.6] text-ink-2">
+        Everything else — coursework, older experiments, the C++ assignments — is
+        on{" "}
+        <a
+          href="https://github.com/foxsys1?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-ink underline decoration-rule decoration-1 underline-offset-[6px] transition-colors duration-150 hover:decoration-accent"
+        >
+          GitHub
+        </a>
+        .
+      </p>
+    </Section>
   );
 }
