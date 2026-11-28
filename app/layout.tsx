@@ -1,39 +1,50 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const mono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
   display: "swap",
 });
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-  display: "swap",
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-});
+const title = "Yazid Ata, machine learning on tabular data";
+const description =
+  "Information Engineering student at Universitas Gadjah Mada. Three tabular machine learning projects with published hold-out numbers, plus the notes on what those numbers changed.";
 
 export const metadata: Metadata = {
-  title: "Muhammad Arifudin Yazid Ata — Frontend Engineer",
-  description:
-    "Frontend engineer in Yogyakarta. Next.js, TypeScript and Flutter, with a security habit of testing what I build.",
+  metadataBase: new URL("https://portofolio-blue-rho-28.vercel.app"),
+  title,
+  description,
+  authors: [{ name: "Muhammad Arifudin Yazid Ata" }],
   openGraph: {
-    title: "Muhammad Arifudin Yazid Ata — Frontend Engineer",
-    description:
-      "Frontend engineer in Yogyakarta. Next.js, TypeScript and Flutter, with a security habit of testing what I build.",
+    title,
+    description,
     siteName: "Yazid Ata",
     locale: "en_US",
-    type: "website",
+    type: "profile",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Yazid Ata, machine learning on tabular data" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
+  },
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  },
+};
+
+export const viewport: import("next").Viewport = {
+  themeColor: "#fdfdfd",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -41,12 +52,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const fontClasses = `${inter.variable} ${mono.variable}`;
+
   return (
-    <html
-      lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${newsreader.variable}`}
-    >
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" className={fontClasses}>
+      <body>{children}</body>
     </html>
   );
 }

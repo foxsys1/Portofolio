@@ -1,60 +1,85 @@
-import Section from "./Section";
-
 const experience = [
   {
-    period: "2025 — now",
+    when: "2025 to now",
     role: "Member, Frontend Division",
     org: "FindIT! UGM",
-    note: "Competition and participant-facing web for UGM's largest student IT event. React and Next.js, working against a shared design system.",
+    note: "Competition and participant-facing web for UGM's largest student IT event, built against a shared design system.",
   },
   {
-    period: "2025 — now",
+    when: "2025 to now",
     role: "Hacker Frontend Team",
     org: "Google Developer Groups on Campus UGM",
-    note: "Hackathon team. Built KosCheck, a rental-fraud risk tool for the chapter hackathon, and an e-commerce study case in Next.js.",
+    note: "Built KosCheck, a rental-fraud risk tool, at the chapter hackathon, plus an e-commerce study case in Next.js.",
   },
   {
-    period: "2025",
+    when: "2025",
     role: "Head of Frontend Division",
     org: "KPU KMTETI, UGM",
-    note: "Led the frontend team for the student association's election site: design through deployment, plus reviewing everything that shipped.",
+    note: "Led the frontend team for the student association election site, from design through deployment and review.",
   },
   {
-    period: "2025",
-    role: "Web Development & Data Science Training",
-    org: "DTETI UGM — Pelatihan Ganjil",
-    note: "Departmental intensive covering modern JavaScript frameworks, data processing, and full-stack fundamentals.",
+    when: "2025",
+    role: "Web Development and Data Science Training",
+    org: "DTETI UGM, Pelatihan Ganjil",
+    note: "Departmental intensive covering modern JavaScript frameworks, data processing and full-stack fundamentals.",
   },
   {
-    period: "2022 — 2023",
+    when: "2022 to 2023",
     role: "Event Organizer",
     org: "Pentas Tunggal, SMA Negeri 2 Yogyakarta",
-    note: "Ran planning and cross-team coordination for a school-wide arts event with several hundred attendees.",
+    note: "Planning and cross-team coordination for a school-wide arts event with several hundred attendees.",
+  },
+];
+
+const education = [
+  {
+    when: "2025 to now",
+    role: "Universitas Gadjah Mada",
+    org: "Information Engineering, DTETI",
+    note: "Coursework in software engineering, computer networks and data.",
+  },
+  {
+    when: "2022 to 2025",
+    role: "SMA Negeri 2 Yogyakarta",
+    org: "Natural Sciences",
+    note: "Event organizer for Pentas Tunggal, the school's arts showcase.",
   },
 ];
 
 export default function Experience() {
   return (
-    <Section id="experience" index="04" label="Experience" title="Where I've been">
-      <ol className="border-t border-rule">
+    <>
+      <h2 className="head" id="experience">
+        Experience <span className="count">2022 to now</span>
+      </h2>
+      <div className="rows">
         {experience.map((item) => (
-          <li
-            key={`${item.role}-${item.org}`}
-            className="grid grid-cols-1 gap-x-6 gap-y-2 border-b border-rule py-6 sm:grid-cols-[6.5rem_1fr]"
-          >
-            <span className="label tabular-nums pt-1">{item.period}</span>
-            <div>
-              <p className="text-[16px] leading-[1.4] font-medium text-ink">
-                {item.role}
-              </p>
-              <p className="text-[15px] leading-[1.5] text-ink-3">{item.org}</p>
-              <p className="mt-2 max-w-[46ch] text-pretty text-[15px] leading-[1.6] text-ink-2">
-                {item.note}
-              </p>
+          <div className="row" key={`${item.role}-${item.org}`}>
+            <div className="when">{item.when}</div>
+            <div className="what">
+              <b>{item.role}</b>
+              <span className="org"> · {item.org}</span>
+              <span className="note-line">{item.note}</span>
             </div>
-          </li>
+          </div>
         ))}
-      </ol>
-    </Section>
+      </div>
+
+      <h2 className="head" id="education">
+        Education
+      </h2>
+      <div className="rows">
+        {education.map((item) => (
+          <div className="row" key={item.role}>
+            <div className="when">{item.when}</div>
+            <div className="what">
+              <b>{item.role}</b>
+              <span className="org"> · {item.org}</span>
+              <span className="note-line">{item.note}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
