@@ -58,6 +58,17 @@ npm run dev     # http://localhost:3000
 npm run build && npx next start
 ```
 
+## Deploy
+
+Hosted on Vercel at [portofolio-blue-rho-28.vercel.app](https://portofolio-blue-rho-28.vercel.app).
+Vercel auto-detects Next.js — no `vercel.json` is needed.
+
+- **Production** — every push to `main` builds and promotes automatically.
+- **Preview** — pushing any other branch or opening a PR produces its own URL.
+- **Manual** — `npx vercel --prod` (first run links the project to this directory).
+
+No environment variables are required; the build is fully static.
+
 ## Content rule
 
 Every project listed in `components/Projects.tsx` points at a real repository
