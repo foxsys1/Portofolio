@@ -130,13 +130,13 @@ export default function TopNav() {
           </button>
 
           {pathname === "/contact" ? (
-            <span className="hidden min-w-[104px] items-center justify-center rounded-[10px] border border-[var(--border-bark)] bg-[var(--accent-laurel-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--on-laurel-soft)] md:inline-flex">
+            <span className="hidden w-[118px] items-center justify-center rounded-[10px] border border-[var(--border-bark)] bg-[var(--accent-laurel-soft)] px-3 py-2 text-xs font-semibold text-[var(--on-laurel-soft)] md:inline-flex">
               Open · UTC+7
             </span>
           ) : (
             <Link
               href="/contact"
-              className="hidden min-w-[104px] items-center justify-center rounded-[10px] bg-[var(--accent-terracotta)] px-4 py-2 text-sm font-semibold text-[var(--on-terracotta)] transition-transform hover:-translate-y-0.5 md:inline-flex"
+              className="hidden w-[118px] items-center justify-center rounded-[10px] bg-[var(--accent-terracotta)] px-4 py-2 text-sm font-semibold text-[var(--on-terracotta)] transition-transform hover:-translate-y-0.5 md:inline-flex"
             >
               Let&apos;s talk
             </Link>
