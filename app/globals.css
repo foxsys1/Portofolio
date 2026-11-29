@@ -1,71 +1,77 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-zodiak), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
 }
 
+/* Sunlit Papyrus, Olive/Cedar Tree Bark & Palace Limestone (Default Daylight Realm) */
 :root {
-  --surface-canvas: #F6F0E4;
-  --surface-paper-high: #FCF9F2;
-  --surface-paper: #EFE7D8;
-  --surface-paper-deep: #E4D9C5;
+  --surface-canvas: #F1E6D2;
+  --surface-plaque: #FAF4E8;
+  --surface-vellum: #E6D8BE;
+  --surface-kraft: #D7C3A3;
 
-  --ink-primary: #1D1815;
-  --ink-secondary: #534A42;
-  --ink-subtle: #7A6F64;
+  --ink-primary: #241A13;
+  --ink-secondary: #544132;
+  --ink-subtle: #7A6653;
 
-  --accent-terracotta: #B83B32;
-  --accent-terracotta-soft: #F6DDD8;
-  --on-terracotta: #FCF9F2;
-  --on-terracotta-soft: #4A120E;
+  --border-bark: rgba(58, 40, 26, 0.16);
+  --border-bark-strong: rgba(58, 40, 26, 0.30);
 
-  --accent-aegean: #246057;
-  --accent-aegean-soft: #D6EAE5;
-  --on-aegean: #FCF9F2;
-  --on-aegean-soft: #10352F;
+  --accent-terracotta: #A43828;
+  --accent-terracotta-soft: #EED4CA;
+  --on-terracotta: #FAF4E8;
+  --on-terracotta-soft: #4F1810;
 
-  --accent-bronze: #A66814;
-  --accent-bronze-soft: #F5E6CB;
-  --on-bronze-soft: #3B2304;
+  --accent-bronze: #9E6818;
+  --accent-bronze-soft: #EFE0BE;
+  --on-bronze: #FAF4E8;
+  --on-bronze-soft: #4A2E07;
 
-  --border-hairline: rgba(29, 24, 21, 0.1);
+  --accent-laurel: #355446;
+  --accent-laurel-soft: #D5E0D6;
+  --on-laurel: #FAF4E8;
+  --on-laurel-soft: #1B3328;
 
-  --shadow-card: 0 2px 8px rgba(29, 24, 21, 0.06), 0 1px 2px rgba(29, 24, 21, 0.04);
-  --shadow-card-hover: 0 10px 26px rgba(29, 24, 21, 0.1), 0 3px 8px rgba(29, 24, 21, 0.05);
-  --shadow-paper-cut: drop-shadow(0 6px 10px rgba(29, 22, 18, 0.22));
+  --shadow-plaque: 0 2px 6px rgba(36, 26, 19, 0.06);
+  --shadow-plaque-hover: 0 10px 22px rgba(36, 26, 19, 0.11);
+  --shadow-paper-cut: drop-shadow(0 8px 14px rgba(36, 26, 19, 0.28));
 }
 
+/* Smoked Cedar Bark, Walnut Timber & Fired Kiln Clay (Night Realm) */
 .dark {
-  --surface-canvas: #151210;
-  --surface-paper-high: #241F1B;
-  --surface-paper: #1D1916;
-  --surface-paper-deep: #2E2823;
+  --surface-canvas: #1C1510;
+  --surface-plaque: #271E17;
+  --surface-vellum: #32261D;
+  --surface-kraft: #3F3024;
 
-  --ink-primary: #F4EDE0;
-  --ink-secondary: #C2B8A9;
-  --ink-subtle: #8F8578;
+  --ink-primary: #F1E6D2;
+  --ink-secondary: #C7B79F;
+  --ink-subtle: #998772;
 
-  --accent-terracotta: #EE7B66;
-  --accent-terracotta-soft: #5C2119;
-  --on-terracotta: #3F1009;
-  --on-terracotta-soft: #FCE0DA;
+  --border-bark: rgba(241, 230, 210, 0.13);
+  --border-bark-strong: rgba(214, 154, 72, 0.34);
 
-  --accent-aegean: #69C5BA;
-  --accent-aegean-soft: #1C443E;
-  --on-aegean: #0B332E;
-  --on-aegean-soft: #D2EFEA;
+  --accent-terracotta: #CC5A43;
+  --accent-terracotta-soft: #4A221A;
+  --on-terracotta: #1E110C;
+  --on-terracotta-soft: #F3CFC6;
 
-  --accent-bronze: #E8AF4A;
-  --accent-bronze-soft: #4D350C;
-  --on-bronze-soft: #FBE9C8;
+  --accent-bronze: #D69A48;
+  --accent-bronze-soft: #443117;
+  --on-bronze: #211508;
+  --on-bronze-soft: #F3DEC0;
 
-  --border-hairline: rgba(244, 237, 224, 0.11);
+  --accent-laurel: #7BA38D;
+  --accent-laurel-soft: #24382D;
+  --on-laurel: #132219;
+  --on-laurel-soft: #D3E4D9;
 
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.42), 0 4px 10px rgba(0, 0, 0, 0.25);
-  --shadow-paper-cut: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+  --shadow-plaque: 0 2px 8px rgba(10, 6, 4, 0.32);
+  --shadow-plaque-hover: 0 12px 24px rgba(10, 6, 4, 0.48);
+  --shadow-paper-cut: drop-shadow(0 10px 16px rgba(10, 6, 4, 0.55));
 }
 
 html,
@@ -83,18 +89,44 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.paper-card {
-  background-color: var(--surface-paper-high);
-  box-shadow: var(--shadow-card);
+/* Subtle papyrus paper grain texture */
+.papyrus-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.85'/%3E%3C/svg%3E");
+}
+
+/* Architectural Limestone / Walnut Plaque Surface */
+.plaque {
+  background-color: var(--surface-plaque);
+  border: 1px solid var(--border-bark);
+  border-radius: 16px;
+  box-shadow: var(--shadow-plaque);
   transition:
-    transform 0.28s cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1),
+    transform 0.24s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.24s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.24s ease,
     background-color 0.25s ease;
 }
 
-.paper-card-interactive:hover {
+.plaque-interactive:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-bark-strong);
+  box-shadow: var(--shadow-plaque-hover);
+}
+
+/* Physical Kraft-Paper Diorama Mat Frame */
+.kraft-mat {
+  background-color: var(--surface-kraft);
+  border: 1px solid var(--border-bark-strong);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 240, 0.28),
+    var(--shadow-plaque);
 }
 
 :focus-visible {
@@ -107,7 +139,7 @@ body {
     scroll-behavior: auto;
   }
 
-  .paper-card-interactive:hover {
+  .plaque-interactive:hover {
     transform: none;
   }
 }

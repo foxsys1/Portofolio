@@ -26,10 +26,10 @@ export default function Footer() {
   const next = getNextChapter(pathname);
 
   return (
-    <footer className="mt-16 border-t border-[var(--border-hairline)] bg-[var(--surface-canvas)]">
+    <footer className="mt-16 border-t border-[var(--border-bark)] bg-[var(--surface-vellum)]/55">
       <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[var(--ink-secondary)]">
-          <span className="font-semibold text-[var(--ink-primary)]">
+          <span className="font-bold text-[var(--ink-primary)]">
             {IDENTITY.shortName}
           </span>
           <span aria-hidden="true" className="text-[var(--ink-subtle)]">
@@ -45,7 +45,7 @@ export default function Footer() {
             href={IDENTITY.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors hover:text-[var(--ink-primary)]"
+            className="font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-bark-strong)] underline-offset-4 transition-colors hover:text-[var(--ink-primary)]"
           >
             GitHub
           </a>
@@ -53,13 +53,13 @@ export default function Footer() {
             href={IDENTITY.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors hover:text-[var(--ink-primary)]"
+            className="font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-bark-strong)] underline-offset-4 transition-colors hover:text-[var(--ink-primary)]"
           >
             LinkedIn
           </a>
           <a
             href={`mailto:${IDENTITY.email}`}
-            className="font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors hover:text-[var(--ink-primary)]"
+            className="font-medium text-[var(--ink-secondary)] underline decoration-[var(--border-bark-strong)] underline-offset-4 transition-colors hover:text-[var(--ink-primary)]"
           >
             Email
           </a>
@@ -67,7 +67,7 @@ export default function Footer() {
 
         <Link
           href={next.href}
-          className="group inline-flex items-center gap-2 self-start rounded-full bg-[var(--surface-paper)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-paper-deep)] sm:self-auto"
+          className="group inline-flex items-center gap-2 self-start rounded-[10px] border border-[var(--border-bark)] bg-[var(--surface-plaque)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-bark-strong)] hover:bg-[var(--surface-vellum)] sm:self-auto"
         >
           <span>{next.label}</span>
           <ArrowRight

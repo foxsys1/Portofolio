@@ -7,6 +7,7 @@ export interface Identity {
   institution: string;
   degreeProgram: string;
   location: string;
+  shortLocation: string;
   timezone: string;
   email: string;
   githubUrl: string;
@@ -74,7 +75,7 @@ export interface PipelineNode {
   title: string;
   narration: string;
   tools: string[];
-  tone: "bronze" | "terracotta" | "aegean";
+  tone: "bronze" | "terracotta" | "laurel";
 }
 
 export interface MlExperiment {
@@ -91,8 +92,15 @@ export interface MlExperiment {
   summary: string;
   repoUrl: string;
   repoLabel: string;
-  findings: { label: string; value: string; pct: number; note: string; isFailure?: boolean }[];
+  findings: {
+    label: string;
+    value: string;
+    pct: number;
+    note: string;
+    isFailure?: boolean;
+  }[];
   takeaway: string;
+  validationBadge: string;
 }
 
 export interface JourneyChapter {
@@ -116,7 +124,7 @@ export interface ToolkitGroup {
   id: "ai-ml" | "systems" | "languages-web";
   title: string;
   description: string;
-  tone: "terracotta" | "bronze" | "aegean";
+  tone: "terracotta" | "bronze" | "laurel";
   items: { name: string; iconSlug?: string }[];
 }
 
@@ -125,17 +133,18 @@ export const IDENTITY: Identity = {
   shortName: "Yazid Ata",
   positioningHeadline: "Forging autonomous AI & measured ML systems.",
   narrationLead:
-    "In Yogyakarta, I build self-hosted multi-agent pipelines that recover cleanly when model quotas burn out, and tabular ML models tested chronologically so no future data leaks into the score.",
+    "From Yogyakarta, I build self-hosted AI agent pipelines that swap providers cleanly when quotas run dry, and tabular ML models tested in chronological order so future data cannot leak backward.",
   affiliation: "Information Engineering @ UGM",
   institution: "Universitas Gadjah Mada (UGM)",
   degreeProgram: "Information Engineering",
   location: "Yogyakarta, Indonesia",
+  shortLocation: "Yogyakarta, ID",
   timezone: "UTC+7",
   email: "simonandreas769@gmail.com",
   githubUrl: "https://github.com/foxsys1",
   githubHandle: "github.com/foxsys1",
   linkedinUrl: "https://linkedin.com/in/yazid-ata",
-  linkedinHandle: "linkedin.com/in/yazid-ata",
+  linkedinHandle: "/in/yazid-ata",
   availability: "Available for freelance & paid internships",
 };
 
@@ -144,19 +153,19 @@ export const HERO_PROOF_STATS: ProofStat[] = [
     id: "chess-score",
     value: "0.7491",
     label: "Chess Hold-out Accuracy",
-    detail: "CatBoost vs 0.6337 Elo rule",
+    detail: "CatBoost vs 0.6337 Elo rating rule",
   },
   {
     id: "lichess-games",
     value: "38,148",
     label: "Lichess Games Parsed",
-    detail: "+ 3,799 chronological test",
+    detail: "Plus 3,799 chronological test games",
   },
   {
     id: "campus-platforms",
     value: "3",
     label: "Campus Platforms Shipped",
-    detail: "FindIT!, KPU KMTETI, GDGOC",
+    detail: "FindIT! UGM, KPU KMTETI, GDGOC",
   },
 ];
 
@@ -169,9 +178,9 @@ export const WORK_PROJECTS: WorkProject[] = [
     dioramaKey: "talos",
     featured: true,
     tagline:
-      "Self-hosted multi-agent workshop that stays online when single LLM providers hit rate limits.",
+      "Self-hosted multi-agent workshop that stays up when individual LLM providers hit quota limits.",
     narrationLead:
-      "Most agent demos collapse the moment an API key hits a quota wall. Built on Docker and a private Tailscale mesh, this stack routes triggers from Telegram and webhooks through n8n, Hermes Agent, and 9Router multi-provider failover straight into verified code builds.",
+      "Most agent demos stall the minute an API key hits its rate ceiling. Running inside Docker over a private Tailscale network, this workshop takes triggers from Telegram and webhooks, runs stateful turns through n8n and Hermes Agent, swaps providers via 9Router, and ships checked code to GitHub and Vercel.",
     keyMetric: { label: "Resilience", value: "Multi-provider quota failover" },
     highlights: [
       { label: "Ingress", value: "Telegram + Webhooks over Tailscale" },
@@ -180,13 +189,13 @@ export const WORK_PROJECTS: WorkProject[] = [
     tags: ["n8n", "Hermes Agent", "9Router", "Docker", "Tailscale", "TypeScript"],
     acts: {
       spark:
-        "Autonomous coding and operations workflows routinely stall on long runs: free or rate-limited LLM endpoints exhaust quotas mid-task, leaving background jobs half-finished without clear state recovery.",
+        "Long autonomous coding runs break easily when a single free or rate-limited LLM endpoint cuts out halfway through, leaving half-written edits behind.",
       anvil:
-        "Instead of hardcoding a single model vendor, I decoupled orchestration (n8n + Hermes Agent) from inference routing (9Router). Each stage sits inside isolated containers connected over a private Tailscale mesh so state persists across retries.",
+        "Rather than locking into one model vendor, I separated workflow orchestration (n8n and Hermes Agent) from inference routing (9Router). Containers talk over a private Tailscale mesh so task state holds steady across retries.",
       mechanism:
-        "Incoming Telegram commands and webhooks enter n8n workflows, delegate stateful tool turns to Hermes Agent, and pass model calls through 9Router. Whenever a primary provider returns quota exhaustion, 9Router rotates fallback providers and loops back into orchestration before shipping verified builds through Antigravity CLI, GitHub, and Vercel.",
+        "Telegram messages and webhooks hit n8n, hand stateful tool turns to Hermes Agent, and call models through 9Router. If a provider throws a quota limit, 9Router rotates to fallback routes and loops cleanly back to orchestration before running verified builds via Antigravity CLI, GitHub, and Vercel.",
       proof:
-        "The workshop runs continuously on self-hosted hardware in Yogyakarta, sustaining multi-step research, build verification, and deployment loops without manual babysitting.",
+        "The workshop runs continuously on self-hosted hardware in Yogyakarta, handling research, build audits, and deploys without constant manual intervention.",
     },
   },
   {
@@ -197,9 +206,9 @@ export const WORK_PROJECTS: WorkProject[] = [
     dioramaKey: "athena",
     featured: true,
     tagline:
-      "Proving board structure beats rating math on 20 GB of streamed Lichess games without temporal leakage.",
+      "Showing board geometry outperforms pure rating math across 20 GB of streamed Lichess games.",
     narrationLead:
-      "A random train-test split in chess quietly leaks future player ratings and opening trends backward in time. By streaming 20 GB of Lichess April 2017 games chronologically at move 20, this study proved engineered positional features beat pure Elo math by +11.5 percentage points.",
+      "A random train-test split in chess quietly leaks future player ratings and opening fads backward in time. By streaming 20 GB of April 2017 Lichess games in chronological order at move 20, this study showed engineered board features beat a zero-ML Elo baseline by +11.5 percentage points.",
     keyMetric: { label: "CatBoost Hold-out", value: "0.7491 vs 0.6337 Elo" },
     highlights: [
       { label: "Corpus Streamed", value: "20 GB Lichess PGN Archive" },
@@ -210,13 +219,13 @@ export const WORK_PROJECTS: WorkProject[] = [
     repoLabel: "foxsys1/chess_analysis",
     acts: {
       spark:
-        "Predicting chess outcomes often relies heavily on player Elo differences, or inadvertently inflates accuracy through random splits that mix future games from the same rating pools into training.",
+        "Chess prediction notebooks often lean on Elo rating gaps alone, or use random row splits that let games from overlapping future rating pools inflate test accuracy.",
       anvil:
-        "I streamed the raw 20 GB Lichess April 2017 PGN archive with python-chess, isolating exact move-20 board snapshots across 38,148 training games and reserving the final 3,799 games as a strict chronological hold-out.",
+        "I streamed the raw 20 GB Lichess April 2017 PGN dump using python-chess, pulling exact move-20 board snapshots across 38,148 training games and locking the final 3,799 games into a strict chronological hold-out.",
       mechanism:
-        "Engineered positional board features were evaluated head-to-head against deterministic zero-ML baselines (Majority White win at 0.5135 and pure Elo Rating Rule at 0.6337) and a logistic learning curve (0.6676).",
+        "Hand-crafted positional board features were tested head-to-head against deterministic baselines (Majority White win at 0.5135 and pure Elo rule at 0.6337) plus a logistic learning curve (0.6676).",
       proof:
-        "CatBoost reached 0.7491 accuracy on the chronological hold-out (with an ensemble variant tracking closely at 0.7486), confirming +0.1154 genuine positional lift over Elo alone.",
+        "CatBoost hit 0.7491 accuracy on the dated hold-out (with an ensemble variant right beside it at 0.7486), proving a clean +0.1154 lift over rating math alone.",
     },
     chessBars: [
       { name: "CatBoost (Engineered)", score: "0.7491", pct: 95, best: true },
@@ -233,33 +242,33 @@ export const WORK_PROJECTS: WorkProject[] = [
     category: "Campus Platforms",
     dioramaKey: "agora",
     tagline:
-      "Where the craft began: leading production web platforms for UGM student elections and annual IT events.",
+      "The origin chapter: shipping production web systems for UGM elections and annual IT events.",
     narrationLead:
-      "Before building autonomous agents or streaming gigabytes of chess boards, I learned production engineering inside real campus deadlines: owning PR reviews, voter flows, and calm deployments for hundreds of students.",
-    keyMetric: { label: "Leadership", value: "Frontend Lead & Head of Frontend" },
+      "Before building agent stacks or parsing gigabytes of chess games, I cut my teeth on campus launch weeks at UGM: owning code reviews, voter interfaces, and calm production deploys under real student traffic.",
+    keyMetric: { label: "Ownership", value: "Frontend Lead & Head of Frontend" },
     highlights: [
-      { label: "FindIT! UGM", value: "Frontend & Team Lead (2025–Present)" },
-      { label: "KPU KMTETI", value: "Head of Frontend (2024–2025)" },
+      { label: "FindIT! UGM", value: "Frontend & Team Lead (2025 - Present)" },
+      { label: "KPU KMTETI", value: "Head of Frontend (2024 - 2025)" },
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Code Review"],
     acts: {
       spark:
-        "Student-run campus events and faculty elections cannot afford broken interfaces on launch week — traffic spikes arrive all at once, and multiple student contributors ship code concurrently.",
+        "Student elections and campus IT portals do not get soft launches: heavy voting and registration traffic arrives at once while multiple teammates push commits in parallel.",
       anvil:
-        "For KPU KMTETI, I owned the frontend architecture from initial layout through voter flow verification and deployment. At FindIT! UGM, I stepped into team leadership, establishing component standards and reviewing pull requests across contributors.",
+        "For KPU KMTETI, I built the election interface from layout wireframe through voter verification and launch. For FindIT! UGM, I stepped into team leadership, setting component rules and handling pull-request reviews.",
       mechanism:
-        "Structured typed Next.js interfaces with predictable state transitions, modular UI components, and disciplined review gates before merging to production.",
+        "Standardized typed Next.js layouts with clear component boundaries, predictable state paths, and strict pre-merge checks across contributors.",
       proof:
-        "Shipping reliable student infrastructure built the engineering habits — strict verification, zero-surprise deploys, and clear modular boundaries — that now anchor my AI agent and ML systems.",
+        "Shipping live student tools built the verification habits (strict checks, honest baselines, and clean boundaries) that carry into every AI pipeline and ML notebook today.",
     },
     subItems: [
       {
         id: "findit",
         title: "FindIT! UGM",
         roleOrScope: "Frontend & Team Lead",
-        period: "2025 – Present",
+        period: "2025 - Present",
         detail:
-          "Production student services interface for UGM's annual IT event. Owned component architecture decisions, UI consistency, and code review across the team.",
+          "Production student services interface for UGM's annual IT event. Guided component structure and pull-request code review across contributors.",
         metrics: [
           { k: "Scope", v: "Student Services UI" },
           { k: "Ownership", v: "PR & Code Review" },
@@ -269,9 +278,9 @@ export const WORK_PROJECTS: WorkProject[] = [
         id: "kpu",
         title: "KPU KMTETI",
         roleOrScope: "Head of Frontend",
-        period: "2024 – 2025",
+        period: "2024 - 2025",
         detail:
-          "Faculty student election tooling engineered end-to-end, from initial layout architecture and voter flows through production deployment.",
+          "Faculty student election tooling built from layout through voter flows and production launch.",
         metrics: [
           { k: "Scope", v: "Faculty Election Web" },
           { k: "Delivery", v: "Layout to Deploy" },
@@ -286,9 +295,9 @@ export const WORK_PROJECTS: WorkProject[] = [
     category: "Campus Platforms",
     dioramaKey: "community",
     tagline:
-      "Pairing mobile Flutter clients and storefront flows with dedicated backend REST APIs.",
+      "Pairing mobile Flutter screens and storefront flows with dedicated backend REST APIs.",
     narrationLead:
-      "Good interfaces fall flat without clean data contracts underneath. Through GDGOC UGM study cases and student housing tooling, I paired client apps with dedicated backend APIs designed for predictable state.",
+      "Clean interfaces break down without reliable API contracts behind them. Across KosCheck and GDGOC UGM study cases, I paired mobile and web clients with dedicated backend endpoints built for clear validation.",
     keyMetric: { label: "Stack Span", value: "Flutter + REST API + Storefront" },
     highlights: [
       { label: "KosCheck", value: "Flutter Client + Dedicated API" },
@@ -299,13 +308,13 @@ export const WORK_PROJECTS: WorkProject[] = [
     repoLabel: "github.com/foxsys1",
     acts: {
       spark:
-        "University students hunting for boarding houses (kos) needed structured checks rather than scattered chat threads, while GDGOC study cases demanded full client-to-API integration.",
+        "Students hunting for boarding houses (kos) needed structured inspection criteria instead of messy chat threads, while GDGOC study cases required full client-to-backend integration.",
       anvil:
-        "Designed clear REST API endpoints first so both the KosCheck Flutter mobile client and the GDGOC e-commerce storefront consumed clean, validated payloads.",
+        "Agreed on clean REST payload schemas up front so both the KosCheck Flutter client and the GDGOC e-commerce storefront consumed consistent endpoints.",
       mechanism:
-        "Built dedicated backend API routes alongside a Flutter client for KosCheck and an end-to-end checkout storefront flow for the GDGOC UGM community study case.",
+        "Engineered backend API routes alongside a Flutter mobile client for KosCheck and a full checkout storefront flow for GDGOC UGM.",
       proof:
-        "Completed full-stack client-server handoffs across mobile and web, laying the foundation for later FastAPI and webhook-driven agent services.",
+        "Delivered clean client-server handoffs across mobile and web, laying practical API design groundwork for later FastAPI services and agent webhooks.",
     },
     subItems: [
       {
@@ -321,7 +330,7 @@ export const WORK_PROJECTS: WorkProject[] = [
         roleOrScope: "Backend API & Storefront",
         period: "2025",
         detail:
-          "Community study-case backend API paired with an e-commerce storefront engineered for clean state and checkout flows.",
+          "Community study-case backend API paired with an e-commerce storefront built for clean checkout state.",
       },
     ],
   },
@@ -334,7 +343,7 @@ export const PIPELINE_NODES: PipelineNode[] = [
     stageLabel: "Stage 01 · Ingress",
     title: "Telegram / Webhooks",
     narration:
-      "Every run begins here: Telegram commands and external webhook payloads enter a private self-hosted gateway protected behind Tailscale rather than exposed public ports.",
+      "Commands and webhook payloads enter a private self-hosted gateway tucked behind Tailscale rather than exposed public ports.",
     tools: ["Telegram Bot", "Webhooks", "Tailscale"],
     tone: "bronze",
   },
@@ -344,7 +353,7 @@ export const PIPELINE_NODES: PipelineNode[] = [
     stageLabel: "Stage 02 · Orchestration",
     title: "n8n + Hermes Agent",
     narration:
-      "Coordinates stateful workflow branches, schedules autonomous agent turns, compresses context cleanly, and keeps long-running tasks on track across containers.",
+      "Drives stateful workflow branches, schedules autonomous tool turns, trims bloated context, and tracks tasks across Docker containers.",
     tools: ["n8n", "Hermes Agent", "Docker"],
     tone: "terracotta",
   },
@@ -354,9 +363,9 @@ export const PIPELINE_NODES: PipelineNode[] = [
     stageLabel: "Stage 03 · Failover",
     title: "9Router Fallback",
     narration:
-      "Routes model calls across multiple providers. When a free or primary provider hits quota exhaustion, 9Router rotates fallback providers and loops back into orchestration.",
+      "Distributes inference across free and paid providers. When one quota hits its cap, 9Router swaps models and loops straight back into orchestration.",
     tools: ["9Router", "Multi-Provider LLM", "Retry Queue"],
-    tone: "aegean",
+    tone: "laurel",
   },
   {
     id: "execution",
@@ -364,7 +373,7 @@ export const PIPELINE_NODES: PipelineNode[] = [
     stageLabel: "Stage 04 · Execution",
     title: "Antigravity CLI / Vercel",
     narration:
-      "Executes verified code edits, runs typecheck and lint gates, commits cleanly to GitHub, and promotes verified builds to production on Vercel.",
+      "Applies verified edits, runs typecheck and lint gates, commits cleanly to GitHub, and rolls live builds to production on Vercel.",
     tools: ["Antigravity CLI", "GitHub", "Vercel"],
     tone: "bronze",
   },
@@ -383,7 +392,7 @@ export const ML_EXPERIMENTS: MlExperiment[] = [
     baselineLabel: "Elo Rating Rule",
     scaleTiltDeg: -11,
     summary:
-      "Parsed move-20 board states from a 20 GB Lichess PGN archive using python-chess. Benchmarked engineered positional features on a strict chronological hold-out split against Elo, logistic learning curves (0.6610 to 0.6676), and majority baselines.",
+      "Parsed move-20 board states from a 20 GB Lichess PGN archive with python-chess. Benchmarked engineered board features on a dated hold-out split against pure Elo rating math, logistic learning curves (0.6610 to 0.6676), and majority class rules.",
     repoUrl: "https://github.com/foxsys1/chess_analysis",
     repoLabel: "foxsys1/chess_analysis",
     findings: [
@@ -391,7 +400,7 @@ export const ML_EXPERIMENTS: MlExperiment[] = [
         label: "CatBoost (Engineered)",
         value: "0.7491 acc",
         pct: 95,
-        note: "Outperforms non-ML Elo rule by +0.1154 on dated hold-out",
+        note: "Beats non-ML Elo rule by +0.1154 on chronological hold-out",
       },
       {
         label: "Ensemble Variant",
@@ -403,17 +412,18 @@ export const ML_EXPERIMENTS: MlExperiment[] = [
         label: "Logistic Curve (38k)",
         value: "0.6676 acc",
         pct: 81,
-        note: "Linear baseline across full chronological training set",
+        note: "Linear baseline trained on full chronological training split",
       },
       {
         label: "Elo & Majority Rules",
         value: "0.6337 / 0.5135",
         pct: 74,
-        note: "Zero-ML rules verify genuine positional feature lift",
+        note: "Zero-ML benchmarks verify real positional feature lift",
       },
     ],
     takeaway:
-      "Evaluating chronologically rather than randomly prevented temporal leakage across rating pools and proved positional features add substantial lift over Elo alone.",
+      "Splitting by game timestamp instead of random shuffling kept rating pools separated across time and proved board geometry adds clear lift over Elo alone.",
+    validationBadge: "Chronological Hold-out · Zero Future Leakage",
   },
   {
     id: "ames",
@@ -427,7 +437,7 @@ export const ML_EXPERIMENTS: MlExperiment[] = [
     baselineLabel: "Ridge RMSLE",
     scaleTiltDeg: -6,
     summary:
-      "Eight regression models tuned with RandomizedSearchCV on identical engineered features using 5-fold cross-validation, contrasting CatBoost and Ridge against regularized linear collapse across 1,459 predictions (median $156,565).",
+      "Tuned eight regressors via RandomizedSearchCV on identical engineered housing features under 5-fold CV, comparing CatBoost and Ridge against regularized linear collapse across 1,459 test predictions (median $156,565).",
     repoUrl: "https://github.com/foxsys1/ames_housing_dataset",
     repoLabel: "foxsys1/ames_housing_dataset",
     findings: [
@@ -435,24 +445,25 @@ export const ML_EXPERIMENTS: MlExperiment[] = [
         label: "CatBoost Regressor",
         value: "0.1135 RMSLE",
         pct: 94,
-        note: "Lowest 5-fold CV error across 8 tuned regressors",
+        note: "Lowest 5-fold CV error across all 8 tuned regressors",
       },
       {
         label: "Ridge Baseline",
         value: "0.1182 RMSLE",
         pct: 89,
-        note: "Strong regularized linear benchmark close behind",
+        note: "Strong L2 linear benchmark right behind tree boosting",
       },
       {
         label: "Lasso & ElasticNet (Failure Log)",
         value: "0.3993 RMSLE",
         pct: 32,
-        note: "Collapsed to log-target std dev by predicting the mean under initial grid",
+        note: "Over-regularized to log-target std dev by predicting the mean",
         isFailure: true,
       },
     ],
     takeaway:
-      "Recording failure cases matters: Lasso and ElasticNet hitting 0.3993 revealed full shrinkage to the mean log price under the initial search grid.",
+      "Logging failures alongside winners matters: Lasso and ElasticNet stalling at 0.3993 exposed total shrinkage to the mean log price under the opening search grid.",
+    validationBadge: "5-Fold Cross-Validation · Failure Logged",
   },
   {
     id: "titanic",
@@ -466,7 +477,7 @@ export const ML_EXPERIMENTS: MlExperiment[] = [
     baselineLabel: "Gender + Class Rule",
     scaleTiltDeg: -9,
     summary:
-      "Disciplined six-variant ablation measuring engineered feature blocks strictly inside each CV fold against a transparent zero-ML rule so every point of gain is verified.",
+      "Built a six-step ablation ladder computing target-derived features strictly inside each CV fold and comparing every addition against a deterministic Gender + Class rule.",
     repoUrl: "https://github.com/foxsys1/titanic_dataset",
     repoLabel: "foxsys1/titanic_dataset",
     findings: [
@@ -474,59 +485,60 @@ export const ML_EXPERIMENTS: MlExperiment[] = [
         label: "Full Pipeline (CatBoost)",
         value: "0.841 acc",
         pct: 92,
-        note: "Uses smoothed in-fold ticket survival rate with zero leakage",
+        note: "Smoothed in-fold ticket survival rates with zero leakage",
       },
       {
         label: "Deck Extraction (Rejected)",
         value: "0.835 acc",
         pct: 84,
-        note: "Dropped from 0.839 and was cut after honest ablation",
+        note: "Dropped CV score from 0.839 and was removed from the pipeline",
         isFailure: true,
       },
       {
         label: "Gender + Class Rule",
         value: "0.773 acc",
         pct: 74,
-        note: "Deterministic zero-ML baseline kept visible in the ledger",
+        note: "Transparent zero-ML floor kept visible on every run",
       },
     ],
     takeaway:
-      "Fitting target-derived ticket survival features strictly inside each fold prevented validation leakage while showing when to drop noisy features like cabin deck.",
+      "Computing ticket survival statistics strictly inside training folds avoided optimistic CV bias and caught noisy features like cabin deck before shipping.",
+    validationBadge: "In-Fold Target Encoding · Ablation Verified",
   },
 ];
 
 export const JOURNEY_ARCS: JourneyChapter[] = [
   {
     numeral: "Act I",
-    title: "The Agora — Campus Engineering",
+    title: "The Agora: Campus Engineering",
     subtitle: "Learning software discipline on real student deadlines",
     narrative:
-      "It started with campus systems at Universitas Gadjah Mada: building election tooling for KPU KMTETI, leading frontend engineering for FindIT! UGM, and teaching cohort fundamentals at DTETI Training.",
+      "The craft started with live UGM student platforms: building election systems for KPU KMTETI, leading frontend architecture for FindIT! UGM, and teaching cohort fundamentals at DTETI Training.",
   },
   {
     numeral: "Act II",
-    title: "The Oracle's Scale — Audited ML",
+    title: "The Oracle's Scale: Audited ML",
     subtitle: "Never trusting a metric without a deterministic baseline",
     narrative:
-      "Moving into machine learning meant rejecting lucky splits. From streaming 20 GB of Lichess games chronologically to cutting noisy features in Titanic ablations, every score is measured against zero-ML rules.",
+      "Stepping into machine learning meant rejecting lucky validation splits. From streaming 20 GB of Lichess boards in date order to pruning noisy features in Titanic ablations, every claim faces a zero-ML baseline.",
   },
   {
     numeral: "Act III",
-    title: "The Living Forge — Autonomous Agents",
-    subtitle: "Engineering pipelines that run unattended",
+    title: "The Living Forge: Autonomous Agents",
+    subtitle: "Systems engineered to finish work unattended",
     narrative:
-      "Today I combine systems engineering and AI routing — orchestrating n8n, Hermes Agent, and 9Router quota failover on Docker and Tailscale so autonomous tasks finish reliably.",
+      "Today I connect systems infrastructure with AI routing: running n8n, Hermes Agent, and 9Router failover across Docker and Tailscale so autonomous builds finish even when free quotas run out.",
   },
 ];
 
 export const EXPERIENCE_LIST: ExperienceItem[] = [
   {
     index: "01",
-    period: "2025 – Present",
+    period: "2025 - Present",
     org: "FindIT! UGM",
     role: "Frontend & Team Lead",
     context: "Yogyakarta",
-    outcome: "Ship the student services interface and own frontend code review.",
+    outcome: "Own the student services interface, component standards, and team PR reviews.",
     current: true,
   },
   {
@@ -536,15 +548,15 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     role: "Study Case & API Contributor",
     context: "Community",
     outcome:
-      "Built KosCheck and e-commerce study case backend API and storefront.",
+      "Engineered KosCheck mobile client flows and an e-commerce study-case backend API.",
   },
   {
     index: "03",
-    period: "2024 – 2025",
+    period: "2024 - 2025",
     org: "KPU KMTETI",
     role: "Head of Frontend",
     context: "Faculty",
-    outcome: "Election tooling for the faculty, engineered from layout to deploy.",
+    outcome: "Built faculty election web tooling from initial wireframe to launch week.",
   },
   {
     index: "04",
@@ -553,7 +565,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     role: "Frontend Instructor",
     context: "Teaching",
     outcome:
-      "Taught a cohort frontend fundamentals and handed off the production repo.",
+      "Taught core web fundamentals to a student cohort and handed off the production repo.",
   },
   {
     index: "05",
@@ -561,7 +573,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     org: "Pentas Tunggal",
     role: "Stage & Web",
     context: "Project",
-    outcome: "Production site and visual identity for a campus performance.",
+    outcome: "Shipped the production website and visual identity for a campus stage production.",
   },
 ];
 
@@ -570,7 +582,7 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
     id: "ai-ml",
     title: "AI & Machine Learning",
     description:
-      "Tabular modeling, feature pipelines, LLM routing, and leak-free experiment notebooks.",
+      "Tabular gradient boosting, chronological validation pipelines, and multi-provider LLM evaluation.",
     tone: "terracotta",
     items: [
       { name: "Python", iconSlug: "python" },
@@ -589,7 +601,7 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
     id: "systems",
     title: "Systems & Automation Infra",
     description:
-      "Self-hosted agent orchestration, private mesh networking, APIs, containers, and shipping.",
+      "Self-hosted agent runners, webhook orchestration, private Tailscale mesh, and production deploys.",
     tone: "bronze",
     items: [
       { name: "n8n", iconSlug: "n8n" },
@@ -607,8 +619,8 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
     id: "languages-web",
     title: "Languages & Interfaces",
     description:
-      "Typed application code and production client surfaces built on top of ML and automation backends.",
-    tone: "aegean",
+      "Typed web and mobile interfaces built cleanly over ML and automation backends.",
+    tone: "laurel",
     items: [
       { name: "TypeScript", iconSlug: "typescript" },
       { name: "Next.js", iconSlug: "nextdotjs" },

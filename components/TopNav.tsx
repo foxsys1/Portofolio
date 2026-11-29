@@ -40,19 +40,19 @@ export default function TopNav() {
     <header
       className={`sticky top-0 z-40 transition-colors duration-200 ${
         scrolled
-          ? "border-b border-[var(--border-hairline)] bg-[var(--surface-canvas)]/90 backdrop-blur-md"
-          : "border-b border-transparent bg-[var(--surface-canvas)]/75 backdrop-blur-sm"
+          ? "border-b border-[var(--border-bark)] bg-[var(--surface-canvas)]/92 backdrop-blur-md"
+          : "border-b border-[var(--border-bark)]/60 bg-[var(--surface-canvas)]/82 backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-8">
         {/* Left Wordmark */}
         <Link
           href="/"
-          className="group inline-flex min-w-0 items-center gap-2.5 rounded-full py-1 pr-2 text-[var(--ink-primary)] transition-opacity hover:opacity-85"
+          className="group inline-flex min-w-0 items-center gap-2.5 rounded-[10px] py-1 pr-2 text-[var(--ink-primary)] transition-opacity hover:opacity-85"
         >
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-terracotta-soft)] text-[var(--accent-terracotta)]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-bark)] bg-[var(--accent-terracotta-soft)] text-[var(--accent-terracotta)]"
           >
             <svg
               viewBox="0 0 24 24"
@@ -69,7 +69,7 @@ export default function TopNav() {
               <path d="M12 4v3m-3.5-1.5 1.5 1.5m5.5-1.5L14 7" />
             </svg>
           </span>
-          <span className="font-display text-lg font-semibold tracking-[-0.02em]">
+          <span className="font-display text-lg font-bold tracking-[-0.02em]">
             Yazid Ata
           </span>
         </Link>
@@ -77,7 +77,7 @@ export default function TopNav() {
         {/* Center Desktop Navigation */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-1 rounded-full bg-[var(--surface-paper)] p-1 md:flex"
+          className="hidden items-center gap-1 rounded-full border border-[var(--border-bark)] bg-[var(--surface-vellum)] p-1 md:flex"
         >
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(pathname, item.href);
@@ -88,7 +88,7 @@ export default function TopNav() {
                 aria-current={active ? "page" : undefined}
                 className={`relative rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
                   active
-                    ? "text-[var(--on-aegean-soft)]"
+                    ? "text-[var(--on-laurel-soft)]"
                     : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                 }`}
               >
@@ -96,7 +96,7 @@ export default function TopNav() {
                   <motion.span
                     layoutId="active-nav-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[var(--accent-aegean-soft)]"
+                    className="absolute inset-0 rounded-full border border-[var(--border-bark)] bg-[var(--accent-laurel-soft)]"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -105,22 +105,22 @@ export default function TopNav() {
           })}
         </nav>
 
-        {/* Right Controls */}
+        {/* Right Controls (Fixed right slot width across all routes) */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={
               mounted && theme === "dark"
-                ? "Switch to Daylight Temple mode"
-                : "Switch to Forge Night mode"
+                ? "Switch to Sunlit Papyrus mode"
+                : "Switch to Kiln Cedar Bark mode"
             }
             title={
               mounted && theme === "dark"
-                ? "Daylight Temple mode"
-                : "Forge Night mode"
+                ? "Sunlit Papyrus mode"
+                : "Kiln Cedar Bark mode"
             }
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-paper)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-paper-deep)] md:h-10 md:w-10"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border-bark)] bg-[var(--surface-plaque)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-vellum)] md:h-10 md:w-10"
           >
             {mounted && theme === "dark" ? (
               <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -129,10 +129,14 @@ export default function TopNav() {
             )}
           </button>
 
-          {pathname !== "/contact" && (
+          {pathname === "/contact" ? (
+            <span className="hidden min-w-[104px] items-center justify-center rounded-[10px] border border-[var(--border-bark)] bg-[var(--accent-laurel-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--on-laurel-soft)] md:inline-flex">
+              Open · UTC+7
+            </span>
+          ) : (
             <Link
               href="/contact"
-              className="hidden items-center rounded-full bg-[var(--accent-terracotta)] px-4 py-2 text-sm font-semibold text-[var(--on-terracotta)] transition-transform hover:-translate-y-0.5 md:inline-flex"
+              className="hidden min-w-[104px] items-center justify-center rounded-[10px] bg-[var(--accent-terracotta)] px-4 py-2 text-sm font-semibold text-[var(--on-terracotta)] transition-transform hover:-translate-y-0.5 md:inline-flex"
             >
               Let&apos;s talk
             </Link>
@@ -145,7 +149,7 @@ export default function TopNav() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-primary-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-paper)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-paper-deep)] md:hidden"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border-bark)] bg-[var(--surface-plaque)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-vellum)] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -165,7 +169,7 @@ export default function TopNav() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-            className="overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--surface-paper-high)] shadow-lg md:hidden"
+            className="overflow-hidden border-b border-[var(--border-bark)] bg-[var(--surface-plaque)] shadow-lg md:hidden"
           >
             <div className="mx-auto flex max-w-[1120px] flex-col gap-1.5 px-5 py-4">
               {NAV_ITEMS.map((item) => {
@@ -176,15 +180,15 @@ export default function TopNav() {
                     href={item.href}
                     onClick={() => setOpenAtPath(null)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-base font-semibold transition-colors ${
+                    className={`flex min-h-[48px] items-center justify-between rounded-[12px] px-4 text-base font-semibold transition-colors ${
                       active
-                        ? "bg-[var(--accent-aegean-soft)] text-[var(--on-aegean-soft)]"
-                        : "text-[var(--ink-primary)] hover:bg-[var(--surface-paper)]"
+                        ? "border border-[var(--border-bark)] bg-[var(--accent-laurel-soft)] text-[var(--on-laurel-soft)]"
+                        : "text-[var(--ink-primary)] hover:bg-[var(--surface-vellum)]"
                     }`}
                   >
                     <span>{item.label}</span>
                     {active && (
-                      <span className="text-xs font-medium text-[var(--accent-aegean)]">
+                      <span className="text-xs font-medium text-[var(--accent-laurel)]">
                         Current
                       </span>
                     )}

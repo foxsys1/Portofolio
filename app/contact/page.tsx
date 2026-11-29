@@ -11,12 +11,16 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-8 sm:px-8 sm:pt-12">
+      <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-8 sm:px-8 sm:pt-11">
         <header className="max-w-[66ch]">
-          <span className="text-[13px] font-semibold text-[var(--accent-terracotta)]">
-            Epilogue · Commission the Forge
-          </span>
-          <h1 className="mt-2 font-display text-[clamp(2rem,3.6vw,2.85rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[var(--ink-primary)]">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--accent-terracotta)]">
+            <span
+              aria-hidden="true"
+              className="inline-block h-2 w-2 rotate-45 bg-[var(--accent-bronze)]"
+            />
+            <span>Epilogue · Commission the Forge</span>
+          </div>
+          <h1 className="mt-2 font-display text-[clamp(2rem,3.6vw,2.85rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--ink-primary)]">
             Start a conversation.
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]">

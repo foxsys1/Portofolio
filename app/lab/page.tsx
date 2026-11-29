@@ -12,12 +12,16 @@ export const metadata: Metadata = {
 export default function LabPage() {
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-8 sm:px-8 sm:pt-12">
+      <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-8 sm:px-8 sm:pt-11">
         <header className="max-w-[66ch]">
-          <span className="text-[13px] font-semibold text-[var(--accent-aegean)]">
-            Chapter II · Pipeline &amp; Oracle Lab
-          </span>
-          <h1 className="mt-2 font-display text-[clamp(2rem,3.6vw,2.85rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[var(--ink-primary)]">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--accent-laurel)]">
+            <span
+              aria-hidden="true"
+              className="inline-block h-2 w-2 rotate-45 bg-[var(--accent-bronze)]"
+            />
+            <span>Chapter II · Pipeline &amp; Oracle Lab</span>
+          </div>
+          <h1 className="mt-2 font-display text-[clamp(2rem,3.6vw,2.85rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--ink-primary)]">
             Inside the Fates&apos; Thread &amp; the Oracle&apos;s Scale.
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)] sm:text-[17px]">
@@ -33,7 +37,7 @@ export default function LabPage() {
             </span>
             <h2
               id="pipeline-heading"
-              className="mt-1 font-display text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl"
+              className="mt-1 font-display text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl"
             >
               Four-stage agent orchestration with quota failover
             </h2>
@@ -50,7 +54,7 @@ export default function LabPage() {
             </span>
             <h2
               id="oracle-heading"
-              className="mt-1 font-display text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl"
+              className="mt-1 font-display text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl"
             >
               Leak-free experiments &amp; honest failure logs
             </h2>

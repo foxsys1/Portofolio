@@ -11,27 +11,27 @@ function getToneClasses(tone: PipelineNode["tone"], isActive: boolean) {
       dot: "bg-[var(--accent-terracotta)]",
       label: "text-[var(--accent-terracotta)]",
       card: isActive
-        ? "bg-[var(--surface-paper-high)] ring-2 ring-[var(--accent-terracotta)]"
-        : "bg-[var(--surface-paper)] hover:bg-[var(--surface-paper-high)]",
+        ? "border-[var(--accent-terracotta)] ring-2 ring-[var(--accent-terracotta)] bg-[var(--surface-plaque)]"
+        : "border-[var(--border-bark)] bg-[var(--surface-plaque)] hover:bg-[var(--surface-vellum)]",
       pill: "bg-[var(--accent-terracotta-soft)] text-[var(--on-terracotta-soft)]",
     };
   }
-  if (tone === "aegean") {
+  if (tone === "laurel") {
     return {
-      dot: "bg-[var(--accent-aegean)]",
-      label: "text-[var(--accent-aegean)]",
+      dot: "bg-[var(--accent-laurel)]",
+      label: "text-[var(--accent-laurel)]",
       card: isActive
-        ? "bg-[var(--surface-paper-high)] ring-2 ring-[var(--accent-aegean)]"
-        : "bg-[var(--surface-paper)] hover:bg-[var(--surface-paper-high)]",
-      pill: "bg-[var(--accent-aegean-soft)] text-[var(--on-aegean-soft)]",
+        ? "border-[var(--accent-laurel)] ring-2 ring-[var(--accent-laurel)] bg-[var(--surface-plaque)]"
+        : "border-[var(--border-bark)] bg-[var(--surface-plaque)] hover:bg-[var(--surface-vellum)]",
+      pill: "bg-[var(--accent-laurel-soft)] text-[var(--on-laurel-soft)]",
     };
   }
   return {
     dot: "bg-[var(--accent-bronze)]",
     label: "text-[var(--accent-bronze)]",
     card: isActive
-      ? "bg-[var(--surface-paper-high)] ring-2 ring-[var(--accent-bronze)]"
-      : "bg-[var(--surface-paper)] hover:bg-[var(--surface-paper-high)]",
+      ? "border-[var(--accent-bronze)] ring-2 ring-[var(--accent-bronze)] bg-[var(--surface-plaque)]"
+      : "border-[var(--border-bark)] bg-[var(--surface-plaque)] hover:bg-[var(--surface-vellum)]",
     pill: "bg-[var(--accent-bronze-soft)] text-[var(--on-bronze-soft)]",
   };
 }
@@ -46,8 +46,11 @@ export default function PipelineVisualizer() {
 
   return (
     <div className="space-y-5">
-      {/* 4-Stage Overflow-Proof Semantic Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 4-Stage Equal-Height Overflow-Proof Semantic Grid */}
+      <div
+        data-equal-row="lab-stages"
+        className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      >
         {PIPELINE_NODES.map((node, index) => {
           const isActive = node.id === activeNode.id;
           const tone = getToneClasses(node.tone, isActive);
@@ -58,7 +61,7 @@ export default function PipelineVisualizer() {
               type="button"
               onClick={() => setSelectedId(node.id)}
               aria-pressed={isActive}
-              className={`group flex min-w-0 cursor-pointer flex-col justify-between rounded-2xl p-5 text-left shadow-[var(--shadow-card)] transition-all duration-200 ${tone.card}`}
+              className={`group flex h-full min-w-0 cursor-pointer flex-col justify-between rounded-[16px] border p-5 text-left shadow-[var(--shadow-plaque)] transition-all duration-200 ${tone.card}`}
             >
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-2">
@@ -84,12 +87,11 @@ export default function PipelineVisualizer() {
                 </h3>
               </div>
 
-              {/* Wrapping Tonal Tool Pills — Overflow Impossible */}
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {node.tools.map((tool) => (
                   <span
                     key={tool}
-                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${tone.pill}`}
+                    className={`rounded-[6px] border border-[var(--border-bark)] px-2 py-0.5 text-xs font-medium ${tone.pill}`}
                   >
                     {tool}
                   </span>
@@ -101,7 +103,7 @@ export default function PipelineVisualizer() {
       </div>
 
       {/* Failover Return Track Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[var(--accent-aegean-soft)] px-4 py-3 text-sm text-[var(--on-aegean-soft)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--border-bark)] bg-[var(--accent-laurel-soft)] px-4 py-3 text-sm text-[var(--on-laurel-soft)]">
         <div className="flex min-w-0 items-center gap-2.5">
           <motion.span
             animate={prefersReducedMotion ? undefined : { rotate: 360 }}
@@ -117,14 +119,14 @@ export default function PipelineVisualizer() {
         <button
           type="button"
           onClick={() => setSelectedId("failover")}
-          className="shrink-0 cursor-pointer rounded-full bg-[var(--surface-paper-high)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-paper)]"
+          className="shrink-0 cursor-pointer rounded-[8px] border border-[var(--border-bark)] bg-[var(--surface-plaque)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-vellum)]"
         >
           Inspect Failover
         </button>
       </div>
 
-      {/* Stage Inspector Panel */}
-      <div className="rounded-3xl bg-[var(--surface-paper-high)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+      {/* Single Clean Architectural Stage Inspector Plaque */}
+      <div className="plaque p-6 sm:p-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeNode.id}
@@ -147,7 +149,7 @@ export default function PipelineVisualizer() {
                 </span>
               </div>
 
-              <h3 className="mt-2 font-display text-2xl font-semibold text-[var(--ink-primary)] sm:text-[28px]">
+              <h3 className="mt-2 font-display text-2xl font-bold text-[var(--ink-primary)] sm:text-[28px]">
                 {activeNode.title}
               </h3>
 
@@ -156,7 +158,7 @@ export default function PipelineVisualizer() {
               </p>
             </div>
 
-            <div className="min-w-0 rounded-2xl bg-[var(--surface-paper)] p-5 lg:col-span-4">
+            <div className="min-w-0 border-t border-[var(--border-bark)] pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
               <p className="text-[13px] font-semibold text-[var(--ink-secondary)]">
                 Active Components
               </p>
@@ -164,7 +166,7 @@ export default function PipelineVisualizer() {
                 {activeNode.tools.map((tool) => (
                   <span
                     key={tool}
-                    className={`rounded-full px-3 py-1.5 text-xs font-semibold ${activeTone.pill}`}
+                    className={`rounded-[6px] border border-[var(--border-bark)] px-3 py-1 text-xs font-semibold ${activeTone.pill}`}
                   >
                     {tool}
                   </span>
