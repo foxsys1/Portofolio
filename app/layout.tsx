@@ -1,69 +1,46 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import ThemeProvider from "@/components/ThemeProvider";
 import MotionProvider from "@/components/MotionProvider";
+import TopNav from "@/components/TopNav";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
-const zodiak = localFont({
-  src: [
-    {
-      path: "../public/fonts/zodiak/zodiak-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/zodiak/zodiak-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-zodiak",
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const satoshi = localFont({
-  src: [
-    {
-      path: "../public/fonts/satoshi/satoshi-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/satoshi/satoshi-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/satoshi/satoshi-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-satoshi",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const jetbrainsMono = localFont({
-  src: [
-    {
-      path: "../public/fonts/jetbrains-mono/jetbrains-mono-400-normal-latin.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: "400",
   variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F6EFE4",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F0E4" },
+    { media: "(prefers-color-scheme: dark)", color: "#151210" },
+  ],
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portofolio-blue-rho-28.vercel.app"),
-  title: "Yazid Ata | AI/ML & Autonomous Systems Engineer",
+  metadataBase: new URL("https://portfolio-one-peach-fhtkox8dkr.vercel.app"),
+  title: {
+    default: "Yazid Ata — The Forge of Hephaestus | AI & Autonomous Systems",
+    template: "%s | Yazid Ata",
+  },
   description:
-    "Information Engineering at Universitas Gadjah Mada (UGM), Yogyakarta (UTC+7). Autonomous AI agent pipelines, leak-free tabular ML benchmarks, and production systems.",
+    "Information Engineering at Universitas Gadjah Mada (UGM), Yogyakarta. Self-hosted autonomous AI agent pipelines, leak-free tabular ML benchmarks, and production engineering.",
   authors: [
     {
       name: "Muhammad Arifudin Yazid Ata",
@@ -71,34 +48,38 @@ export const metadata: Metadata = {
     },
   ],
   openGraph: {
-    title: "Yazid Ata | AI/ML & Autonomous Systems Engineer",
+    title: "Yazid Ata — AI/ML & Autonomous Systems Engineer",
     description:
-      "Self-hosted autonomous agent stacks, chronological ML benchmarks, and measured engineering systems from Yogyakarta (UTC+7).",
-    url: "https://portofolio-blue-rho-28.vercel.app",
+      "Self-hosted autonomous agent pipelines, leak-free ML benchmarks, and reliable engineering built from Yogyakarta.",
+    url: "https://portfolio-one-peach-fhtkox8dkr.vercel.app",
     siteName: "Yazid Ata",
     images: [
       {
-        url: "/assets/hero-temple-talos.png",
-        width: 1024,
-        height: 1024,
-        alt: "Cut-paper Greek temple illustration showing the bronze automaton Talos orchestrating signal lines inside the workshop of Hephaestus",
+        url: "/assets/dioramas/forge-backdrop.jpg",
+        width: 1200,
+        height: 900,
+        alt: "The Forge of Hephaestus — TED-Ed cut-paper stage backdrop",
       },
     ],
     locale: "en_US",
     type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Yazid Ata | AI/ML & Autonomous Systems Engineer",
-    description:
-      "Self-hosted autonomous agent stacks, chronological ML benchmarks, and measured engineering systems from Yogyakarta (UTC+7).",
-    images: ["/assets/hero-temple-talos.png"],
   },
   icons: {
     icon: "/assets/emblem.svg",
     shortcut: "/assets/emblem.svg",
   },
 };
+
+const THEME_INIT_SCRIPT = `
+(function() {
+  try {
+    var stored = localStorage.getItem("forge-theme");
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var isDark = stored === "dark" || (!stored && prefersDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -108,10 +89,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${zodiak.variable} ${satoshi.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      suppressHydrationWarning
+      className={`${fraunces.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#F6EFE4] font-sans text-[#191412] antialiased selection:bg-[#BD383F]/20 selection:text-[#191412]">
-        <MotionProvider>{children}</MotionProvider>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)] antialiased">
+        <ThemeProvider>
+          <MotionProvider>
+            <div className="flex min-h-screen flex-col">
+              <TopNav />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

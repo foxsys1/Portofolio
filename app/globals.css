@@ -1,137 +1,113 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-zodiak), Georgia, "Times New Roman", serif;
-  --font-serif: var(--font-zodiak), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
-
-  --color-parchment: #f6efe4;
-  --color-marble: #fbf7f0;
-  --color-sand: #eae0d0;
-  --color-amphora: #191412;
-  --color-charcoal: #3b322c;
-  --color-stone: #625850;
-  --color-terracotta: #bd383f;
-  --color-terracotta-deep: #99262d;
-  --color-vermilion: #a6210e;
-  --color-aegean: #2b5b51;
-  --color-aegean-mid: #3d6c61;
-  --color-bronze-ink: #8a5908;
-  --color-bronze-gold: #d58e1a;
-  --color-obsidian: #191412;
-  --color-obsidian-raised: #241d1a;
-  --color-parchment-ink: #f6efe4;
-  --color-parchment-muted: #beb3a3;
-  --color-aegean-light: #63bdbb;
-  --color-coral-clay: #ec8870;
-  --color-rose-blush: #ffb5b6;
-  --color-pill-terra: #f4dfd8;
-  --color-pill-bronze: #f5e7cc;
-  --color-pill-teal: #d8e8e4;
 }
 
 :root {
-  color-scheme: light;
+  --surface-canvas: #F6F0E4;
+  --surface-paper-high: #FCF9F2;
+  --surface-paper: #EFE7D8;
+  --surface-paper-deep: #E4D9C5;
+
+  --ink-primary: #1D1815;
+  --ink-secondary: #534A42;
+  --ink-subtle: #7A6F64;
+
+  --accent-terracotta: #B83B32;
+  --accent-terracotta-soft: #F6DDD8;
+  --on-terracotta: #FCF9F2;
+  --on-terracotta-soft: #4A120E;
+
+  --accent-aegean: #246057;
+  --accent-aegean-soft: #D6EAE5;
+  --on-aegean: #FCF9F2;
+  --on-aegean-soft: #10352F;
+
+  --accent-bronze: #A66814;
+  --accent-bronze-soft: #F5E6CB;
+  --on-bronze-soft: #3B2304;
+
+  --border-hairline: rgba(29, 24, 21, 0.1);
+
+  --shadow-card: 0 2px 8px rgba(29, 24, 21, 0.06), 0 1px 2px rgba(29, 24, 21, 0.04);
+  --shadow-card-hover: 0 10px 26px rgba(29, 24, 21, 0.1), 0 3px 8px rgba(29, 24, 21, 0.05);
+  --shadow-paper-cut: drop-shadow(0 6px 10px rgba(29, 22, 18, 0.22));
+}
+
+.dark {
+  --surface-canvas: #151210;
+  --surface-paper-high: #241F1B;
+  --surface-paper: #1D1916;
+  --surface-paper-deep: #2E2823;
+
+  --ink-primary: #F4EDE0;
+  --ink-secondary: #C2B8A9;
+  --ink-subtle: #8F8578;
+
+  --accent-terracotta: #EE7B66;
+  --accent-terracotta-soft: #5C2119;
+  --on-terracotta: #3F1009;
+  --on-terracotta-soft: #FCE0DA;
+
+  --accent-aegean: #69C5BA;
+  --accent-aegean-soft: #1C443E;
+  --on-aegean: #0B332E;
+  --on-aegean-soft: #D2EFEA;
+
+  --accent-bronze: #E8AF4A;
+  --accent-bronze-soft: #4D350C;
+  --on-bronze-soft: #FBE9C8;
+
+  --border-hairline: rgba(244, 237, 224, 0.11);
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.42), 0 4px 10px rgba(0, 0, 0, 0.25);
+  --shadow-paper-cut: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
 }
 
 html,
 body {
-  background-color: #f6efe4;
-  color: #191412;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Raised marble stele tile (strict 0px radius, crisp hairline) */
-.stele-card {
-  border-radius: 0px;
-  background-color: #fbf7f0;
-  border: 1px solid rgba(25, 20, 18, 0.16);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-card {
+  background-color: var(--surface-paper-high);
+  box-shadow: var(--shadow-card);
   transition:
-    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.28s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.25s ease;
 }
 
-.stele-card:hover {
-  border-color: rgba(189, 56, 63, 0.55);
+.paper-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
-/* Hide scrollbars cleanly on mobile horizontal chip strip */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Utility marquee loop (36s linear per design contract) */
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-marquee {
-  animation: marquee-scroll 36s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Ancient Greek coin stamp rotation (28s linear per design contract) */
-@keyframes coin-spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-coin-spin {
-  transform-origin: center;
-  animation: coin-spin 28s linear infinite;
-}
-
-/* Flowing Fates thread signal lines inside FatesPipelineDiagram */
-@keyframes thread-flow {
-  0% {
-    stroke-dashoffset: 36;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.animate-thread-flow {
-  animation: thread-flow 1.8s linear infinite;
-}
-
-/* Accessible focus outlines */
 :focus-visible {
-  outline: 2px solid #bd383f;
+  outline: 2px solid var(--accent-terracotta);
   outline-offset: 2px;
 }
 
-/* Global reduced-motion contract */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-marquee,
-  .animate-coin-spin,
-  .animate-thread-flow {
-    animation: none !important;
-    stroke-dashoffset: 0 !important;
+  .paper-card-interactive:hover {
+    transform: none;
   }
 }
