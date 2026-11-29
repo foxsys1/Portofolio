@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowUp, ArrowUpRight, Check, Copy, Mail, MapPin } from "lucide-react";
 import { IDENTITY, NAV_LINKS } from "@/lib/data";
 import Reveal from "@/components/Reveal";
-import RegistrationMark from "@/components/svg/RegistrationMark";
+import SteleCorner from "@/components/svg/SteleCorner";
 
 export default function ContactFooter() {
   const [copied, setCopied] = useState(false);
@@ -44,61 +44,77 @@ export default function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-[#17140F] pb-12 pt-20 text-[#EDE6D8] sm:pb-14 sm:pt-28 lg:pt-32"
+      className="relative overflow-x-clip bg-[#191412] pb-12 pt-20 text-[#F6EFE4] sm:pb-14 sm:pt-24 lg:pt-28"
     >
-      {/* Subtle SVG pattern dot backdrop (zero individual dot circles) */}
+      {/* Subtle architectural pattern backdrop */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-40 select-none"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-35 select-none"
       >
         <defs>
           <pattern
-            id="contact-instrument-dots"
-            width="28"
-            height="28"
+            id="contact-obsidian-grid"
+            width="32"
+            height="32"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="2" cy="2" r="1" fill="#EDE6D8" fillOpacity="0.1" />
+            <circle cx="2" cy="2" r="1" fill="#F6EFE4" fillOpacity="0.14" />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#contact-instrument-dots)" />
+        <rect width="100%" height="100%" fill="url(#contact-obsidian-grid)" />
       </svg>
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        {/* Editorial Dark Contact Frame */}
+      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
+        {/* Framed Obsidian Contact Stele */}
         <Reveal>
-          <div className="relative border border-[#EDE6D8]/16 bg-[#211D16] p-7 sm:p-10 lg:p-14">
-            <RegistrationMark className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 text-[#EDE6D8]" />
-            <RegistrationMark className="absolute right-0 top-0 translate-x-1/2 -translate-y-1/2 text-[#EDE6D8]" />
-            <RegistrationMark className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 text-[#EDE6D8]" />
-            <RegistrationMark className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 text-[#EDE6D8]" />
+          <div className="relative border border-[#F6EFE4]/16 bg-[#241D1A] p-6 sm:p-10 lg:p-14">
+            <SteleCorner
+              position="tl"
+              tone="bronze"
+              className="absolute left-3 top-3"
+            />
+            <SteleCorner
+              position="tr"
+              tone="bronze"
+              className="absolute right-3 top-3"
+            />
+            <SteleCorner
+              position="bl"
+              tone="bronze"
+              className="absolute bottom-3 left-3"
+            />
+            <SteleCorner
+              position="br"
+              tone="bronze"
+              className="absolute bottom-3 right-3"
+            />
 
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-              {/* Left Pitch & CTAs */}
-              <div className="lg:col-span-7">
+              {/* Left Pitch & Pill CTAs */}
+              <div className="min-w-0 lg:col-span-7">
                 <div className="flex items-baseline gap-3">
-                  <span className="font-serif text-3xl italic leading-none text-[#A85C33] sm:text-4xl">
-                    05
+                  <span className="font-display text-[32px] font-bold leading-none text-[#EC8870] sm:text-[38px]">
+                    VI
                   </span>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C08A2E]">
-                    Contact · {IDENTITY.availability}
+                  <p className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#D58E1A]">
+                    Chapter VI · {IDENTITY.availability}
                   </p>
                 </div>
 
-                <h2 className="mt-4 font-display text-[clamp(34px,4.4vw,58px)] font-bold leading-[0.98] tracking-[-0.03em] text-[#EDE6D8]">
-                  Need an AI workflow, ML study, or production web build?
+                <h2 className="mt-4 font-display text-[clamp(29px,3.6vw,50px)] font-bold leading-[1.04] tracking-[-0.025em] text-[#F6EFE4]">
+                  Commission an AI agent pipeline, ML benchmark, or production system.
                 </h2>
 
-                <p className="mt-5 max-w-[54ch] text-[17px] leading-[1.62] text-[#A69D8E]">
-                  Available for freelance AI and automation pipelines, Next.js
-                  engineering, and paid software or ML internships. I respond
-                  directly from Yogyakarta ({IDENTITY.timezone}).
+                <p className="mt-5 max-w-[54ch] text-[16px] leading-[1.62] text-[#BEB3A3] sm:text-[17px]">
+                  Open for freelance AI and automation workflows, tabular ML
+                  studies, and paid software or machine learning internships.
+                  Replies directly from Yogyakarta ({IDENTITY.timezone}).
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${IDENTITY.email}`}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#A85C33] px-6 py-3 text-[15px] font-medium text-[#FBF7F0] transition-colors duration-[420ms] hover:bg-[#8F4B26] sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#BD383F] px-6 py-3 font-sans text-[14px] font-medium leading-[1.2] text-[#FBF7F0] transition-colors duration-[420ms] hover:bg-[#99262D] sm:w-auto"
                   >
                     <Mail className="h-4 w-4" strokeWidth={1.75} />
                     <span>Send Email</span>
@@ -108,12 +124,12 @@ export default function ContactFooter() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="group inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-[#EDE6D8] bg-[#17140F] px-6 py-3 font-mono text-xs uppercase tracking-[0.12em] text-[#EDE6D8] transition-colors duration-[420ms] hover:border-[#EDE6D8] hover:bg-[#EDE6D8] hover:text-[#191613] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C08A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#211D16] sm:w-auto"
+                    className="group inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#F6EFE4]/70 bg-[#191412] px-6 py-3 font-mono text-[12px] uppercase tracking-[0.11em] text-[#F6EFE4] transition-colors duration-[420ms] hover:border-[#F6EFE4] hover:bg-[#F6EFE4] hover:text-[#191412] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D58E1A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#241D1A] sm:w-auto"
                   >
                     {copied ? (
                       <>
                         <Check
-                          className="h-4 w-4 text-[#52B5AA] transition-colors duration-[420ms] group-hover:text-[#17625B]"
+                          className="h-4 w-4 text-[#63BDBB] transition-colors group-hover:text-[#2B5B51]"
                           strokeWidth={2}
                         />
                         <span>Copied Email</span>
@@ -132,14 +148,14 @@ export default function ContactFooter() {
               </div>
 
               {/* Right Verified Channels */}
-              <div className="space-y-3 lg:col-span-5">
-                <div className="border border-[#EDE6D8]/14 bg-[#17140F] p-4">
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#A69D8E]">
+              <div className="min-w-0 space-y-3 lg:col-span-5">
+                <div className="border border-[#F6EFE4]/16 bg-[#191412] p-4">
+                  <span className="block font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#BEB3A3]">
                     Direct Email
                   </span>
                   <a
                     href={`mailto:${IDENTITY.email}`}
-                    className="mt-1.5 block break-all font-mono text-sm text-[#EDE6D8] transition-colors hover:text-[#C08A2E]"
+                    className="mt-1.5 block break-all font-mono text-[13px] text-[#F6EFE4] transition-colors hover:text-[#EC8870]"
                   >
                     {IDENTITY.email}
                   </a>
@@ -150,18 +166,18 @@ export default function ContactFooter() {
                     href={IDENTITY.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between border border-[#EDE6D8]/14 bg-[#17140F] p-4 transition-colors duration-[420ms] hover:border-[#A85C33]"
+                    className="group flex min-w-0 items-center justify-between gap-2 border border-[#F6EFE4]/16 bg-[#191412] p-4 transition-colors duration-[420ms] hover:border-[#BD383F]"
                   >
                     <div className="min-w-0">
-                      <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#A69D8E]">
+                      <span className="block font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#BEB3A3]">
                         GitHub
                       </span>
-                      <span className="mt-1 block truncate font-mono text-xs text-[#EDE6D8] group-hover:text-[#C08A2E]">
+                      <span className="mt-1 block font-mono text-[12px] text-[#F6EFE4] group-hover:text-[#EC8870]">
                         foxsys1
                       </span>
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[#A69D8E] transition-colors group-hover:text-[#A85C33]"
+                      className="h-4 w-4 shrink-0 text-[#BEB3A3] transition-colors group-hover:text-[#EC8870]"
                       strokeWidth={1.75}
                     />
                   </a>
@@ -170,26 +186,26 @@ export default function ContactFooter() {
                     href={IDENTITY.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between border border-[#EDE6D8]/14 bg-[#17140F] p-4 transition-colors duration-[420ms] hover:border-[#A85C33]"
+                    className="group flex min-w-0 items-center justify-between gap-2 border border-[#F6EFE4]/16 bg-[#191412] p-4 transition-colors duration-[420ms] hover:border-[#BD383F]"
                   >
                     <div className="min-w-0">
-                      <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#A69D8E]">
+                      <span className="block font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#BEB3A3]">
                         LinkedIn
                       </span>
-                      <span className="mt-1 block truncate font-mono text-xs text-[#EDE6D8] group-hover:text-[#C08A2E]">
+                      <span className="mt-1 block font-mono text-[12px] text-[#F6EFE4] group-hover:text-[#EC8870]">
                         yazid-ata
                       </span>
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[#A69D8E] transition-colors group-hover:text-[#A85C33]"
+                      className="h-4 w-4 shrink-0 text-[#BEB3A3] transition-colors group-hover:text-[#EC8870]"
                       strokeWidth={1.75}
                     />
                   </a>
                 </div>
 
-                <div className="flex items-center gap-2 pt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#A69D8E]">
+                <div className="flex items-center gap-2 pt-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#BEB3A3]">
                   <MapPin
-                    className="h-3.5 w-3.5 shrink-0 text-[#C08A2E]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#63BDBB]"
                     strokeWidth={1.75}
                   />
                   <span>
@@ -203,57 +219,57 @@ export default function ContactFooter() {
         </Reveal>
 
         {/* Bottom Integrated Colophon */}
-        <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#EDE6D8]/14 pt-8 lg:grid-cols-[auto_1fr_auto] lg:items-center">
-          {/* Column 1: Identity block */}
-          <div className="flex items-center gap-3.5">
+        <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#F6EFE4]/16 pt-8 lg:grid-cols-[auto_1fr_auto] lg:items-center">
+          {/* Identity Emblem */}
+          <div className="flex min-w-0 items-center gap-3.5">
             <Image
               src="/assets/emblem.svg"
               alt="Yazid Ata studio emblem"
               width={28}
               height={28}
-              className="h-7 w-7 shrink-0 border border-[#EDE6D8]/20 object-cover"
+              className="h-7 w-7 shrink-0 border border-[#F6EFE4]/20 object-cover"
             />
-            <div className="flex flex-col font-mono text-[11px] uppercase leading-[1.45] tracking-[0.12em]">
-              <span className="text-[#EDE6D8]">{IDENTITY.fullName}</span>
-              <span className="text-[#A69D8E]">
+            <div className="flex min-w-0 flex-col font-mono text-[11px] uppercase leading-[1.45] tracking-[0.11em]">
+              <span className="text-[#F6EFE4]">{IDENTITY.fullName}</span>
+              <span className="text-[#BEB3A3]">
                 {IDENTITY.location} ({IDENTITY.timezone})
               </span>
             </div>
           </div>
 
-          {/* Column 2: Centered Back to top control with thin dashed rule */}
-          <div className="flex w-full items-center gap-3">
+          {/* Back to Top Control */}
+          <div className="flex w-full min-w-0 items-center gap-3">
             <span
               aria-hidden="true"
-              className="h-px flex-1 border-t border-dashed border-[#EDE6D8]/28"
+              className="h-px flex-1 border-t border-dashed border-[#F6EFE4]/25"
             />
             <a
               href="#intro"
               onClick={handleBackToTop}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 px-3 font-mono text-[12px] uppercase tracking-[0.14em] text-[#EDE6D8] transition-colors duration-[420ms] hover:text-[#C08A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C08A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17140F]"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 px-3 font-mono text-[12px] uppercase tracking-[0.11em] text-[#F6EFE4] transition-colors duration-[420ms] hover:text-[#D58E1A]"
             >
               <span>Back to top</span>
               <ArrowUp
-                className="h-3.5 w-3.5 shrink-0 text-[#C08A2E]"
+                className="h-3.5 w-3.5 shrink-0 text-[#D58E1A]"
                 strokeWidth={1.75}
               />
             </a>
             <span
               aria-hidden="true"
-              className="h-px flex-1 border-t border-dashed border-[#EDE6D8]/28"
+              className="h-px flex-1 border-t border-dashed border-[#F6EFE4]/25"
             />
           </div>
 
-          {/* Column 3: Footer nav links and social icons */}
+          {/* Footer Navigation & Socials */}
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-0.5 gap-y-1 font-mono text-[12px] uppercase tracking-[0.12em] text-[#A69D8E] lg:justify-end"
+            className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1 font-mono text-[12px] uppercase tracking-[0.11em] text-[#BEB3A3] lg:justify-end"
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-[44px] items-center px-3 text-[12px] transition-colors duration-[420ms] hover:text-[#EDE6D8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C08A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17140F]"
+                className="inline-flex min-h-[44px] items-center px-3 transition-colors duration-[420ms] hover:text-[#F6EFE4]"
               >
                 {link.label}
               </a>
@@ -264,7 +280,7 @@ export default function ContactFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-[12px] text-[#A69D8E] transition-colors duration-[420ms] hover:text-[#C08A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C08A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17140F]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2.5 text-[#BEB3A3] transition-colors duration-[420ms] hover:text-[#D58E1A]"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -281,7 +297,7 @@ export default function ContactFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-[12px] text-[#A69D8E] transition-colors duration-[420ms] hover:text-[#C08A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C08A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17140F]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2.5 text-[#BEB3A3] transition-colors duration-[420ms] hover:text-[#D58E1A]"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -293,7 +309,7 @@ export default function ContactFooter() {
               </svg>
             </a>
 
-            <span className="inline-flex min-h-[44px] items-center px-2 text-[12px] text-[#A69D8E]">
+            <span className="inline-flex min-h-[44px] items-center px-2 text-[#BEB3A3]">
               2026
             </span>
           </nav>

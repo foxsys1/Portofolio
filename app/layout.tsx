@@ -3,52 +3,42 @@ import localFont from "next/font/local";
 import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
-const cabinetGrotesk = localFont({
+const zodiak = localFont({
   src: [
     {
-      path: "../public/fonts/cabinet-grotesk/cabinet-grotesk-400-normal.woff2",
+      path: "../public/fonts/zodiak/zodiak-400-normal.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../public/fonts/cabinet-grotesk/cabinet-grotesk-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/cabinet-grotesk/cabinet-grotesk-700-normal.woff2",
+      path: "../public/fonts/zodiak/zodiak-700-normal.woff2",
       weight: "700",
       style: "normal",
     },
   ],
-  variable: "--font-cabinet",
+  variable: "--font-zodiak",
   display: "swap",
 });
 
-const sentient = localFont({
+const satoshi = localFont({
   src: [
     {
-      path: "../public/fonts/sentient/sentient-400-normal.woff2",
+      path: "../public/fonts/satoshi/satoshi-400-normal.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../public/fonts/sentient/sentient-400-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-    {
-      path: "../public/fonts/sentient/sentient-500-normal.woff2",
+      path: "../public/fonts/satoshi/satoshi-500-normal.woff2",
       weight: "500",
       style: "normal",
     },
     {
-      path: "../public/fonts/sentient/sentient-500-italic.woff2",
-      weight: "500",
-      style: "italic",
+      path: "../public/fonts/satoshi/satoshi-700-normal.woff2",
+      weight: "700",
+      style: "normal",
     },
   ],
-  variable: "--font-sentient",
+  variable: "--font-satoshi",
   display: "swap",
 });
 
@@ -65,15 +55,15 @@ const jetbrainsMono = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F4EFE6",
+  themeColor: "#F6EFE4",
   colorScheme: "light",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portofolio-blue-rho-28.vercel.app"),
-  title: "Yazid Ata | AI/ML & Automation Engineer",
+  title: "Yazid Ata | AI/ML & Autonomous Systems Engineer",
   description:
-    "Information Engineering at UGM, Yogyakarta (UTC+7). Autonomous AI agent pipelines, disciplined tabular ML benchmarks, and production web platforms.",
+    "Information Engineering at Universitas Gadjah Mada (UGM), Yogyakarta (UTC+7). Autonomous AI agent pipelines, leak-free tabular ML benchmarks, and production systems.",
   authors: [
     {
       name: "Muhammad Arifudin Yazid Ata",
@@ -81,17 +71,17 @@ export const metadata: Metadata = {
     },
   ],
   openGraph: {
-    title: "Yazid Ata | AI/ML & Automation Engineer",
+    title: "Yazid Ata | AI/ML & Autonomous Systems Engineer",
     description:
-      "Autonomous AI agent stacks, leak-free ML benchmarks, and production web systems from Yogyakarta (UTC+7).",
+      "Self-hosted autonomous agent stacks, chronological ML benchmarks, and measured engineering systems from Yogyakarta (UTC+7).",
     url: "https://portofolio-blue-rho-28.vercel.app",
     siteName: "Yazid Ata",
     images: [
       {
-        url: "/assets/hero-desk-plate.png",
-        width: 1600,
-        height: 1125,
-        alt: "Warm editorial desk illustration for Yazid Ata portfolio",
+        url: "/assets/hero-temple-talos.png",
+        width: 1024,
+        height: 1024,
+        alt: "Cut-paper Greek temple illustration showing the bronze automaton Talos orchestrating signal lines inside the workshop of Hephaestus",
       },
     ],
     locale: "en_US",
@@ -99,10 +89,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yazid Ata | AI/ML & Automation Engineer",
+    title: "Yazid Ata | AI/ML & Autonomous Systems Engineer",
     description:
-      "Autonomous AI agent stacks, leak-free ML benchmarks, and production web systems from Yogyakarta (UTC+7).",
-    images: ["/assets/hero-desk-plate.png"],
+      "Self-hosted autonomous agent stacks, chronological ML benchmarks, and measured engineering systems from Yogyakarta (UTC+7).",
+    images: ["/assets/hero-temple-talos.png"],
   },
   icons: {
     icon: "/assets/emblem.svg",
@@ -118,9 +108,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cabinetGrotesk.variable} ${sentient.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${zodiak.variable} ${satoshi.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#F4EFE6] font-sans text-[#191613] antialiased selection:bg-[#A85C33]/20 selection:text-[#191613]">
+      <body className="min-h-screen bg-[#F6EFE4] font-sans text-[#191412] antialiased selection:bg-[#BD383F]/20 selection:text-[#191412]">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

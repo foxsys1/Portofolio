@@ -1,42 +1,55 @@
 import Reveal from "@/components/Reveal";
-import PipelineDiagram from "@/components/svg/PipelineDiagram";
-import RegistrationMark from "@/components/svg/RegistrationMark";
+import FatesPipelineDiagram from "@/components/svg/FatesPipelineDiagram";
+import SteleCorner from "@/components/svg/SteleCorner";
 
 export default function PipelineBand() {
   return (
     <section
       id="pipeline"
-      className="relative bg-[#17140F] py-20 text-[#EDE6D8] sm:py-28 lg:py-32"
+      className="relative overflow-x-clip bg-[#191412] py-20 text-[#F6EFE4] sm:py-24 lg:py-28"
     >
-      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        {/* Corner editorial crosshairs in cream ink */}
-        <RegistrationMark className="absolute left-5 top-0 text-[#EDE6D8] sm:left-8 lg:left-10" />
-        <RegistrationMark className="absolute right-5 top-0 text-[#EDE6D8] sm:right-8 lg:right-10" />
+      <div className="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
+        {/* Classical architectural bronze corners at band top */}
+        <SteleCorner
+          position="tl"
+          tone="bronze"
+          className="absolute left-5 top-0 sm:left-8 lg:left-10"
+        />
+        <SteleCorner
+          position="tr"
+          tone="bronze"
+          className="absolute right-5 top-0 sm:right-8 lg:right-10"
+        />
 
         <Reveal>
           <div className="grid grid-cols-1 gap-6 pb-10 pt-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C08A2E]">
-                Systems Instrument · Self-Hosted Automation Architecture
-              </p>
-              <h2 className="mt-3 font-display text-[clamp(34px,4.2vw,58px)] font-bold leading-[0.98] tracking-[-0.03em] text-[#EDE6D8]">
-                Autonomous agent pipeline with quota failover.
+            <div className="min-w-0 lg:col-span-7">
+              <div className="flex items-baseline gap-3">
+                <span className="font-display text-[32px] font-bold leading-none text-[#EC8870] sm:text-[38px]">
+                  II
+                </span>
+                <p className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#D58E1A]">
+                  Chapter II · The Fates Thread Pipeline
+                </p>
+              </div>
+              <h2 className="mt-3 font-display text-[clamp(29px,3.3vw,46px)] font-bold leading-[1.04] tracking-[-0.025em] text-[#F6EFE4]">
+                Autonomous agent routing with multi-provider quota failover.
               </h2>
             </div>
 
-            <div className="lg:col-span-5">
-              <p className="max-w-[54ch] text-[17px] leading-[1.62] text-[#A69D8E]">
-                One dark instrument band to show how the stack actually moves
-                packets: messaging triggers into n8n and Hermes Agent, resilient
-                9Router fallback, and automated code shipping to GitHub and
-                Vercel. Select any node to inspect its role.
+            <div className="min-w-0 lg:col-span-5">
+              <p className="max-w-[54ch] text-[16px] leading-[1.62] text-[#BEB3A3] sm:text-[17px]">
+                Every task enters over Telegram or webhooks, passes through n8n
+                and Hermes Agent orchestration, falls back cleanly via 9Router
+                when quotas exhaust, and ships verified commits through
+                Antigravity CLI, GitHub, and Vercel. Select any stage below.
               </p>
             </div>
           </div>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <PipelineDiagram />
+          <FatesPipelineDiagram />
         </Reveal>
       </div>
     </section>

@@ -10,58 +10,58 @@ import ToolkitSection from "@/components/ToolkitSection";
 import ContactFooter from "@/components/ContactFooter";
 import EdgeTab from "@/components/EdgeTab";
 import GrainOverlay from "@/components/svg/GrainOverlay";
-import WaveDivider from "@/components/svg/WaveDivider";
+import MeanderFrieze from "@/components/svg/MeanderFrieze";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#F4EFE6] text-[#191613]">
-      {/* Global tactile paper grain (single feTurbulence filter across page) */}
+    <div className="relative min-h-screen bg-[#F6EFE4] text-[#191412]">
+      {/* Global single feTurbulence papyrus grain overlay */}
       <GrainOverlay />
 
-      {/* Fixed vertical right-edge availability tab (xl+) */}
+      {/* Fixed right-edge availability tab (min-width: 1400px outer margin only) */}
       <EdgeTab />
 
-      {/* Band 1: Full-bleed utility ticker */}
+      {/* Band 1: Full-bleed sand utility marquee */}
       <UtilityMarquee />
 
-      {/* Band 2: Borderless warm editorial header */}
+      {/* Band 2: Parchment editorial header */}
       <Header />
 
       <main className="relative overflow-x-clip">
-        {/* Band 3: Asymmetric editorial hero + dashed desk plate card */}
+        {/* Band 3: Asymmetric 12-col Hero with Doric pediment plate & laurel metrics */}
         <Hero />
 
-        {/* Seam 1: Hero horizon wave */}
-        <WaveDivider variant="hero-horizon" />
+        {/* Seam 1: Greek key meander frieze on parchment */}
+        <MeanderFrieze variant="parchment-band" />
 
-        {/* Band 4: Sticky numbered editorial index rail */}
+        {/* Band 4: Sticky Roman numeral chapter rail (I to VI) */}
         <IndexRail />
 
-        {/* Band 5: Flagship Work sharp 0px-radius bento */}
+        {/* Band 5: Chapter I Flagship Work steles */}
         <WorkSection />
 
-        {/* Seam 2: Light paper into dark instrument pipeline band */}
-        <WaveDivider variant="light-to-dark" />
+        {/* Seam 2: Parchment into obsidian meander frieze */}
+        <MeanderFrieze variant="parchment-to-obsidian" />
 
-        {/* Band 6: Single dark instrument band above footer */}
+        {/* Band 6: Chapter II Obsidian Fates Thread Pipeline */}
         <PipelineBand />
 
-        {/* Seam 3: Dark instrument back to warm paper */}
-        <WaveDivider variant="dark-to-light" flip />
+        {/* Seam 3: Obsidian back to parchment meander frieze */}
+        <MeanderFrieze variant="obsidian-to-parchment" />
 
-        {/* Band 7: ML Lab case-study rows */}
+        {/* Band 7: Chapter III Oracle ML Lab & benchmark ledgers */}
         <MlLabSection />
 
-        {/* Band 8: Experience numbered editorial list */}
+        {/* Band 8: Chapter IV Education Tablet & 5-entry chronicle */}
         <ExperienceSection />
 
-        {/* Band 9: Toolkit warm pastel pill grid */}
+        {/* Band 9: Chapter V Toolkit with 21 local monochrome icons */}
         <ToolkitSection />
 
-        {/* Seam 4: Warm paper into dark contact footer */}
-        <WaveDivider variant="light-to-dark" flip />
+        {/* Seam 4: Parchment into obsidian meander frieze */}
+        <MeanderFrieze variant="parchment-to-obsidian" />
 
-        {/* Band 10: Dark instrument contact + integrated footer */}
+        {/* Band 10: Chapter VI Obsidian Contact & Colophon */}
         <ContactFooter />
       </main>
     </div>

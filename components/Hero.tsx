@@ -2,152 +2,111 @@ import Image from "next/image";
 import { ArrowDownRight } from "lucide-react";
 import { HERO_METRICS, IDENTITY } from "@/lib/data";
 import Reveal from "@/components/Reveal";
-import MarginDash from "@/components/svg/MarginDash";
-import CircledEmphasis from "@/components/svg/CircledEmphasis";
-import CalloutArrow from "@/components/svg/CalloutArrow";
-import DashedRainbowArc from "@/components/svg/DashedRainbowArc";
-import RotatingStamp from "@/components/svg/RotatingStamp";
+import DoricPediment from "@/components/svg/DoricPediment";
+import LaurelBracket from "@/components/svg/LaurelBracket";
+import BrushUnderline from "@/components/svg/BrushUnderline";
+import GreekCoinStamp from "@/components/svg/GreekCoinStamp";
 
 export default function Hero() {
   return (
     <section
       id="intro"
-      className="relative overflow-x-clip bg-[#F4EFE6] pb-8 pt-4 sm:pb-10 sm:pt-6 lg:pb-10 lg:pt-5"
+      className="relative overflow-x-clip bg-[#F6EFE4] pb-10 pt-6 sm:pb-12 sm:pt-8 lg:pb-10 lg:pt-6"
     >
-      {/* 9-row warm dashed arc clipped cleanly to Hero right edge */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-28 top-6 z-0 w-[360px] sm:-right-24 sm:-top-4 sm:w-[540px] lg:-right-24 lg:-top-10 lg:w-[680px]"
-      >
-        <DashedRainbowArc className="h-auto w-full" />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1.18fr)] lg:items-center lg:gap-10">
-          {/* Left Column (editorial spine) */}
-          <div className="min-w-0 max-w-[560px]">
+      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: 5 cols editorial thesis, CTAs, and laurel-framed verified proof */}
+          <div className="min-w-0 lg:col-span-5">
             <Reveal>
-              {/* Balanced 2-line 11px eyebrow: full text visible at 390px and desktop */}
-              <p
-                data-hero-eyebrow
-                className="max-w-full font-mono text-[11px] uppercase leading-[1.5] tracking-[0.1em] text-[#9E6B1E]"
-              >
-                <span className="block">AI/ML + Automation Engineer</span>
-                <span className="block text-[#6B6257]">
+              <div className="space-y-1">
+                <p className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#8A5908]">
+                  Workshop of Hephaestus · AI/ML &amp; Autonomous Systems
+                </p>
+                <p className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#625850]">
                   {IDENTITY.affiliation}
-                </span>
-              </p>
+                </p>
+              </div>
 
-              {/* Big calm Cabinet Grotesk display H1: explicit 3 balanced lines */}
-              <h1 className="mt-3 font-display text-[clamp(42px,5.5vw,88px)] font-bold leading-[0.94] tracking-[-0.035em] text-[#191613]">
-                <span className="block whitespace-nowrap">AI agents</span>
-                <span className="block whitespace-nowrap">
-                  <span className="font-medium text-[#A85C33]">and</span>{" "}
-                  <span className="relative inline-block pb-1">
-                    measured
-                    <svg
-                      viewBox="0 0 240 16"
-                      fill="none"
-                      aria-hidden="true"
-                      data-svg-mark="headline-underline"
-                      preserveAspectRatio="none"
-                      className="pointer-events-none absolute -bottom-0.5 left-0 h-3 w-full overflow-visible select-none"
-                    >
-                      <path
-                        d="M3 11 C58 4, 152 3, 237 10"
-                        stroke="#A85C33"
-                        strokeWidth={2.5}
-                        strokeLinecap="round"
-                        vectorEffect="non-scaling-stroke"
-                      />
-                    </svg>
+              <h1 className="mt-3 font-display text-[clamp(36px,4.4vw,64px)] font-bold leading-[0.98] tracking-[-0.03em] text-[#191412]">
+                <span className="block">Autonomous</span>
+                <span className="block">
+                  <span className="font-normal text-[#BD383F]">AI &amp;</span>{" "}
+                  <span className="inline-block">
+                    <span>measured</span>
+                    <BrushUnderline className="mt-0.5" />
                   </span>
                 </span>
-                <span className="block whitespace-nowrap">ML systems.</span>
+                <span className="block">ML systems.</span>
               </h1>
 
-              {/* Sentient 400 italic editorial sub-line with MarginDash + curved terracotta callout arrow toward metric strip */}
-              <div className="relative mt-4">
-                <div className="flex items-start gap-3">
-                  <MarginDash className="mt-2" />
-                  <p className="max-w-[44ch] font-serif text-[clamp(17px,1.45vw,21px)] italic leading-[1.38] tracking-[-0.01em] text-[#433C34]">
-                    {IDENTITY.positioningSubline}
-                  </p>
-                </div>
+              <p className="mt-4 max-w-[44ch] font-sans text-[clamp(16px,1.35vw,19px)] font-normal leading-[1.5] tracking-[-0.005em] text-[#3B322C]">
+                {IDENTITY.positioningSubline}
+              </p>
 
-                {/* Curved terracotta 2.5px callout arrow sweeping from sub-line toward metric strip */}
-                <CalloutArrow
-                  direction="subline-curve"
-                  className="absolute -bottom-[112px] right-1 hidden h-[110px] w-12 sm:block lg:right-2"
+              {/* Primary and secondary pill CTAs */}
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#BD383F] px-5 py-2.5 font-sans text-[14px] font-medium leading-[1.2] text-[#FBF7F0] transition-colors duration-[420ms] hover:bg-[#99262D]"
+                >
+                  <span>Start a Project</span>
+                  <ArrowDownRight className="h-4 w-4" strokeWidth={1.75} />
+                </a>
+
+                <a
+                  href="#work"
+                  className="inline-flex items-center justify-center rounded-full border border-[#191412]/25 bg-[#FBF7F0] px-5 py-2.5 font-sans text-[14px] font-medium leading-[1.2] text-[#191412] transition-colors duration-[420ms] hover:border-[#BD383F] hover:text-[#BD383F]"
+                >
+                  Inspect Flagship Work
+                </a>
+              </div>
+
+              {/* Availability pill */}
+              <div className="mt-3.5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#2B5B51]/30 bg-[#FBF7F0] px-3.5 py-1.5">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full bg-[#2B5B51]"
                 />
-
-                {/* Action pills (max 2 CTAs) + availability status pill */}
-                <div className="mt-5 flex flex-wrap items-center gap-2.5 pr-10 sm:pr-14">
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A85C33] px-5 py-2.5 text-[15px] font-medium text-[#FBF7F0] transition-colors duration-[420ms] hover:bg-[#8F4B26]"
-                  >
-                    <span>Start a Project</span>
-                    <ArrowDownRight className="h-4 w-4" strokeWidth={1.75} />
-                  </a>
-
-                  <a
-                    href="#work"
-                    className="inline-flex items-center justify-center rounded-full border border-[#191613]/25 bg-[#FBF7F0] px-5 py-2.5 text-[15px] font-medium text-[#191613] transition-colors duration-[420ms] hover:border-[#A85C33] hover:text-[#A85C33]"
-                  >
-                    View Flagship Work
-                  </a>
-                </div>
-
-                <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border border-[#17625B]/25 bg-[#FBF7F0] px-3.5 py-1">
-                  <span
-                    aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-full bg-[#17625B]"
-                  />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.11em] text-[#17625B]">
-                    {IDENTITY.availability}
-                  </span>
-                </div>
+                <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#2B5B51]">
+                  {IDENTITY.availability}
+                </span>
               </div>
             </Reveal>
 
-            {/* Verified proof strip with CalloutArrow & CircledEmphasis on 0.7491 and 38,148 ONLY */}
-            <Reveal delay={0.12} className="mt-5 border-t border-[#191613]/16 pt-4">
-              <div className="flex items-end justify-between gap-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.13em] text-[#6B6257]">
-                  Verified hold-out &amp; Lichess dataset proof
-                </p>
-                <CalloutArrow
-                  direction="down-left"
-                  className="h-6 w-11 shrink-0 sm:hidden"
-                />
-              </div>
+            {/* Laurel-framed verified metrics strip */}
+            <Reveal
+              delay={0.1}
+              className="mt-6 border-t border-[#191412]/16 pt-4"
+            >
+              <p className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#625850]">
+                Verified Hold-out &amp; Lichess Corpus Proof
+              </p>
 
-              <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3">
+              <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {HERO_METRICS.map((metric, idx) => (
                   <div
                     key={metric.id}
-                    className={
-                      idx === 2
-                        ? "col-span-2 border-t border-[#191613]/12 pt-3 sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0"
+                    className={`min-w-0 ${
+                      idx > 0
+                        ? "border-t border-[#191412]/12 pt-3 sm:border-l sm:border-t-0 sm:pl-3.5 sm:pt-0"
                         : ""
-                    }
+                    }`}
                   >
-                    <div className="font-mono text-[22px] leading-none tracking-[-0.02em] text-[#191613] tabular-nums sm:text-[24px]">
-                      {metric.circled ? (
-                        <CircledEmphasis delay={0.18 + idx * 0.12}>
-                          {metric.value}
-                        </CircledEmphasis>
-                      ) : (
-                        <span className="inline-block py-0.5">
-                          {metric.value}
-                        </span>
+                    <div className="inline-flex items-center gap-1">
+                      {metric.laurelFramed && (
+                        <LaurelBracket side="left" delay={0.14 + idx * 0.1} />
+                      )}
+                      <span className="font-mono text-[20px] leading-none tracking-[-0.02em] text-[#191412] tabular-nums xl:text-[22px]">
+                        {metric.value}
+                      </span>
+                      {metric.laurelFramed && (
+                        <LaurelBracket side="right" delay={0.14 + idx * 0.1} />
                       )}
                     </div>
-                    <p className="mt-2 text-[13px] font-medium text-[#191613]">
+                    <p className="mt-1.5 font-sans text-[13px] font-medium leading-[1.3] text-[#191412]">
                       {metric.label}
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] leading-[1.4] text-[#6B6257]">
+                    <p className="mt-0.5 font-mono text-[11px] leading-[1.4] text-[#625850]">
                       {metric.detail}
                     </p>
                   </div>
@@ -156,47 +115,55 @@ export default function Hero() {
             </Reveal>
           </div>
 
-          {/* Right Column (focal dashed-border cream card + rotating stamp) */}
-          <Reveal delay={0.08} className="relative min-w-0">
-            <div className="relative pb-2 sm:pb-4 sm:pl-5">
-              {/* Signature Direction D 26px dashed card with full-bleed landscape desk plate */}
-              <figure
-                data-hero-card
-                className="hero-dashed-card relative z-10 overflow-hidden"
-              >
-                <div className="relative w-full overflow-hidden bg-[#FBF7F0]">
-                  <Image
-                    src="/assets/hero-desk-plate.png"
-                    alt="Warm flat-ink overhead desk illustration with a notebook node graph, chess piece, terracotta planters, teal mug, and laptop on cream paper"
-                    width={1600}
-                    height={1125}
-                    priority
-                    className="block h-auto w-full object-cover"
-                  />
-                </div>
+          {/* Right Column: 7 cols Doric temple plate + dedicated outer gutter for Greek Coin Stamp */}
+          <Reveal delay={0.08} className="min-w-0 lg:col-span-7">
+            <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-end xl:gap-5">
+              {/* Doric Pediment + 0px Marble Stele Plate (bottom stays well under 880px on 1440x900) */}
+              <figure className="w-full max-w-[500px] lg:mx-auto xl:mx-0">
+                <DoricPediment />
 
-                {/* Caption strip cleanly below the plate inside the dashed card */}
-                <figcaption className="flex flex-col justify-between gap-2.5 border-t border-[#191613]/14 bg-[#FBF7F0] px-5 py-3.5 sm:flex-row sm:items-center sm:px-5 sm:py-3.5">
-                  <div>
-                    <p className="font-serif text-[16px] italic leading-[1.32] text-[#191613]">
-                      Workbench: agent graph, move-20 chess study, daily build notes.
-                    </p>
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.13em] text-[#6B6257]">
-                      {IDENTITY.shortName} · {IDENTITY.location} ({IDENTITY.timezone})
-                    </p>
-                  </div>
-                  <div className="inline-flex shrink-0 items-center gap-2 border border-[#17625B]/30 bg-[#D8E8E5]/55 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.11em] text-[#17625B]">
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[#17625B]"
+                <div className="border-x border-b border-[#191412]/20 bg-[#FBF7F0]">
+                  <div className="w-full bg-[#EAE0D0]">
+                    <Image
+                      src="/assets/hero-temple-talos.png"
+                      alt="Cut-paper Greek Doric temple illustration where the bronze automaton Talos orchestrates golden signal lamps above stylized Aegean waves"
+                      width={1024}
+                      height={1024}
+                      priority
+                      className="block aspect-square w-full object-cover"
                     />
-                    <span>n8n · CatBoost · Next.js</span>
                   </div>
-                </figcaption>
+
+                  {/* Sibling editorial caption below the plate (zero text overlay on image) */}
+                  <figcaption className="flex flex-col justify-between gap-2 border-t border-[#191412]/16 bg-[#FBF7F0] px-4 py-3 sm:flex-row sm:items-center sm:px-5">
+                    <div className="min-w-0">
+                      <p className="font-display text-[15px] font-bold leading-[1.25] text-[#191412]">
+                        Plate 00: Talos &amp; the Autonomous Workshop
+                      </p>
+                      <p className="mt-0.5 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#625850]">
+                        {IDENTITY.shortName} · {IDENTITY.location} (
+                        {IDENTITY.timezone})
+                      </p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 border border-[#2B5B51]/30 bg-[#D8E8E4] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.2] tracking-[0.11em] text-[#2B5B51]">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-[#2B5B51]"
+                      />
+                      n8n · CatBoost
+                    </span>
+                  </figcaption>
+                </div>
               </figure>
 
-              {/* Rotating circular textPath stamp overlapping bottom-left corner */}
-              <RotatingStamp className="absolute -bottom-4 left-0 z-20 hidden sm:block" />
+              {/* Dedicated non-overlapping outer gutter for the Greek Coin Stamp */}
+              <div className="hidden shrink-0 flex-col items-center gap-4 pt-14 xl:flex">
+                <GreekCoinStamp />
+                <div className="h-24 w-px bg-[#191412]/16" aria-hidden="true" />
+                <p className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em] text-[#625850]">
+                  UTC+7
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>

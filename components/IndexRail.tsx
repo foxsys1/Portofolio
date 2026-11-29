@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { INDEX_SECTIONS } from "@/lib/data";
+import { CHAPTER_SECTIONS } from "@/lib/data";
 
 export default function IndexRail() {
-  const [activeId, setActiveId] = useState<string>(INDEX_SECTIONS[0].sectionId);
+  const [activeId, setActiveId] = useState<string>(
+    CHAPTER_SECTIONS[0].sectionId
+  );
 
   useEffect(() => {
-    const elements = INDEX_SECTIONS.map((item) =>
+    const elements = CHAPTER_SECTIONS.map((item) =>
       document.getElementById(item.sectionId)
     ).filter((el): el is HTMLElement => el !== null);
 
@@ -40,39 +42,39 @@ export default function IndexRail() {
 
   return (
     <nav
-      aria-label="Page section index"
-      className="sticky top-0 z-30 border-y border-[#191613]/16 bg-[#F4EFE6]/95 backdrop-blur-sm"
+      aria-label="Chapter index"
+      className="sticky top-0 z-30 border-b border-[#191412]/16 bg-[#F6EFE4]/95 backdrop-blur-sm"
     >
-      {/* Desktop numbered editorial rail */}
-      <div className="mx-auto hidden max-w-[1280px] items-center justify-between px-5 sm:px-8 md:flex lg:px-10">
-        {INDEX_SECTIONS.map((section) => {
-          const isActive = activeId === section.sectionId;
+      {/* Desktop Roman Numeral Chapter Rail (I to VI) */}
+      <div className="mx-auto hidden w-full max-w-[1240px] items-center justify-between px-5 sm:px-8 md:flex lg:px-10">
+        {CHAPTER_SECTIONS.map((chapter) => {
+          const isActive = activeId === chapter.sectionId;
           return (
             <a
-              key={section.sectionId}
-              href={section.href}
+              key={chapter.sectionId}
+              href={chapter.href}
               aria-current={isActive ? "location" : undefined}
               className={`group relative flex items-baseline gap-2.5 py-3.5 transition-colors duration-[420ms] ${
                 isActive
-                  ? "text-[#A85C33]"
-                  : "text-[#433C34] hover:text-[#191613]"
+                  ? "text-[#BD383F]"
+                  : "text-[#3B322C] hover:text-[#191412]"
               }`}
             >
               <span
-                className={`font-serif text-base italic leading-none ${
+                className={`font-display text-[15px] font-bold leading-none ${
                   isActive
-                    ? "text-[#A85C33]"
-                    : "text-[#6B6257] group-hover:text-[#A85C33]"
+                    ? "text-[#BD383F]"
+                    : "text-[#8A5908] group-hover:text-[#BD383F]"
                 }`}
               >
-                {section.num}
+                {chapter.numeral}
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em]">
-                {section.label}
+              <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.11em]">
+                {chapter.label}
               </span>
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#A85C33] transition-opacity duration-[420ms] ${
+                className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#191412] transition-opacity duration-[420ms] ${
                   isActive ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -81,26 +83,26 @@ export default function IndexRail() {
         })}
       </div>
 
-      {/* Mobile horizontal scrollable chip strip */}
+      {/* Mobile horizontal scrollable pill chips inside their own strip */}
       <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto px-5 py-2.5 md:hidden">
-        {INDEX_SECTIONS.map((section) => {
-          const isActive = activeId === section.sectionId;
+        {CHAPTER_SECTIONS.map((chapter) => {
+          const isActive = activeId === chapter.sectionId;
           return (
             <a
-              key={section.sectionId}
-              href={section.href}
+              key={chapter.sectionId}
+              href={chapter.href}
               aria-current={isActive ? "location" : undefined}
               className={`inline-flex shrink-0 items-baseline gap-1.5 rounded-full border px-3.5 py-1.5 transition-colors ${
                 isActive
-                  ? "border-[#A85C33] bg-[#A85C33] text-[#FBF7F0]"
-                  : "border-[#191613]/18 bg-[#FBF7F0] text-[#433C34]"
+                  ? "border-[#BD383F] bg-[#BD383F] text-[#FBF7F0]"
+                  : "border-[#191412]/20 bg-[#FBF7F0] text-[#3B322C]"
               }`}
             >
-              <span className="font-serif text-xs italic leading-none">
-                {section.num}
+              <span className="font-display text-[12px] font-bold leading-none">
+                {chapter.numeral}
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em]">
-                {section.label}
+              <span className="font-mono text-[11px] uppercase leading-[1.2] tracking-[0.11em]">
+                {chapter.label}
               </span>
             </a>
           );

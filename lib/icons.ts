@@ -4,15 +4,14 @@ import path from "node:path";
 const iconCache = new Map<string, string>();
 
 /**
- * Reads a downloaded Iconify SVG from public/icons/ at build/render time
- * and normalizes it for monochrome inline rendering via currentColor.
+ * Reads a local monochrome SVG icon from public/icons/ at build/render time
+ * and normalizes dimensions for crisp inline currentColor rendering.
  */
 export function getLocalIconSvg(slug: string): string | null {
   if (iconCache.has(slug)) {
     return iconCache.get(slug) ?? null;
   }
 
-  // Strictly restrict slug to safe lowercase alphanumeric filenames
   if (!/^[a-z0-9-]+$/.test(slug)) {
     return null;
   }
