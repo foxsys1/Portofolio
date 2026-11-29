@@ -14,116 +14,108 @@ export default function TalosAutomatonDiorama({
       caption={
         compact
           ? undefined
-          : "Plate II · The Bronze Mechanism & Fates' Thread: multi-provider failover keeps the automaton turning."
+          : "Plate II · Talos Automaton & Fates' Thread: multi-provider failover keeps the guardian running."
       }
     >
       {(tilt, reducedMotion) => (
         <>
           <motion.img
-            src="/assets/dioramas/talos-stage-v2.webp"
-            alt="TED-Ed cut-paper Greek terracotta arch housing interlocking bronze gears and golden threads"
+            src="/assets/dioramas/v3/talos-bg.webp"
+            alt="TED-Ed cut-paper Cretan volcanic dusk bay and travertine coastal pier"
             animate={{
               x: reducedMotion ? 0 : -tilt.x * 0.5,
               y: reducedMotion ? 0 : -tilt.y * 0.5,
-              scale: 1.03,
+              scale: 1.04,
             }}
             transition={{ type: "spring", stiffness: 120, damping: 22 }}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
 
-          {/* Aligned 2.5D animated overlays tracking exact gear hubs and golden threads */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241A13]/48 via-transparent to-transparent"
+          />
+
+          {/* Layer 1: Counter-rotating bronze gears + flowing Fates' signal thread */}
           <svg
             viewBox="0 0 960 600"
             className="pointer-events-none relative z-10 h-full w-full"
             aria-hidden="true"
           >
-            {/* Central Main Gear Spin Accent */}
-            <motion.g
-              style={{ transformOrigin: "486px 282px" }}
-              animate={reducedMotion ? undefined : { rotate: 360 }}
-              transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-            >
-              <circle
-                cx="486"
-                cy="282"
-                r="76"
-                fill="none"
-                stroke="#D69A48"
-                strokeWidth="3.5"
-                strokeDasharray="14 22"
-                opacity="0.72"
-              />
-            </motion.g>
+            <g opacity="0.88">
+              <motion.g
+                style={{ transformOrigin: "695px 255px" }}
+                animate={reducedMotion ? undefined : { rotate: 360 }}
+                transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+              >
+                <circle cx="695" cy="255" r="56" fill="#355446" stroke="#241A13" strokeWidth="3.5" />
+                <circle cx="695" cy="255" r="50" fill="none" stroke="#D69A48" strokeWidth="7" strokeDasharray="12 10" />
+                <circle cx="695" cy="255" r="20" fill="#D69A48" stroke="#241A13" strokeWidth="3" />
+              </motion.g>
 
-            {/* Top Verdigris Gear Counter-Spin Accent */}
-            <motion.g
-              style={{ transformOrigin: "492px 88px" }}
-              animate={reducedMotion ? undefined : { rotate: -360 }}
-              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-            >
-              <circle
-                cx="492"
-                cy="88"
-                r="62"
-                fill="none"
-                stroke="#F1E6D2"
-                strokeWidth="3"
-                strokeDasharray="10 20"
-                opacity="0.55"
-              />
-            </motion.g>
+              <motion.g
+                style={{ transformOrigin: "782px 325px" }}
+                animate={reducedMotion ? undefined : { rotate: -360 }}
+                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+              >
+                <circle cx="782" cy="325" r="36" fill="#9E6818" stroke="#241A13" strokeWidth="3" />
+                <circle cx="782" cy="325" r="31" fill="none" stroke="#FAF4E8" strokeWidth="5" strokeDasharray="8 9" />
+                <circle cx="782" cy="325" r="12" fill="#241A13" />
+              </motion.g>
+            </g>
 
-            {/* Right Bronze Gear Spin Accent */}
-            <motion.g
-              style={{ transformOrigin: "640px 180px" }}
-              animate={reducedMotion ? undefined : { rotate: 360 }}
-              transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            >
-              <circle
-                cx="640"
-                cy="180"
-                r="52"
-                fill="none"
-                stroke="#D69A48"
-                strokeWidth="3"
-                strokeDasharray="8 16"
-                opacity="0.65"
-              />
-            </motion.g>
-
-            {/* Golden Fates' Signal Flow Across the Arch */}
+            {/* Golden Fates' Signal Thread connecting Talos to Amphora Core */}
             <motion.path
-              d="M 110 295 C 245 292, 345 408, 492 396 C 640 385, 745 340, 845 335"
+              d="M 290 250 C 425 182, 540 285, 695 255"
               fill="none"
               stroke="#FFE082"
-              strokeWidth="4"
-              strokeDasharray="14 14"
+              strokeWidth="4.5"
+              strokeDasharray="12 10"
               strokeLinecap="round"
-              opacity="0.88"
               animate={
                 reducedMotion
                   ? undefined
-                  : { strokeDashoffset: [56, 0] }
+                  : { strokeDashoffset: [44, 0] }
               }
-              transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 2.1, repeat: Infinity, ease: "linear" }}
             />
-
-            {/* Orbiting Amber Node Pulse along the Fates' Thread */}
-            {!reducedMotion && (
-              <motion.circle
-                r="7"
-                fill="#FFE082"
-                stroke="#241A13"
-                strokeWidth="2.5"
-                animate={{
-                  cx: [120, 310, 492, 680, 835],
-                  cy: [295, 348, 396, 368, 336],
-                  opacity: [0.2, 1, 1, 1, 0.2],
-                }}
-                transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-              />
-            )}
           </svg>
+
+          {/* Layer 2: Fresh Cut-Paper Talos Bronze Guardian & Ionic Amphora Column */}
+          <motion.div
+            className="pointer-events-none absolute left-[12%] bottom-[4%] z-20 h-[84%]"
+            animate={
+              reducedMotion
+                ? { x: 0, y: 0 }
+                : { x: tilt.x * 0.7, y: [0, -4, 0] }
+            }
+            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/dioramas/v3/sprites/talos-figure.webp"
+              alt="Sculpted bronze Talos automaton cut-paper sprite"
+              style={{ filter: "var(--shadow-paper-cut)" }}
+              className="h-full w-auto object-contain object-bottom"
+            />
+          </motion.div>
+
+          <motion.div
+            className="pointer-events-none absolute right-[13%] bottom-[4%] z-20 h-[68%]"
+            animate={{
+              x: reducedMotion ? 0 : tilt.x * 0.55,
+              y: reducedMotion ? 0 : tilt.y * 0.45,
+            }}
+            transition={{ type: "spring", stiffness: 140, damping: 22 }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/dioramas/v3/sprites/talos-amphora-column.webp"
+              alt=""
+              style={{ filter: "var(--shadow-paper-cut)" }}
+              className="h-full w-auto object-contain object-bottom"
+            />
+          </motion.div>
         </>
       )}
     </KraftStageFrame>

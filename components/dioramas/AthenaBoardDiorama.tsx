@@ -14,82 +14,109 @@ export default function AthenaBoardDiorama({
       caption={
         compact
           ? undefined
-          : "Plate III · Athena Strategic Study: move-20 board structure tested without temporal leakage."
+          : "Plate III · Athena Strategic Study: move-20 board geometry benchmarked chronologically."
       }
     >
       {(tilt, reducedMotion) => (
         <>
           <motion.img
-            src="/assets/dioramas/athena-stage-v2.webp"
-            alt="TED-Ed cut-paper chess plinth with Ionic column, obsidian and terracotta pieces, and golden tactical arcs"
+            src="/assets/dioramas/v3/athena-bg.webp"
+            alt="Sun-dappled olive-stone ancient Greek Ionic colonnade palace floor"
             animate={{
               x: reducedMotion ? 0 : -tilt.x * 0.5,
               y: reducedMotion ? 0 : -tilt.y * 0.5,
-              scale: 1.03,
+              scale: 1.04,
             }}
             transition={{ type: "spring", stiffness: 120, damping: 22 }}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
 
-          {/* Aligned 2.5D animated tactical arc & move-20 marker */}
+          {/* Layer 1: Minimal Perspective Limestone/Slate Chess Plinth & Golden Move-20 Arc */}
           <svg
             viewBox="0 0 960 600"
             className="pointer-events-none relative z-10 h-full w-full"
             aria-hidden="true"
           >
+            <defs>
+              <filter id="athena-plinth-shadow" x="-10%" y="-10%" width="120%" height="130%">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" floodColor="#241A13" floodOpacity="0.34" />
+              </filter>
+            </defs>
+
+            <g filter="url(#athena-plinth-shadow)">
+              <polygon
+                points="170,418 790,418 874,552 86,552"
+                fill="#FAF4E8"
+                stroke="#3A281A"
+                strokeWidth="4"
+                strokeLinejoin="round"
+              />
+              {/* 4 clean alternating olive-slate chess tiles */}
+              <polygon points="248,418 394,418 364,482 180,482" fill="#355446" opacity="0.88" />
+              <polygon points="566,418 712,418 756,482 596,482" fill="#355446" opacity="0.88" />
+              <polygon points="364,482 596,482 624,550 336,550" fill="#355446" opacity="0.88" />
+            </g>
+
+            {/* Dotted Golden Trajectory Arc from Knight to King/Rook Square */}
             <motion.path
-              d="M 785 292 C 742 135, 520 112, 362 232"
+              d="M 695 370 C 600 175, 420 175, 336 374"
               fill="none"
               stroke="#FFE082"
-              strokeWidth="4.5"
-              strokeDasharray="12 10"
+              strokeWidth="5"
+              strokeDasharray="14 10"
               strokeLinecap="round"
-              opacity="0.9"
               animate={
-                reducedMotion
-                  ? undefined
-                  : { strokeDashoffset: [44, 0] }
+                reducedMotion ? undefined : { strokeDashoffset: [48, 0] }
               }
               transition={{ duration: 2.1, repeat: Infinity, ease: "linear" }}
             />
-
-            {/* Gliding Tactical Focus Beacon along Upper Arc */}
-            {!reducedMotion && (
-              <motion.g
-                animate={{
-                  x: [785, 695, 575, 455, 368],
-                  y: [290, 175, 134, 160, 228],
-                  scale: [0.85, 1.15, 1.2, 1.1, 0.9],
-                  opacity: [0.25, 1, 1, 1, 0.25],
-                }}
-                transition={{
-                  duration: 3.6,
-                  repeat: Infinity,
-                  ease: [0.22, 0.9, 0.3, 1],
-                }}
-              >
-                <circle r="11" fill="#A43828" stroke="#FAF4E8" strokeWidth="3" />
-                <circle r="4.5" fill="#FFE082" />
-              </motion.g>
-            )}
-
-            {/* Pulsing Tactical Target Ring near King */}
-            <motion.circle
-              cx="362"
-              cy="232"
-              r="18"
-              fill="none"
-              stroke="#D69A48"
-              strokeWidth="3"
-              animate={
-                reducedMotion
-                  ? undefined
-                  : { scale: [0.85, 1.35, 0.85], opacity: [0.8, 0.2, 0.8] }
-              }
-              style={{ transformOrigin: "362px 232px" }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            />
+            <circle cx="336" cy="382" r="10" fill="#D69A48" stroke="#241A13" strokeWidth="3" />
           </svg>
+
+          {/* Layer 2 Left: Obsidian King & Terracotta Rook Sprite */}
+          <motion.div
+            className="pointer-events-none absolute left-[15%] bottom-[13%] z-20 h-[56%]"
+            animate={{
+              x: reducedMotion ? 0 : tilt.x * 0.55,
+              y: reducedMotion ? 0 : tilt.y * 0.45,
+            }}
+            transition={{ type: "spring", stiffness: 140, damping: 22 }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/dioramas/v3/sprites/chess-king-rook.webp"
+              alt="Obsidian Greek king and terracotta rook sprites"
+              style={{ filter: "var(--shadow-paper-cut)" }}
+              className="h-full w-auto object-contain object-bottom"
+            />
+          </motion.div>
+
+          {/* Layer 2 Right: Animated Leaping Terracotta Knight Sprite */}
+          <motion.div
+            className="pointer-events-none absolute right-[15%] bottom-[11%] z-20 h-[44%]"
+            animate={
+              reducedMotion
+                ? { x: 0, y: 0 }
+                : {
+                    x: [0, -75, -145, -75, 0],
+                    y: [0, -56, -8, -56, 0],
+                    rotate: [0, -6, 2, -6, 0],
+                  }
+            }
+            transition={{
+              duration: 4.4,
+              repeat: Infinity,
+              ease: [0.22, 0.9, 0.3, 1],
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/dioramas/v3/sprites/chess-knight.webp"
+              alt="Terracotta Greek knight sprite"
+              style={{ filter: "var(--shadow-paper-cut)" }}
+              className="h-full w-auto object-contain object-bottom"
+            />
+          </motion.div>
         </>
       )}
     </KraftStageFrame>

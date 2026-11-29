@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     siteName: "Yazid Ata",
     images: [
       {
-        url: "/assets/dioramas/forge-backdrop-v2.webp",
+        url: "/assets/dioramas/v3/forge-bg.webp",
         width: 960,
         height: 720,
         alt: "The Forge of Hephaestus: TED-Ed Ancient Greece cut-paper stage",

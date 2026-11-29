@@ -37,32 +37,63 @@ def _border_samples(rgb: Image.Image, step: int = 8) -> list[tuple[int, int, int
     return samples
 
 
-def _flood_mask_sprite(rgb: Image.Image, tol: int) -> Image.Image:
+def _is_green_chroma(c: tuple[int, int, int], tight: bool = False) -> bool:
+    """Detect green/lime studio chroma screen and its green floor shadows without
+    ever touching warm terracotta, papyrus cream, limestone, bronze gold, or espresso bark."""
+    r, g, b = c
+    mx = max(r, g, b)
+    mn = min(r, g, b)
+    if mx < 22:
+        return False
+    # Hue calculation in degrees [0, 360)
+    diff = mx - mn
+    if diff == 0:
+        return False
+    sat = diff / mx
+    if mx == r:
+        hue = 60.0 * (((g - b) / diff) % 6.0)
+    elif mx == g:
+        hue = 60.0 * (((b - r) / diff) + 2.0)
+    else:
+        hue = 60.0 * (((r - g) / diff) + 4.0)
+
+    # Pure green-to-chartreuse studio backdrop & cast green floor shadows:
+    # Hue ~ 62 deg (yellow-lime screen like agora-scroll) to 162 deg (teal-green floor)
+    min_sat = 0.24 if tight else 0.17
+    if 62.0 <= hue <= 162.0 and sat >= min_sat:
+        # Protect warm gold/yellow pigments where Red approaches Green closely
+        if hue < 76.0 and (g - r) < 12:
+            return False
+        # Require green excess over blue (avoid blue-teal pottery/iron shadows)
+        if (g - b) >= (14 if tight else 7):
+            return True
+    return False
+
+
+def _flood_mask_sprite(rgb: Image.Image, tol: int, bg_mode: str = "green") -> Image.Image:
     w, h = rgb.size
     px = rgb.load()
-    # Sample top corners and upper border to estimate backdrop tone
-    corner_colors = [
-        px[2, 2],
-        px[max(0, w - 3), 2],
-        px[w // 2, 2],
-        px[2, h // 2],
-        px[max(0, w - 3), h // 2],
-    ]
-    tol_sq = float(tol * tol)
 
     visited = bytearray(w * h)
     bg = bytearray(w * h)
-    q: deque[tuple[int, int, tuple[int, int, int]]] = deque()
+    q: deque[tuple[int, int]] = deque()
+
+    def is_bg(c: tuple[int, int, int], tight: bool) -> bool:
+        if bg_mode == "white":
+            r, g, b = c
+            spread = max(r, g, b) - min(r, g, b)
+            min_lum = 228 if tight else 206
+            return min(r, g, b) >= min_lum and spread <= 22
+        return _is_green_chroma(c, tight=tight)
 
     def try_seed(x: int, y: int) -> None:
         idx = y * w + x
         if visited[idx]:
             return
-        c = px[x, y]
-        if min(_color_dist_sq(c, ref) for ref in corner_colors) <= tol_sq * 1.4:
+        if is_bg(px[x, y], False):
             visited[idx] = 1
             bg[idx] = 1
-            q.append((x, y, c))
+            q.append((x, y))
 
     for x in range(w):
         try_seed(x, 0)
@@ -72,35 +103,25 @@ def _flood_mask_sprite(rgb: Image.Image, tol: int) -> Image.Image:
         try_seed(w - 1, y)
 
     while q:
-        x, y, prev_c = q.popleft()
+        x, y = q.popleft()
         for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
             if 0 <= nx < w and 0 <= ny < h:
                 idx = ny * w + nx
                 if visited[idx]:
                     continue
                 nc = px[nx, ny]
-                near_corner = min(_color_dist_sq(nc, ref) for ref in corner_colors) <= tol_sq * 1.55
-                near_neighbor = _color_dist_sq(nc, prev_c) <= tol_sq * 0.48
-                if near_corner or near_neighbor:
+                if is_bg(nc, False):
                     visited[idx] = 1
                     bg[idx] = 1
-                    q.append((nx, ny, nc))
-
-    # Also detect green-chroma residual isolated holes if dominant border is green-screen
-    avg_corner = tuple(sum(c[i] for c in corner_colors) // len(corner_colors) for i in range(3))
-    is_green_screen = avg_corner[1] > avg_corner[0] + 35 and avg_corner[1] > avg_corner[2] + 35
+                    q.append((nx, ny))
 
     alpha = Image.new("L", (w, h), 255)
     apx = alpha.load()
     for y in range(h):
         row = y * w
         for x in range(w):
-            if bg[row + x]:
+            if bg[row + x] or (bg_mode != "white" and is_bg(px[x, y], True)):
                 apx[x, y] = 0
-            elif is_green_screen:
-                r, g, b = px[x, y]
-                if g > r + 42 and g > b + 42 and g > 110:
-                    apx[x, y] = 0
     return alpha
 
 
@@ -148,21 +169,22 @@ def _despill_and_rim(rgba: Image.Image, rim_px: int, rim_color: tuple[int, int, 
     return result
 
 
-def process_sprite(src: Path, dst: Path, tol: int, rim_px: int) -> None:
+def process_sprite(src: Path, dst: Path, tol: int, rim_px: int, bg_mode: str = "green") -> None:
     img = Image.open(src).convert("RGB")
-    alpha = _flood_mask_sprite(img, tol=tol)
+    alpha = _flood_mask_sprite(img, tol=tol, bg_mode=bg_mode)
     rgba = img.convert("RGBA")
     rgba.putalpha(alpha)
 
-    # Mild green-spill cleanup on border pixels
-    px = rgba.load()
-    w, h = rgba.size
-    for y in range(h):
-        for x in range(w):
-            r, g, b, a = px[x, y]
-            if a > 0 and g > max(r, b) + 18:
-                new_g = min(g, max(r, b) + 12)
-                px[x, y] = (r, new_g, b, a)
+    if bg_mode != "white":
+        # Spill cleanup on boundary green/lime pixels
+        px = rgba.load()
+        w, h = rgba.size
+        for y in range(h):
+            for x in range(w):
+                r, g, b, a = px[x, y]
+                if a > 0 and g > max(r, b) + 6:
+                    new_g = min(g, max(r, b) + 3)
+                    px[x, y] = (r, new_g, b, a)
 
     out = _despill_and_rim(rgba, rim_px=rim_px, rim_color=(36, 26, 19), paper_rim=False)
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -326,12 +348,13 @@ def main() -> None:
     parser.add_argument("--medallion", dest="medallion", default=None)
     parser.add_argument("--tol", type=int, default=44)
     parser.add_argument("--rim", type=int, default=2)
+    parser.add_argument("--bg", choices=["green", "white"], default="green")
     args = parser.parse_args()
 
     src = Path(args.src)
     dst = Path(args.dst)
     if args.mode == "sprite":
-        process_sprite(src, dst, tol=args.tol, rim_px=args.rim)
+        process_sprite(src, dst, tol=args.tol, rim_px=args.rim, bg_mode=args.bg)
     else:
         med = Path(args.medallion) if args.medallion else None
         process_portrait(src, dst, med, tol=args.tol)
