@@ -1,94 +1,157 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-cabinet), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-cabinet), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-sentient), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #09090b;
-  --color-surface: #111115;
-  --color-surface-elevated: #16161c;
-  --color-amber-accent: #f59e0b;
-  --color-emerald-live: #10b981;
-  --color-text-primary: #fafafa;
-  --color-text-secondary: #a1a1aa;
-  --color-text-muted: #71717a;
+  --color-paper: #f4efe6;
+  --color-paper-raised: #fbf7f0;
+  --color-paper-recessed: #eae3d6;
+  --color-ink: #191613;
+  --color-body: #433c34;
+  --color-muted: #6b6257;
+  --color-terracotta: #a85c33;
+  --color-terracotta-dark: #8f4b26;
+  --color-teal: #17625b;
+  --color-amber: #c08a2e;
+  --color-instrument: #17140f;
+  --color-instrument-raised: #211d16;
+  --color-cream: #ede6d8;
+  --color-cream-muted: #a69d8e;
+  --color-pill-terra: #f1e0d6;
+  --color-pill-amber: #f3e8d0;
+  --color-pill-teal: #d8e8e5;
 }
 
-@layer base {
-  html {
-    background-color: #09090b;
-    color: #fafafa;
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-    overflow-x: clip;
-  }
-
-  body {
-    background-color: #09090b;
-    color: #fafafa;
-    overflow-x: clip;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.03em;
-  }
-
-  /* Ensure anchor navigation clears sticky header */
-  section[id] {
-    scroll-margin-top: 5rem;
-  }
+:root {
+  color-scheme: light;
 }
 
-/* Precision architectural grid texture for obsidian depth */
-.obsidian-grid {
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+html,
+body {
+  background-color: #f4efe6;
+  color: #191613;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle horizontal hairline divider */
-.obsidian-divider {
-  border-color: rgba(255, 255, 255, 0.08);
+/* Signature Direction D Hero Card */
+.hero-dashed-card {
+  border-radius: 26px;
+  border: 3px dashed #191613;
+  background-color: #fbf7f0;
+  box-shadow:
+    0 8px 0 rgba(25, 22, 19, 0.06),
+    0 22px 40px -18px rgba(25, 22, 19, 0.18);
 }
 
-/* Surface card styling with crisp 1px hairline and amber hover transition */
-.obsidian-card {
-  background-color: #111115;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Sharp editorial bento tile */
+.editorial-tile {
+  border-radius: 0px;
+  background-color: #fbf7f0;
+  border: 1px solid rgba(25, 22, 19, 0.16);
   transition:
-    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.obsidian-card:hover {
-  border-color: rgba(245, 158, 11, 0.35);
+.editorial-tile:hover {
+  border-color: rgba(168, 92, 51, 0.55);
 }
 
-/* Scrollbar styling for code/terminal panels */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Hide scrollbars cleanly on mobile horizontal chip strip */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-::-webkit-scrollbar-track {
-  background: #09090b;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
+/* Utility marquee viewport edge fade mask & loop */
+.marquee-viewport {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent 100%
+  );
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear 1.5s infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Circular editorial stamp */
+@keyframes stamp-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-stamp-spin {
+  transform-origin: center;
+  animation: stamp-spin 24s linear infinite;
+}
+
+/* Flowing dashed signal lines inside PipelineDiagram */
+@keyframes signal-flow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-signal-flow {
+  animation: signal-flow 1.8s linear infinite;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #a85c33;
+  outline-offset: 2px;
+}
+
+/* Global reduced-motion contract */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-stamp-spin,
+  .animate-signal-flow {
+    animation: none !important;
+  }
 }
