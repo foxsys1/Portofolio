@@ -75,3 +75,8 @@ Every project listed in `components/Projects.tsx` points at a real repository
 under [github.com/foxsys1](https://github.com/foxsys1?tab=repositories). Copy
 describes what the code actually does — no invented metrics, no skill
 percentages, no claimed features that are not in the repo.
+
+
+## Overview
+
+Clean, structured implementation and documentation.
