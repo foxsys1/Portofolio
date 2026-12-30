@@ -1,79 +1,66 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
-export type ThemeMode = "light" | "dark";
+type Theme = "dark" | "light";
 
 interface ThemeContextValue {
-  theme: ThemeMode;
-  mounted: boolean;
+  theme: Theme;
   toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
-  mounted: false,
+  theme: "dark",
   toggleTheme: () => {},
 });
 
 const listeners = new Set<() => void>();
 
-function subscribeTheme(callback: () => void): () => void {
-  listeners.add(callback);
+function readStoredTheme(): Theme {
+  if (typeof window === "undefined") return "dark";
+  try {
+    return window.localStorage.getItem("yazid-theme") === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === "yazid-theme") cb();
+  };
+  window.addEventListener("storage", onStorage);
   return () => {
-    listeners.delete(callback);
+    listeners.delete(cb);
+    window.removeEventListener("storage", onStorage);
   };
 }
-
-function getThemeSnapshot(): ThemeMode {
-  if (typeof document === "undefined") return "light";
-  return document.documentElement.classList.contains("dark") ? "dark" : "light";
-}
-
-function getServerThemeSnapshot(): ThemeMode {
-  return "light";
-}
-
-const noopSubscribe = () => () => {};
-const getMountedSnapshot = () => true;
-const getServerMountedSnapshot = () => false;
 
 export function useTheme() {
   return useContext(ThemeContext);
 }
 
-export default function ThemeProvider({ children }: { children: ReactNode }) {
-  const theme = useSyncExternalStore(
-    subscribeTheme,
-    getThemeSnapshot,
-    getServerThemeSnapshot
-  );
-  const mounted = useSyncExternalStore(
-    noopSubscribe,
-    getMountedSnapshot,
-    getServerMountedSnapshot
-  );
+export default function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const theme = useSyncExternalStore<Theme>(subscribe, readStoredTheme, () => "dark");
 
-  const toggleTheme = useCallback(() => {
-    const current = getThemeSnapshot();
-    const next: ThemeMode = current === "light" ? "dark" : "light";
-    document.documentElement.classList.toggle("dark", next === "dark");
+  useEffect(() => {
+    document.documentElement.classList.toggle("light", theme === "light");
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
     try {
-      localStorage.setItem("forge-theme", next);
+      window.localStorage.setItem("yazid-theme", next);
     } catch {
-      // Ignore storage restrictions
+      // ignore storage errors
     }
-    listeners.forEach((listener) => listener());
-  }, []);
+    document.documentElement.classList.toggle("light", next === "light");
+    listeners.forEach((l) => l());
+  };
 
   return (
-    <ThemeContext.Provider value={{ theme, mounted, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

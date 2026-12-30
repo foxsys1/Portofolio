@@ -1,224 +1,115 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { WORK_PROJECTS, type WorkCategory, type WorkProject } from "@/lib/data";
-import TalosAutomatonDiorama from "@/components/dioramas/TalosAutomatonDiorama";
-import AthenaBoardDiorama from "@/components/dioramas/AthenaBoardDiorama";
-import AgoraForumDiorama from "@/components/dioramas/AgoraForumDiorama";
-import MerchantWorkshopDiorama from "@/components/dioramas/MerchantWorkshopDiorama";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { WORK_PROJECTS, type WorkCategory } from "@/lib/data";
 
-const CATEGORIES: WorkCategory[] = [
-  "All",
-  "AI & Agents",
-  "ML Systems",
-  "Campus Platforms",
-];
-
-const PAGE_SIZE = 2;
-
-function CardArtwork({ project }: { project: WorkProject }) {
-  if (project.dioramaKey === "talos") {
-    return <TalosAutomatonDiorama compact />;
-  }
-  if (project.dioramaKey === "athena") {
-    return <AthenaBoardDiorama compact />;
-  }
-  if (project.dioramaKey === "agora") {
-    return <AgoraForumDiorama compact />;
-  }
-  return <MerchantWorkshopDiorama compact />;
-}
+const CATEGORIES: WorkCategory[] = ["All", "AI & Systems", "ML Benchmarks", "Backend & Web"];
 
 export default function WorkCatalog() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  const rawCategory = searchParams.get("category") ?? "All";
-  const activeCategory: WorkCategory = CATEGORIES.includes(
-    rawCategory as WorkCategory
-  )
-    ? (rawCategory as WorkCategory)
-    : "All";
-
-  const filtered =
-    activeCategory === "All"
-      ? WORK_PROJECTS
-      : WORK_PROJECTS.filter((p) => p.category === activeCategory);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const parsedPage = Number.parseInt(searchParams.get("page") ?? "1", 10);
-  const currentPage =
-    Number.isFinite(parsedPage) && parsedPage >= 1
-      ? Math.min(parsedPage, totalPages)
-      : 1;
-
-  const startIdx = (currentPage - 1) * PAGE_SIZE;
-  const visibleProjects = filtered.slice(startIdx, startIdx + PAGE_SIZE);
-
-  const navigateParams = (nextCategory: WorkCategory, nextPage: number) => {
-    const params = new URLSearchParams();
-    if (nextCategory !== "All") {
-      params.set("category", nextCategory);
-    }
-    if (nextPage > 1) {
-      params.set("page", String(nextPage));
-    }
-    const qs = params.toString();
-    router.push(qs ? `/work?${qs}` : "/work", { scroll: true });
-  };
+  const [filter, setFilter] = useState<WorkCategory>("All");
+  const projects =
+    filter === "All" ? WORK_PROJECTS : WORK_PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <div className="space-y-8">
-      {/* Category Filter Rail */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-bark)] pb-5">
-        <div
-          role="group"
-          aria-label="Filter projects by discipline"
-          className="flex flex-wrap gap-2"
-        >
-          {CATEGORIES.map((category) => {
-            const selected = category === activeCategory;
-            return (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => navigateParams(category, 1)}
-                className={`cursor-pointer rounded-[10px] border px-4 py-2 text-sm font-semibold transition-colors ${
-                  selected
-                    ? "border-[var(--accent-laurel)] bg-[var(--accent-laurel)] text-[var(--on-laurel)]"
-                    : "border-[var(--border-bark)] bg-[var(--surface-plaque)] text-[var(--ink-secondary)] hover:bg-[var(--surface-vellum)] hover:text-[var(--ink-primary)]"
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
-
-        <p className="tabular-nums text-sm font-medium text-[var(--ink-secondary)]">
-          Showing {filtered.length === 0 ? 0 : startIdx + 1}-
-          {Math.min(startIdx + PAGE_SIZE, filtered.length)} of {filtered.length}{" "}
-          works
-        </p>
+    <div>
+      <div className="flex flex-wrap gap-2">
+        {CATEGORIES.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setFilter(cat)}
+            className={`rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium transition-colors ${
+              filter === cat
+                ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
 
-      {/* Equal-Height Paginated 2-Up Project Grid */}
-      <div
-        data-equal-row="work-grid"
-        className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2"
-      >
-        {visibleProjects.map((project) => (
+      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+        {projects.map((project) => (
           <article
             key={project.slug}
-            className="plaque plaque-interactive flex h-full min-w-0 flex-col p-5 sm:p-6"
+            className="studio-card studio-card-hover flex flex-col justify-between p-6"
           >
-            <CardArtwork project={project} />
-
-            <div className="mt-5 flex flex-1 flex-col">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-[6px] border border-[var(--border-bark)] bg-[var(--accent-terracotta-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--on-terracotta-soft)]">
-                  {project.numeral} · {project.category}
-                </span>
-                <span className="tabular-nums text-xs font-semibold text-[var(--accent-laurel)]">
-                  {project.keyMetric.value}
-                </span>
+            <div>
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[#14110F] p-1.5">
+                    <img
+                      src={project.spriteSrc}
+                      alt={project.spriteAlt}
+                      width={44}
+                      height={44}
+                      className="pixelated h-11 w-11"
+                    />
+                  </div>
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
+                      {project.numeral} · {project.category}
+                    </span>
+                    <h2 className="mt-0.5 font-display text-xl font-bold leading-snug text-[var(--ink)]">
+                      {project.title}
+                    </h2>
+                  </div>
+                </div>
               </div>
 
-              <h2 className="mt-3 font-display text-2xl font-bold leading-snug text-[var(--ink-primary)]">
-                {project.title}
-              </h2>
-
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                {project.narrationLead}
+              <p className="mt-4 text-sm leading-relaxed text-[var(--ink-muted)]">
+                {project.summary}
               </p>
 
-              {/* Pinned Bottom Tags & Action */}
-              <div className="mt-auto pt-5">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.slice(0, 4).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-[6px] border border-[var(--border-bark)] bg-[var(--surface-vellum)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-4 border-t border-[var(--border-bark)] pt-4">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="group inline-flex w-full items-center justify-between rounded-[10px] border border-[var(--border-bark)] bg-[var(--surface-vellum)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-terracotta)] hover:bg-[var(--accent-terracotta)] hover:text-[var(--on-terracotta)]"
-                  >
-                    <span>Read 4-Act Case Study</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
+              <div className="mt-4 grid grid-cols-1 gap-2 border-t border-[var(--border)] pt-4 sm:grid-cols-2">
+                {project.highlights.slice(0, 2).map((h) => (
+                  <div key={h.label}>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-subtle)]">
+                      {h.label}
+                    </div>
+                    <div className="mt-0.5 text-xs font-medium text-[var(--ink)]">{h.value}</div>
+                  </div>
+                ))}
               </div>
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
+              <Link
+                href={`/work/${project.slug}`}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
+              >
+                <span>Read Case Study</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-[var(--ink-subtle)] hover:text-[var(--ink)]"
+                >
+                  <span>Source</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
             </div>
           </article>
         ))}
       </div>
-
-      {/* Pagination Bar */}
-      <nav
-        aria-label="Work catalog pagination"
-        className="plaque flex flex-wrap items-center justify-between gap-4 px-5 py-3.5"
-      >
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            disabled={currentPage <= 1}
-            onClick={() => navigateParams(activeCategory, currentPage - 1)}
-            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border-bark)] bg-[var(--surface-vellum)] px-4 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-kraft)] disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Previous</span>
-          </button>
-
-          <div className="flex items-center gap-1.5">
-            {Array.from({ length: totalPages }).map((_, i) => {
-              const pageNum = i + 1;
-              const isCurrent = pageNum === currentPage;
-              return (
-                <button
-                  key={pageNum}
-                  type="button"
-                  aria-current={isCurrent ? "page" : undefined}
-                  onClick={() => navigateParams(activeCategory, pageNum)}
-                  className={`tabular-nums h-10 w-10 cursor-pointer rounded-[10px] border text-sm font-bold transition-colors ${
-                    isCurrent
-                      ? "border-[var(--accent-terracotta)] bg-[var(--accent-terracotta)] text-[var(--on-terracotta)]"
-                      : "border-[var(--border-bark)] bg-[var(--surface-vellum)] text-[var(--ink-primary)] hover:bg-[var(--surface-kraft)]"
-                  }`}
-                >
-                  {pageNum}
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            disabled={currentPage >= totalPages}
-            onClick={() => navigateParams(activeCategory, currentPage + 1)}
-            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border-bark)] bg-[var(--surface-vellum)] px-4 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-kraft)] disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <span>Next</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <span className="tabular-nums text-sm font-medium text-[var(--ink-secondary)]">
-          Page {currentPage} of {totalPages}
-        </span>
-      </nav>
     </div>
   );
 }
