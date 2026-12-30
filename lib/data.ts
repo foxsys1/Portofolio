@@ -35,6 +35,8 @@ export interface CaseStudySections {
 export interface WorkProject {
   slug: string;
   numeral: string;
+  questCode: string;
+  statusBadge: "LIVE" | "VERIFIED" | "SHIPPED" | "ACTIVE";
   title: string;
   category: Exclude<WorkCategory, "All">;
   spriteSrc: string;
@@ -164,7 +166,9 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "alfred-ai-homelab",
     numeral: "01",
-    title: "Alfred — Dual-Node AI Homelab & BGP LLM Mesh",
+    questCode: "Q-01",
+    statusBadge: "LIVE",
+    title: "Alfred: Dual-Node AI Homelab & BGP LLM Mesh",
     category: "AI & Systems",
     spriteSrc: "/pixel/emblem-alfred.png",
     spriteAlt: "Pixel art server rack emblem for Alfred AI Homelab",
@@ -195,6 +199,8 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "chess-move-predictor",
     numeral: "02",
+    questCode: "Q-02",
+    statusBadge: "VERIFIED",
     title: "Lichess 20 GB Chess Move Predictor",
     category: "ML Benchmarks",
     spriteSrc: "/pixel/emblem-chess.png",
@@ -235,6 +241,8 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "go-gin-and-campus-apis",
     numeral: "03",
+    questCode: "Q-03",
+    statusBadge: "SHIPPED",
     title: "Go/Gin REST Architecture & Full-Stack APIs",
     category: "Backend & Web",
     spriteSrc: "/pixel/emblem-api.png",
@@ -293,6 +301,8 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "ugm-campus-platforms",
     numeral: "04",
+    questCode: "Q-04",
+    statusBadge: "ACTIVE",
     title: "FindIT! UGM & KPU KMTETI Production Platforms",
     category: "Backend & Web",
     spriteSrc: "/pixel/emblem-campus.png",
@@ -317,7 +327,7 @@ export const WORK_PROJECTS: WorkProject[] = [
       verification:
         "Ran pre-merge typecheck, build verification, and end-to-end voter/registration flow audits ahead of every launch window.",
       outcome:
-        "Delivered calm, zero-drama launches for UGM student elections and annual IT events—forging the verification discipline I apply to distributed systems and ML today.",
+        "Delivered calm, zero-drama launches for UGM student elections and annual IT events, forging the verification discipline I apply to distributed systems and ML today.",
     },
     subItems: [
       {
@@ -345,7 +355,7 @@ export const MESH_STAGES: MeshStage[] = [
     node: "Tailscale Mesh",
     title: "Telegram & HMAC Webhooks",
     detail:
-      "Commands, cron jobs, and Beszel/n8n alerts enter through authenticated Tailscale endpoints—zero raw ports exposed to the public internet.",
+      "Commands, cron jobs, and Beszel/n8n alerts enter through authenticated Tailscale endpoints with zero raw ports exposed to the public internet.",
     tools: ["Telegram Bot", "HMAC Webhooks", "Tailscale Funnel"],
     command: "$ curl -s http://100.92.45.117:20129/health/mesh",
     normalLog: "200 OK · mesh=healthy · healthy_free=90/90 · paid_gate=LOCKED ($0)",
@@ -426,7 +436,7 @@ export const ML_EXPERIMENTS: MlExperiment[] = [
     baselineMetric: "0.1182",
     baselineLabel: "Ridge Baseline",
     summary:
-      "Benchmarked eight regressors via RandomizedSearchCV on identical features under 5-fold CV—logging failure modes openly alongside winning models.",
+      "Benchmarked eight regressors via RandomizedSearchCV on identical features under 5-fold CV, logging failure modes openly alongside winning models.",
     repoUrl: "https://github.com/foxsys1/ames_housing_dataset",
     repoLabel: "foxsys1/ames_housing_dataset",
     validationBadge: "5-Fold CV · Failure Logged",

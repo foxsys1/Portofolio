@@ -2,114 +2,151 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { WORK_PROJECTS, type WorkCategory } from "@/lib/data";
+import { useCrt } from "@/components/CrtProvider";
+import PixelIcon from "@/components/PixelIcon";
 
 const CATEGORIES: WorkCategory[] = ["All", "AI & Systems", "ML Benchmarks", "Backend & Web"];
 
 export default function WorkCatalog() {
-  const [filter, setFilter] = useState<WorkCategory>("All");
-  const projects =
-    filter === "All" ? WORK_PROJECTS : WORK_PROJECTS.filter((p) => p.category === filter);
+  const [category, setCategory] = useState<WorkCategory>("All");
+  const { triggerSfx } = useCrt();
+
+  const filtered =
+    category === "All"
+      ? WORK_PROJECTS
+      : WORK_PROJECTS.filter((p) => p.category === category);
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2">
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setFilter(cat)}
-            className={`rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium transition-colors ${
-              filter === cat
-                ? "bg-[var(--accent)] text-[var(--accent-ink)]"
-                : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
+      {/* RPG Quest-Log Filter Tabs */}
+      <div
+        role="tablist"
+        aria-label="Filter projects by category"
+        className="mb-6 flex flex-wrap gap-2"
+      >
+        {CATEGORIES.map((cat) => {
+          const active = cat === category;
+          return (
+            <button
+              key={cat}
+              role="tab"
+              type="button"
+              aria-selected={active}
+              onClick={() => {
+                setCategory(cat);
+                triggerSfx("select");
+              }}
+              className={`pixel-btn !min-h-[42px] text-xs ${
+                active ? "pixel-btn-primary" : ""
+              }`}
+            >
+              {active ? `▶ ${cat}` : cat}
+            </button>
+          );
+        })}
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-        {projects.map((project) => (
-          <article
-            key={project.slug}
-            className="studio-card studio-card-hover flex flex-col justify-between p-6"
+      {/* Explicit Empty State Guard */}
+      {filtered.length === 0 ? (
+        <div className="pixel-box-dark p-6 text-center">
+          <p className="font-pixel-ui text-sm text-[var(--warm)]">
+            NO QUESTS MATCHED FILTER: {category}
+          </p>
+          <button
+            type="button"
+            onClick={() => setCategory("All")}
+            className="pixel-btn mt-4 text-xs"
           >
-            <div>
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[#14110F] p-1.5">
+            RESET FILTER
+          </button>
+        </div>
+      ) : (
+        <div
+          data-equal-row="work-catalog"
+          className="grid grid-cols-1 gap-5 md:grid-cols-2"
+        >
+          {filtered.map((project) => (
+            <article
+              key={project.slug}
+              className="pixel-box flex h-full flex-col justify-between p-5 transition-colors hover:border-[var(--accent)]"
+            >
+              <div>
+                {/* Quest Header Strip */}
+                <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--border-strong)] pb-3">
+                  <span className="font-pixel-ui text-xs text-[var(--gold-bright)]">
+                    [{project.questCode}] // {project.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 border border-[var(--accent)] bg-[var(--surface-2)] px-2 py-0.5 font-pixel-ui text-[12px] text-[var(--accent)]">
+                    <PixelIcon name="status-online" size={16} />
+                    {project.statusBadge}
+                  </span>
+                </div>
+
+                {/* Emblem Well + Title */}
+                <div className="mt-4 flex items-start gap-4">
+                  <div className="pixel-box-dark flex h-16 w-16 shrink-0 items-center justify-center p-1.5">
                     <img
                       src={project.spriteSrc}
+                      width={48}
+                      height={48}
                       alt={project.spriteAlt}
-                      width={44}
-                      height={44}
-                      className="pixelated h-11 w-11"
+                      className="pixelated h-12 w-12"
                     />
                   </div>
-                  <div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
-                      {project.numeral} · {project.category}
-                    </span>
-                    <h2 className="mt-0.5 font-display text-xl font-bold leading-snug text-[var(--ink)]">
+                  <div className="min-w-0">
+                    <h2 className="font-pixel-ui text-sm leading-snug text-[var(--ink)] sm:text-base">
                       {project.title}
                     </h2>
+                    <p className="mt-1.5 font-pixel-term text-lg text-[var(--accent)]">
+                      {project.keyMetric.label}: {project.keyMetric.value}
+                    </p>
                   </div>
+                </div>
+
+                <p className="mt-4 text-sm text-[var(--ink-muted)]">{project.summary}</p>
+
+                {/* Tags */}
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {project.tags.slice(0, 6).map((tag) => (
+                    <span
+                      key={tag}
+                      className="border border-[var(--border-strong)] bg-[var(--surface-2)] px-2 py-0.5 font-pixel-term text-base leading-tight text-[var(--ink)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[var(--ink-muted)]">
-                {project.summary}
-              </p>
-
-              <div className="mt-4 grid grid-cols-1 gap-2 border-t border-[var(--border)] pt-4 sm:grid-cols-2">
-                {project.highlights.slice(0, 2).map((h) => (
-                  <div key={h.label}>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-subtle)]">
-                      {h.label}
-                    </div>
-                    <div className="mt-0.5 text-xs font-medium text-[var(--ink)]">{h.value}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
-              <Link
-                href={`/work/${project.slug}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
-              >
-                <span>Read Case Study</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs text-[var(--ink-subtle)] hover:text-[var(--ink)]"
+              {/* Actions */}
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t-2 border-[var(--border-strong)] pt-4">
+                <Link
+                  href={`/work/${project.slug}`}
+                  onClick={() => triggerSfx("select")}
+                  className="pixel-btn pixel-btn-primary text-xs"
                 >
-                  <span>Source</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
+                  <span>INSPECT LOG</span>
+                  <PixelIcon name="arrow-right" size={16} />
+                </Link>
+
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => triggerSfx("select")}
+                    className="pixel-btn text-xs"
+                  >
+                    <PixelIcon name="github" size={16} />
+                    <span>SOURCE</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

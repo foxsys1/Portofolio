@@ -2,107 +2,169 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, Sun, ArrowUpRight } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
-import { IDENTITY } from "@/lib/data";
+import { useCrt } from "@/components/CrtProvider";
+import PixelIcon from "@/components/PixelIcon";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Overview" },
-  { href: "/work", label: "Work" },
-  { href: "/lab", label: "Lab" },
-  { href: "/journey", label: "Background" },
-  { href: "/contact", label: "Contact" },
+const NAV_LINKS = [
+  { href: "/", label: "OVERVIEW" },
+  { href: "/work", label: "WORK" },
+  { href: "/lab", label: "LAB" },
+  { href: "/journey", label: "JOURNEY" },
+  { href: "/contact", label: "CONTACT" },
 ];
 
 export default function TopNav() {
   const pathname = usePathname();
-  const { theme, toggleTheme } = useTheme();
+  const {
+    crtTheme,
+    toggleCrtTheme,
+    scanlines,
+    toggleScanlines,
+    soundEnabled,
+    toggleSound,
+    setPaletteOpen,
+    triggerSfx,
+  } = useCrt();
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-[1160px] items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" className="group flex items-center gap-3">
+    <header className="sticky top-0 z-40 border-b-2 border-[var(--border-strong)] bg-[var(--bg)]">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        {/* Brand Block */}
+        <Link
+          href="/"
+          onClick={() => triggerSfx("select")}
+          className="flex items-center gap-2.5 border-2 border-transparent py-1 pr-2 hover:border-[var(--accent)]"
+        >
           <img
             src="/pixel/yazid-avatar.gif"
+            width={36}
+            height={36}
             alt="Yazid Ata pixel avatar"
-            width={34}
-            height={34}
-            className="pixelated h-9 w-9 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)]"
+            className="pixelated h-9 w-9 border-2 border-[var(--accent)] bg-[var(--surface-2)]"
           />
-          <div className="leading-tight">
-            <span className="block font-display text-[15px] font-bold tracking-tight text-[var(--ink)]">
-              {IDENTITY.shortName}
+          <div className="leading-none">
+            <span className="font-pixel-display block text-[11px] text-[var(--accent)] sm:text-xs">
+              YAZID.SYS
             </span>
-            <span className="block font-mono text-[11px] text-[var(--ink-subtle)]">
-              foxsys1 · UGM
+            <span className="font-pixel-ui mt-1 block text-[12px] text-[var(--ink-muted)]">
+              UGM // WIB
             </span>
           </div>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+        {/* Desktop RPG Menu */}
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+          {NAV_LINKS.map((item) => {
+            const active = isActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                onClick={() => triggerSfx("select")}
+                aria-current={active ? "page" : undefined}
+                className={`inline-flex min-h-[40px] items-center gap-1.5 border-2 px-3 py-1.5 font-pixel-ui text-xs transition-colors ${
                   active
-                    ? "bg-[var(--surface-2)] text-[var(--ink)]"
-                    : "text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
+                    ? "border-[var(--accent)] bg-[var(--surface)] text-[var(--accent)]"
+                    : "border-transparent text-[var(--ink)] hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--gold-bright)]"
                 }`}
               >
-                {item.label}
+                <span aria-hidden="true" className={active ? "text-[var(--gold-bright)]" : "opacity-0"}>
+                  ▶
+                </span>
+                <span>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        {/* Right Constant-Width HUD Cluster */}
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle color theme"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+            onClick={() => setPaletteOpen(true)}
+            className="pixel-btn !min-h-[40px] !px-2.5 text-xs"
+            aria-label="Open CRT command palette"
+            title="Open Terminal (Ctrl+K)"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            <PixelIcon name="terminal" size={16} />
+            <span className="hidden sm:inline">[CMD]</span>
           </button>
-          <a
-            href={IDENTITY.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 text-sm font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+
+          <button
+            type="button"
+            onClick={toggleScanlines}
+            aria-pressed={scanlines}
+            aria-label={scanlines ? "Disable CRT scanlines" : "Enable CRT scanlines"}
+            title={scanlines ? "CRT Scanlines: ON" : "CRT Scanlines: OFF"}
+            className={`pixel-btn !min-h-[40px] !w-[40px] !px-0 ${
+              scanlines ? "!border-[var(--accent)]" : ""
+            }`}
           >
-            <span>GitHub</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+            <PixelIcon name={scanlines ? "crt-on" : "crt-off"} size={16} />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleCrtTheme}
+            aria-pressed={crtTheme === "amber"}
+            aria-label={
+              crtTheme === "phosphor"
+                ? "Switch to CRT Amber theme"
+                : "Switch to CRT Phosphor Green theme"
+            }
+            title={crtTheme === "phosphor" ? "Theme: Phosphor Green" : "Theme: Amber CRT"}
+            className="pixel-btn !min-h-[40px] !w-[40px] !px-0"
+          >
+            <PixelIcon
+              name={crtTheme === "phosphor" ? "theme-phosphor" : "theme-amber"}
+              size={16}
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={soundEnabled}
+            aria-label={soundEnabled ? "Mute 8-bit sound effects" : "Enable 8-bit sound effects"}
+            title={soundEnabled ? "8-Bit SFX: ON" : "8-Bit SFX: OFF"}
+            className={`pixel-btn !min-h-[40px] !w-[40px] !px-0 ${
+              soundEnabled ? "!border-[var(--gold-bright)]" : ""
+            }`}
+          >
+            <PixelIcon name={soundEnabled ? "sound-on" : "sound-off"} size={16} />
+          </button>
         </div>
       </div>
 
-      {/* Mobile Nav Bar */}
+      {/* Mobile RPG Tab Strip (zero horizontal overflow) */}
       <nav
-        aria-label="Mobile"
-        className="flex items-center gap-1 overflow-x-auto border-t border-[var(--border)] px-4 py-2 md:hidden"
+        aria-label="Mobile navigation"
+        className="grid grid-cols-5 border-t-2 border-[var(--border-strong)] bg-[var(--surface-2)] lg:hidden"
       >
-        {NAV_ITEMS.map((item) => {
-          const active =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+        {NAV_LINKS.map((item) => {
+          const active = isActive(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`shrink-0 rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+              onClick={() => triggerSfx("select")}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-[44px] items-center justify-center border-r border-[var(--border)] px-1 font-pixel-ui text-[12px] last:border-r-0 ${
                 active
-                  ? "bg-[var(--surface-2)] text-[var(--ink)]"
-                  : "text-[var(--ink-muted)]"
+                  ? "bg-[var(--surface)] text-[var(--accent)] underline decoration-2 underline-offset-4"
+                  : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
               }`}
             >
-              {item.label}
+              {item.label === "OVERVIEW"
+                ? "HOME"
+                : item.label === "JOURNEY"
+                  ? "PATH"
+                  : item.label === "CONTACT"
+                    ? "MAIL"
+                    : item.label}
             </Link>
           );
         })}

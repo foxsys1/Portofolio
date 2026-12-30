@@ -3,31 +3,29 @@ import PageTransition from "@/components/PageTransition";
 import WorkCatalog from "@/components/WorkCatalog";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Work & Quest Archive",
   description:
-    "Selected AI systems, leak-free tabular ML benchmarks, Go/TypeScript REST APIs, and UGM campus platforms built by Yazid Ata.",
+    "Four verified engineering case studies: dual-node AI homelab, 20 GB Lichess chess ML benchmark, Go/Gin REST APIs, and UGM campus platforms.",
 };
 
 export default function WorkPage() {
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-[1160px] px-5 pt-8 pb-8 sm:px-8 sm:pt-12">
-        <header className="max-w-[66ch]">
-          <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
-            Index · Engineering Work
-          </span>
-          <h1 className="mt-2 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[var(--ink)]">
-            Case studies &amp; shipped systems.
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+        <header className="pixel-box p-5 sm:p-6">
+          <p className="font-pixel-ui text-xs text-[var(--accent)]">
+            {"// QUEST LOG 01-04 :: VERIFIED CASE STUDIES"}
+          </p>
+          <h1 className="font-pixel-display mt-3 text-[clamp(1.1rem,2.2vw,1.65rem)] leading-[1.6] text-[var(--ink)]">
+            ENGINEERING WORK ARCHIVE
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">
-            Every project below is grounded in live infrastructure, verifiable hold-out metrics,
-            or shipped production deploys—zero demo boilerplate.
+          <p className="mt-3 max-w-2xl text-sm text-[var(--ink-muted)]">
+            Every entry includes the real hardware constraint, system architecture, verification
+            method, and measured outcome: zero inflated benchmarks or placeholder copy.
           </p>
         </header>
 
-        <div className="mt-8">
-          <WorkCatalog />
-        </div>
+        <WorkCatalog />
       </div>
     </PageTransition>
   );

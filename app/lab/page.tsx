@@ -6,57 +6,48 @@ import MlBenchmarkBench from "@/components/MlBenchmarkBench";
 export const metadata: Metadata = {
   title: "Engineering Lab",
   description:
-    "Interactive BGP LLM failover architecture, D2 system diagrams, and leak-free ML benchmark verification ledger.",
+    "Interactive dual-node BGP LLM failover simulator, CRT architecture diagrams, and leak-free ML benchmark audits.",
 };
 
 export default function LabPage() {
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-[1160px] px-5 pt-8 pb-10 sm:px-8 sm:pt-12">
-        <header className="max-w-[68ch]">
-          <span className="font-mono text-xs uppercase tracking-wider text-[var(--sage)]">
-            Engineering Lab · Architecture &amp; Benchmarks
-          </span>
-          <h1 className="mt-2 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[var(--ink)]">
-            Nothing works until verified.
+      <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
+        <header className="pixel-box p-5 sm:p-6">
+          <p className="font-pixel-ui text-xs text-[var(--accent)]">
+            {"// LAB :: ARCHITECTURE & BENCHMARKS"}
+          </p>
+          <h1 className="font-pixel-display mt-3 text-[clamp(1.1rem,2.2vw,1.65rem)] leading-[1.6] text-[var(--ink)]">
+            HOMELAB &amp; ML AUDIT WORKSTATION
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">
-            Inspect the dual-node homelab architecture powering my autonomous workflows, simulate
-            how $0 multi-provider routing handles 429 quota spikes, and review every ML experiment
-            alongside its deterministic baseline and failure logs.
+          <p className="mt-3 max-w-2xl text-sm text-[var(--ink-muted)]">
+            Simulate 429 rate-limit spikes across my $0 BGP LLM mesh, inspect the leak-free ML
+            pipeline topology, and compare engineered models against zero-ML baselines.
           </p>
         </header>
 
-        <section className="mt-9">
-          <MeshFailoverSim showDiagram={true} />
-        </section>
+        <MeshFailoverSim />
 
-        <section className="mt-12 space-y-6">
-          <div className="studio-card overflow-hidden p-4 sm:p-6">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-[var(--ink-subtle)]">
-                Chronological Validation Pipeline · D2 SVG
-              </span>
-              <span className="rounded-md bg-[var(--gold-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--gold)]">
-                Zero Future Leakage
-              </span>
-            </div>
-            <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
-              <img
-                src="/diagrams/ml-pipeline-dark.svg"
-                alt="Chronological ML validation pipeline diagram"
-                className="d2-dark mx-auto h-auto w-full min-w-[600px] max-w-[920px]"
-              />
-              <img
-                src="/diagrams/ml-pipeline-light.svg"
-                alt="Chronological ML validation pipeline diagram"
-                className="d2-light mx-auto h-auto w-full min-w-[600px] max-w-[920px]"
-              />
-            </div>
+        {/* ML Pipeline CRT Diagram Frame */}
+        <section className="pixel-box p-4 sm:p-6">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="font-pixel-ui text-xs text-[var(--accent)]">
+              {"// VERIFICATION TOPOLOGY: ML-PIPELINE-CRT.SVG"}
+            </p>
+            <span className="font-pixel-term text-lg text-[var(--gold)]">
+              CHRONOLOGICAL SPLIT + IN-FOLD ENCODING
+            </span>
           </div>
-
-          <MlBenchmarkBench />
+          <div className="pixel-box-dark overflow-x-auto p-3">
+            <img
+              src="/diagrams/ml-pipeline-crt.svg"
+              alt="CRT architecture diagram of the leak-free ML benchmark pipeline from 20 GB Lichess PGN streaming ingest through chronological hold-out split and zero-ML baseline audit"
+              className="h-auto w-full min-w-[640px]"
+            />
+          </div>
         </section>
+
+        <MlBenchmarkBench />
       </div>
     </PageTransition>
   );

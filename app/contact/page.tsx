@@ -3,31 +3,29 @@ import PageTransition from "@/components/PageTransition";
 import ContactPanel from "@/components/ContactPanel";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact & Comms",
   description:
-    "Contact Yazid Ata in Yogyakarta (UTC+7) for AI automation workflows, Go/TypeScript backends, audited ML pipelines, or internships.",
+    "Direct email, GitHub, and LinkedIn channels for Muhammad Arifudin Yazid Ata in Yogyakarta (UTC+7).",
 };
 
 export default function ContactPage() {
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-[1160px] px-5 pt-8 pb-10 sm:px-8 sm:pt-12">
-        <header className="max-w-[66ch]">
-          <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
-            Contact · Yogyakarta (UTC+7)
-          </span>
-          <h1 className="mt-2 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[var(--ink)]">
-            Let&apos;s build something dependable.
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+        <header className="pixel-box p-5 sm:p-6">
+          <p className="font-pixel-ui text-xs text-[var(--accent)]">
+            {"// COMMS :: YOGYAKARTA UTC+7"}
+          </p>
+          <h1 className="font-pixel-display mt-3 text-[clamp(1.1rem,2.2vw,1.65rem)] leading-[1.6] text-[var(--ink)]">
+            BBS COMMS TERMINAL
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">
-            Open to freelance automation &amp; backend builds, ML engineering projects, and paid
-            internships.
+          <p className="mt-3 max-w-2xl text-sm text-[var(--ink-muted)]">
+            Reach out directly for freelance backend/AI systems builds, paid engineering
+            internships, or technical collaborations.
           </p>
         </header>
 
-        <div className="mt-8">
-          <ContactPanel />
-        </div>
+        <ContactPanel />
       </div>
     </PageTransition>
   );
