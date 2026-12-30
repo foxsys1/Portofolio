@@ -1,32 +1,27 @@
 import type { Metadata } from "next";
-import PageTransition from "@/components/PageTransition";
 import ContactPanel from "@/components/ContactPanel";
 
 export const metadata: Metadata = {
   title: "Contact & Comms",
   description:
-    "Direct email, GitHub, and LinkedIn channels for Muhammad Arifudin Yazid Ata in Yogyakarta (UTC+7).",
+    "Direct email, GitHub, and LinkedIn channels for Muhammad Arifudin Yazid Ata.",
 };
 
 export default function ContactPage() {
   return (
-    <PageTransition>
-      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-        <header className="pixel-box p-5 sm:p-6">
-          <p className="font-pixel-ui text-xs text-[var(--accent)]">
-            {"// COMMS :: YOGYAKARTA UTC+7"}
-          </p>
-          <h1 className="font-pixel-display mt-3 text-[clamp(1.1rem,2.2vw,1.65rem)] leading-[1.6] text-[var(--ink)]">
-            BBS COMMS TERMINAL
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-[var(--ink-muted)]">
-            Reach out directly for freelance backend/AI systems builds, paid engineering
-            internships, or technical collaborations.
-          </p>
-        </header>
+    <main className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+      <header>
+        <p className="font-satoshi text-xs text-terracotta tracking-tighter uppercase">{`// Channel 00 :: Direct Contact`}</p>
+        <h1 className="mt-3 font-zodiak text-[clamp(1.1rem,2vw,1.5rem)] leading-tight text-ink">
+          Get in Touch
+        </h1>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted">
+          Open to backend internships, freelance engineering work, and bounty
+          collaborations. I read every message, usually reply within 48 hours.
+        </p>
+      </header>
 
-        <ContactPanel />
-      </div>
-    </PageTransition>
+      <ContactPanel />
+    </main>
   );
 }

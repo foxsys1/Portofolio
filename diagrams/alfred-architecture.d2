@@ -1,0 +1,39 @@
+// Alfred Architecture — Portfolio v2 (Ancient Greece TED-Ed cut-paper)
+alfred: {
+  label: "alfred-mesh-router (api_server)"
+  labelPosition: left
+  style: {
+    fill: "#F1E6D2"
+    stroke: "#A43828"
+  }
+}
+
+frontend: {
+  label: "Next.js 16 + Tailwind v4"
+  style: {
+    fill: "#FAF4E8"
+    stroke: "#355446"
+  }
+}
+
+alfred -- frontend: label: "serves portfolio"
+frontend --> alfred: label: "returns"
+
+data: {
+  label: "lib/data.ts"
+  style: {
+    fill: "#FAF4E8"
+    stroke: "#9E6818"
+  }
+}
+
+pages: {
+  label: "app/page.tsx + routes"
+  style: {
+    fill: "#FAF4E8"
+    stroke: "#998772"
+  }
+}
+
+data --> pages: label: "feeds"
+pages --> frontend: label: "renders"
