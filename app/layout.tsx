@@ -1,45 +1,51 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import CrtProvider from "@/components/CrtProvider";
+import CrtOverlay from "@/components/CrtOverlay";
+import TerminalPalette from "@/components/TerminalPalette";
+import MotionProvider from "@/components/MotionProvider";
 import TopNav from "@/components/TopNav";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const zodiakDisplay = localFont({
+const pressStart2p = localFont({
   src: [
     {
-      path: "../public/fonts/zodiak/zodiak-400-normal.woff2",
+      path: "../public/fonts/press-start-2p/press-start-2p-400-normal-latin.woff2",
       weight: "400",
       style: "normal",
     },
-    {
-      path: "../public/fonts/zodiak/zodiak-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
   ],
-  variable: "--font-zodiak",
+  variable: "--font-pixel-display",
   display: "swap",
 });
 
-const satoshiUi = localFont({
+const silkscreen = localFont({
   src: [
     {
-      path: "../public/fonts/satoshi/satoshi-400-normal.woff2",
+      path: "../public/fonts/silkscreen/silkscreen-400-normal-latin.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../public/fonts/satoshi/satoshi-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/satoshi/satoshi-700-normal.woff2",
+      path: "../public/fonts/silkscreen/silkscreen-700-normal-latin.woff2",
       weight: "700",
       style: "normal",
     },
   ],
-  variable: "--font-satoshi",
+  variable: "--font-pixel-ui",
+  display: "swap",
+});
+
+const vt323 = localFont({
+  src: [
+    {
+      path: "../public/fonts/vt323/vt323-400-normal-latin.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-pixel-term",
   display: "swap",
 });
 
@@ -56,35 +62,45 @@ const jetbrainsMono = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#f4efe2",
+  themeColor: "#0b071b",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://foxsys.site"),
+  metadataBase: new URL("https://portofolio-blue-rho-28.vercel.app"),
   title: {
     default: "Yazid Ata: AI Systems, Homelab Infra & Measured ML",
-    template: "%s · Yazid Ata",
+    template: "%s | Yazid Ata",
   },
   description:
     "Information Engineering at UGM, Yogyakarta. Building self-hosted autonomous AI infrastructure, zero-cost multi-provider LLM routers, Go/TypeScript APIs, and leak-free ML benchmarks.",
   icons: {
-    icon: [{ url: "/assets/favicon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/assets/apple-touch-icon.png" }],
-  },
-  openGraph: {
-    images: [{ url: "/assets/og-image.webp", width: 1200, height: 630, alt: "Yazid Ata · AI Systems & Backend Engineer" }],
+    icon: [
+      { url: "/pixel/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/pixel/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
   },
   authors: [{ name: "Muhammad Arifudin Yazid Ata", url: "https://github.com/foxsys1" }],
-  keywords: ["AI systems", "homelab", "Go", "TypeScript", "machine learning", "UGM", "Yogyakarta"],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${zodiakDisplay.variable} ${satoshiUi.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-papyrus-day text-ink-antique antialiased selection:bg-terracotta-8 selection:text-papyrus-day">
-        <TopNav />
-        <main className="flex-1">{children}</main>
-        <Footer />
+    <html
+      lang="en"
+      data-crt-theme="phosphor"
+      data-crt-scanlines="on"
+      suppressHydrationWarning
+      className={`${pressStart2p.variable} ${silkscreen.variable} ${vt323.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] antialiased">
+        <CrtProvider>
+          <MotionProvider>
+            <TopNav />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <TerminalPalette />
+            <CrtOverlay />
+          </MotionProvider>
+        </CrtProvider>
       </body>
     </html>
   );
