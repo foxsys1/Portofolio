@@ -5,7 +5,7 @@ import WorkCatalog from "@/components/WorkCatalog";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Retro OS catalog of Yazid Ata's verified engineering projects: Alfred dual-node AI homelab, Lichess 20 GB chess predictor, handwritten dune-api Go/Gin REST API, Ames/Titanic ML benchmarks, and UGM systems.",
+    "Rain World pixel RPG catalog of Yazid Ata's verified engineering projects: Alfred dual-node AI homelab, Lichess 20 GB chess predictor, handwritten dune-api Go/Gin REST API, Ames/Titanic ML benchmarks, and UGM systems.",
 };
 
 export default function ProjectsPage() {

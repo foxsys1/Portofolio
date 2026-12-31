@@ -5,7 +5,7 @@ import WorkCatalog from "@/components/WorkCatalog";
 export const metadata: Metadata = {
   title: "Work & Projects",
   description:
-    "Retro OS catalog of Yazid Ata's verified engineering projects and case studies.",
+    "Rain World pixel RPG catalog of Yazid Ata's verified engineering projects and case studies.",
 };
 
 export default function WorkPage() {

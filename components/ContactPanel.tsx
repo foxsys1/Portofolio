@@ -28,7 +28,8 @@ export default function ContactPanel() {
     e.preventDefault();
     const cleanName = name.trim() || "Visitor";
     const cleanEmail = senderEmail.trim() || "(no reply address)";
-    const cleanMsg = message.trim() || "Hey Yazid, reaching out from your portfolio.";
+    const cleanMsg =
+      message.trim() || "Hey Yazid, reaching out from your portfolio.";
     const payloadText = `From: ${cleanName} <${cleanEmail}>\n\n${cleanMsg}`;
 
     try {
@@ -47,12 +48,12 @@ export default function ContactPanel() {
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-      {/* Left Column: Stacked Contact Cards + Square Social Buttons */}
+      {/* Left Column: Stacked Contact Cards + Square RPG Buttons */}
       <div className="flex flex-col gap-5 lg:col-span-5">
         {/* Email Card */}
-        <div className="nb-card flex items-center justify-between gap-3 bg-[var(--paper)] p-4">
+        <div className="rpg-frame-shelter flex items-center justify-between gap-3 p-4">
           <div className="flex min-w-0 items-center gap-4">
-            <div className="nb-box flex h-12 w-12 shrink-0 items-center justify-center bg-[#F8E71C] text-[#101010]">
+            <div className="rpg-box flex h-12 w-12 shrink-0 items-center justify-center border-[#09101A] bg-[#E6B83A] text-[#16120B]">
               <PixelIcon name="mail" size={22} />
             </div>
             <div className="min-w-0">
@@ -61,7 +62,7 @@ export default function ContactPanel() {
               </p>
               <a
                 href={`mailto:${IDENTITY.email}`}
-                className="block truncate text-sm font-bold text-[var(--ink)] hover:underline"
+                className="block truncate text-sm font-bold text-[var(--ink)] hover:text-[var(--accent-cyan)] hover:underline"
               >
                 {IDENTITY.email}
               </a>
@@ -71,8 +72,8 @@ export default function ContactPanel() {
             type="button"
             onClick={() => void handleCopyEmail()}
             aria-label="Copy email address"
-            className={`nb-btn h-10 w-10 shrink-0 ${
-              copiedEmail ? "bg-[#50E3C2] text-[#101010]" : "bg-[#FFFBE4] text-[#101010]"
+            className={`rpg-btn h-10 w-10 shrink-0 ${
+              copiedEmail ? "rpg-btn-emerald" : "rpg-btn-gold"
             }`}
           >
             <PixelIcon name={copiedEmail ? "check" : "copy"} size={16} />
@@ -85,9 +86,9 @@ export default function ContactPanel() {
           target="_blank"
           rel="noreferrer"
           onClick={() => sfx("click")}
-          className="nb-card flex items-center gap-4 bg-[var(--paper)] p-4 transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+          className="rpg-frame-shelter flex items-center gap-4 p-4 transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
         >
-          <div className="nb-box flex h-12 w-12 shrink-0 items-center justify-center bg-[#FF79C6] text-[#101010]">
+          <div className="rpg-box flex h-12 w-12 shrink-0 items-center justify-center border-[#09101A] bg-[#C86DF2] text-[#120B19]">
             <PixelIcon name="github" size={22} />
           </div>
           <div className="min-w-0">
@@ -101,8 +102,8 @@ export default function ContactPanel() {
         </a>
 
         {/* Location Card */}
-        <div className="nb-card flex items-center gap-4 bg-[var(--paper)] p-4">
-          <div className="nb-box flex h-12 w-12 shrink-0 items-center justify-center bg-[#50E3C2] text-[#101010]">
+        <div className="rpg-frame-shelter flex items-center gap-4 p-4">
+          <div className="rpg-box flex h-12 w-12 shrink-0 items-center justify-center border-[#09101A] bg-[#3EB489] text-[#09101A]">
             <PixelIcon name="map-pin" size={22} />
           </div>
           <div className="min-w-0">
@@ -115,14 +116,14 @@ export default function ContactPanel() {
           </div>
         </div>
 
-        {/* Square Social Buttons */}
+        {/* Square RPG Social Buttons */}
         <div className="flex flex-wrap gap-3 pt-1">
           <a
             href={IDENTITY.githubUrl}
             target="_blank"
             rel="noreferrer"
             onClick={() => sfx("click")}
-            className="nb-btn h-20 w-24 flex-col gap-1.5 bg-[var(--paper)] text-[11px] text-[var(--ink)]"
+            className="rpg-btn rpg-btn-surface h-20 w-24 flex-col gap-1.5 text-[11px]"
           >
             <PixelIcon name="code" size={18} />
             <span>GITHUB</span>
@@ -132,7 +133,7 @@ export default function ContactPanel() {
             target="_blank"
             rel="noreferrer"
             onClick={() => sfx("click")}
-            className="nb-btn h-20 w-24 flex-col gap-1.5 bg-[var(--paper)] text-[11px] text-[var(--ink)]"
+            className="rpg-btn rpg-btn-surface h-20 w-24 flex-col gap-1.5 text-[11px]"
           >
             <PixelIcon name="linkedin" size={18} />
             <span>LINKEDIN</span>
@@ -140,7 +141,7 @@ export default function ContactPanel() {
           <a
             href={`mailto:${IDENTITY.email}`}
             onClick={() => sfx("click")}
-            className="nb-btn h-20 w-24 flex-col gap-1.5 bg-[var(--paper)] text-[11px] text-[var(--ink)]"
+            className="rpg-btn rpg-btn-surface h-20 w-24 flex-col gap-1.5 text-[11px]"
           >
             <PixelIcon name="mail" size={18} />
             <span>EMAIL</span>
@@ -148,15 +149,20 @@ export default function ContactPanel() {
         </div>
       </div>
 
-      {/* Right Column: SEND PAYLOAD Form */}
+      {/* Right Column: Karma-Gold Framed SEND PAYLOAD Form */}
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="nb-card flex flex-col justify-between bg-[var(--paper)] p-5 sm:p-7 lg:col-span-7"
+        className="rpg-frame-karma flex flex-col justify-between p-5 sm:p-7 lg:col-span-7"
       >
         <div className="space-y-4">
-          <h2 className="font-display text-sm leading-relaxed text-[var(--ink)] sm:text-base">
-            SEND PAYLOAD
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-display text-sm leading-relaxed text-[var(--ink)] sm:text-base">
+              SEND PAYLOAD
+            </h2>
+            <span className="rpg-chip bg-[#0F1820] px-2 py-0.5 text-[10px] font-bold text-[#34D5FF] uppercase">
+              SIGNAL TOWER // SH-05
+            </span>
+          </div>
 
           <div>
             <label
@@ -171,7 +177,7 @@ export default function ContactPanel() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
-              className="w-full border-[3px] border-[var(--border)] bg-[var(--paper-alt)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+              className="w-full border-[3px] border-[var(--border-stone)] bg-[var(--surface-inset)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
             />
           </div>
 
@@ -188,7 +194,7 @@ export default function ContactPanel() {
               value={senderEmail}
               onChange={(e) => setSenderEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full border-[3px] border-[var(--border)] bg-[var(--paper-alt)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+              className="w-full border-[3px] border-[var(--border-stone)] bg-[var(--surface-inset)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
             />
           </div>
 
@@ -205,7 +211,7 @@ export default function ContactPanel() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Write your message here..."
-              className="w-full resize-y border-[3px] border-[var(--border)] bg-[var(--paper-alt)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+              className="w-full resize-y border-[3px] border-[var(--border-stone)] bg-[var(--surface-inset)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
             />
           </div>
         </div>
@@ -213,7 +219,7 @@ export default function ContactPanel() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <button
             type="submit"
-            className="nb-btn bg-[#FF554D] px-5 py-3 text-xs text-white"
+            className="rpg-btn rpg-btn-crimson px-5 py-3 text-xs"
           >
             <PixelIcon name="send" size={15} />
             <span>SEND PAYLOAD</span>
@@ -222,7 +228,7 @@ export default function ContactPanel() {
           {toast && (
             <p
               role="status"
-              className="border-2 border-[#101010] bg-[#50E3C2] px-3 py-1.5 text-xs font-bold text-[#101010] shadow-[3px_3px_0_#101010]"
+              className="rpg-chip border-[#09101A] bg-[#3EB489] px-3 py-1.5 text-xs font-bold text-[#09101A]"
             >
               {toast}
             </p>

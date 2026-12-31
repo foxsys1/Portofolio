@@ -1,5 +1,30 @@
 export type ComicColor = "blue" | "coral" | "pink" | "yellow" | "mint" | "cream";
 
+export type VoxelRelicId =
+  | "shelter-homelab"
+  | "chess-knight-relic"
+  | "dune-spice-rack"
+  | "alfred-sentinel-3d";
+
+export interface VoxelRelic {
+  id: VoxelRelicId;
+  name: string;
+  subtitle: string;
+  glbSrc: string;
+  posterSrc: string;
+  projectSlug: string;
+  accent: "cyan" | "crimson" | "violet" | "gold";
+  lore: string;
+  specs: string[];
+}
+
+export interface ShelterRoute {
+  id: string;
+  href: string;
+  code: string;
+  name: string;
+}
+
 export interface Identity {
   fullName: string;
   firstName: string;
@@ -73,6 +98,7 @@ export interface WorkProject {
   bannerAlt: string;
   diagramSrc: string;
   diagramAlt: string;
+  relicId: VoxelRelicId;
   techStack: string[];
   featured?: boolean;
   repoUrl?: string;
@@ -218,7 +244,8 @@ export const WORK_PROJECTS: WorkProject[] = [
     bannerSrc: "/assets/pixel-pop/banner-alfred-mesh.png",
     bannerAlt: "Pixel art illustration of Alfred dual-node Linux homelab mesh",
     diagramSrc: "/assets/diagrams/alfred-homelab-mesh.svg",
-    diagramAlt: "Neo-brutalist D2 architecture diagram for Alfred dual-node homelab mesh",
+    diagramAlt: "Rain World D2 architecture diagram for Alfred dual-node homelab mesh",
+    relicId: "shelter-homelab",
     techStack: ["Linux", "Docker", "Tailscale", "PostgreSQL", "pgvector", "Python"],
     featured: true,
     labLink: "/lab",
@@ -259,7 +286,8 @@ export const WORK_PROJECTS: WorkProject[] = [
     bannerSrc: "/assets/pixel-pop/banner-chess-ml.png",
     bannerAlt: "Pixel art illustration of chess board and ML evaluation bar",
     diagramSrc: "/assets/diagrams/chess-move-prediction.svg",
-    diagramAlt: "Neo-brutalist D2 pipeline diagram for Lichess chess move prediction",
+    diagramAlt: "Rain World D2 pipeline diagram for Lichess chess move prediction",
+    relicId: "chess-knight-relic",
     techStack: ["Python", "CatBoost", "python-chess", "Scikit-Learn", "Streaming ETL"],
     featured: true,
     repoUrl: "https://github.com/foxsys1/chess_analysis",
@@ -300,7 +328,8 @@ export const WORK_PROJECTS: WorkProject[] = [
     bannerSrc: "/assets/pixel-pop/banner-dune-api.png",
     bannerAlt: "Pixel art illustration of Dune-inspired Go Gin REST API desert server",
     diagramSrc: "/assets/diagrams/dune-api.svg",
-    diagramAlt: "Neo-brutalist D2 architecture diagram for dune-api Go Gin backend",
+    diagramAlt: "Rain World D2 architecture diagram for dune-api Go Gin backend",
+    relicId: "dune-spice-rack",
     techStack: ["Go", "Gin", "GORM", "PostgreSQL", "JWT", "REST API"],
     featured: true,
     repoUrl: "https://github.com/foxsys1/dune-api",
@@ -341,7 +370,8 @@ export const WORK_PROJECTS: WorkProject[] = [
     bannerSrc: "/assets/pixel-pop/banner-ml-benchmarks.png",
     bannerAlt: "Pixel art illustration of housing charts and tabular ML benchmarks",
     diagramSrc: "/assets/diagrams/ml-benchmarks.svg",
-    diagramAlt: "Neo-brutalist D2 diagram showing Ames and Titanic CV evaluation pipelines",
+    diagramAlt: "Rain World D2 diagram showing Ames and Titanic CV evaluation pipelines",
+    relicId: "alfred-sentinel-3d",
     techStack: ["Python", "CatBoost", "Scikit-Learn", "Pandas", "NumPy", "5-Fold CV"],
     featured: true,
     repoUrl: "https://github.com/foxsys1/ames_housing_dataset",
@@ -389,7 +419,8 @@ export const WORK_PROJECTS: WorkProject[] = [
     bannerSrc: "/assets/pixel-pop/banner-ugm-systems.png",
     bannerAlt: "Pixel art illustration of UGM web platforms, Go APIs, and mobile screens",
     diagramSrc: "/assets/diagrams/ugm-systems.svg",
-    diagramAlt: "Neo-brutalist D2 diagram of UGM APIs, mobile clients, and campus web platforms",
+    diagramAlt: "Rain World D2 diagram of UGM APIs, mobile clients, and campus web platforms",
+    relicId: "shelter-homelab",
     techStack: ["Next.js", "TypeScript", "Go", "Gin", "Flutter", "Tailwind CSS"],
     repoUrl: "https://github.com/foxsys1/go-gin-anime-api-assignment",
     repoLabel: "foxsys1/go-gin-anime-api-assignment",
@@ -639,3 +670,62 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
     items: ["Python", "CatBoost", "Scikit-Learn", "Pandas", "NumPy", "python-chess", "PyTorch", "Jupyter"],
   },
 ];
+
+export const VOXEL_RELICS: VoxelRelic[] = [
+  {
+    id: "shelter-homelab",
+    name: "SHELTER HOMELAB ARCH",
+    subtitle: "DUAL-NODE $0 BGP MESH",
+    glbSrc: "/assets/models/shelter-homelab.glb",
+    posterSrc: "/assets/models/shelter-homelab.png",
+    projectSlug: "alfred-homelab-mesh",
+    accent: "cyan",
+    lore: "Concrete shelter housing laptopold and oldlaptop over a glowing cyan Tailscale bridge with hanging moss vines and a golden Karma halo.",
+    specs: ["2 NODES", "90+ FREE MODELS", "23 GOSS CHECKS"],
+  },
+  {
+    id: "chess-knight-relic",
+    name: "CHESS KNIGHT RELIC",
+    subtitle: "LICHESS 20 GB PREDICTOR",
+    glbSrc: "/assets/models/chess-knight-relic.glb",
+    posterSrc: "/assets/models/chess-knight-relic.png",
+    projectSlug: "chess-move-prediction",
+    accent: "crimson",
+    lore: "Basalt and bone carved knight standing on a checkered plinth lit with cyan move-path runes representing chronological move-20 geometry.",
+    specs: ["0.7491 ACC", "3,799 HOLD-OUT", "ZERO LEAKAGE"],
+  },
+  {
+    id: "dune-spice-rack",
+    name: "DUNE SPICE RACK",
+    subtitle: "HANDWRITTEN GO/GIN API",
+    glbSrc: "/assets/models/dune-spice-rack.glb",
+    posterSrc: "/assets/models/dune-spice-rack.png",
+    projectSlug: "dune-api",
+    accent: "violet",
+    lore: "Terracotta dune pedestal supporting a layered Go/Gin server tower with glowing cyan status LEDs and a floating golden JWT key.",
+    specs: ["GO + GIN", "GORM + PG", "HANDWRITTEN JWT"],
+  },
+  {
+    id: "alfred-sentinel-3d",
+    name: "ALFRED SENTINEL 3D",
+    subtitle: "CRT AUTOMATON CORE",
+    glbSrc: "/assets/models/alfred-sentinel-3d.glb",
+    posterSrc: "/assets/models/alfred-sentinel-3d.png",
+    projectSlug: "ml-benchmarks",
+    accent: "gold",
+    lore: "Rusted steel CRT-Automaton sentinel with a smiling cyan visor, crimson bowtie, and orbiting golden Karma pearl sculpted in Froxel.",
+    specs: ["FROXEL VOXEL", "THREE.JS PASS", "PIXELATED 3D"],
+  },
+];
+
+export const SHELTER_ROUTES: ShelterRoute[] = [
+  { id: "/", href: "/", code: "SH-01", name: "OUTSKIRTS PROFILE" },
+  { id: "/projects", href: "/projects", code: "SH-02", name: "RELIC CATALOG" },
+  { id: "/lab", href: "/lab", code: "SH-03", name: "VOXEL FORGE LAB" },
+  { id: "/journey", href: "/journey", code: "SH-04", name: "UGM SPIRE" },
+  { id: "/contact", href: "/contact", code: "SH-05", name: "SIGNAL TOWER" },
+];
+
+export function getRelicById(id: VoxelRelicId): VoxelRelic {
+  return VOXEL_RELICS.find((relic) => relic.id === id) ?? VOXEL_RELICS[0];
+}

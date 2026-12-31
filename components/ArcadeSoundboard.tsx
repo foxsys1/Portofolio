@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SFX_PRESETS, type SfxName } from "@/lib/zzfx";
 import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
@@ -16,58 +16,84 @@ const PAD_ORDER: SfxName[] = [
   "boss",
 ];
 
-const PAD_COLORS: Record<string, string> = {
-  cream: "bg-[#FFFBE4] text-[#101010]",
-  yellow: "bg-[#F8E71C] text-[#101010]",
-  mint: "bg-[#50E3C2] text-[#101010]",
-  blue: "bg-[#4A90E2] text-white",
-  coral: "bg-[#FF554D] text-white",
-  pink: "bg-[#FF79C6] text-[#101010]",
+const PAD_VARIANTS: Record<string, string> = {
+  cream: "rpg-btn-surface",
+  yellow: "rpg-btn-gold",
+  mint: "rpg-btn-emerald",
+  blue: "rpg-btn-cyan",
+  coral: "rpg-btn-crimson",
+  pink: "rpg-btn-violet",
 };
 
-const SPRITE_SHOWCASE = [
+interface SpriteVaultItem {
+  src: string;
+  frames: number;
+  name: string;
+  role: string;
+  accent: string;
+}
+
+const SPRITE_VAULT: SpriteVaultItem[] = [
   {
-    src: "/assets/pixel-pop/mascot-alfred.png",
-    name: "MASCOT-ALFRED.PNG",
-    role: "Control-plane avatar",
-    bg: "bg-[#50E3C2]",
+    src: "/assets/sprites/slug-byte-sheet.png",
+    frames: 8,
+    name: "SLUG-BYTE (8F)",
+    role: "Patrol, wave & shelter huddle",
+    accent: "text-[#34D5FF]",
   },
   {
-    src: "/assets/pixel-pop/sprite-skull.png",
-    name: "SPRITE-SKULL.PNG",
-    role: "Boss alert & danger icon",
-    bg: "bg-[#FF554D]",
+    src: "/assets/sprites/lantern-mote-sheet.png",
+    frames: 4,
+    name: "LANTERN-MOTE (4F)",
+    role: "Shelter tracker spirit wisp",
+    accent: "text-[#E6B83A]",
   },
   {
-    src: "/assets/pixel-pop/sprite-star.png",
-    name: "SPRITE-STAR.PNG",
-    role: "Active route indicator",
-    bg: "bg-[#F8E71C]",
+    src: "/assets/sprites/alfred-sentinel-sheet.png",
+    frames: 4,
+    name: "SENTINEL (4F)",
+    role: "Animated CRT automaton",
+    accent: "text-[#3EB489]",
   },
 ];
 
 export default function ArcadeSoundboard() {
   const { sfx, muted, toggleMuted } = useTheme();
   const [lastPlayed, setLastPlayed] = useState<SfxName>("coin");
+  const [tick, setTick] = useState(0);
   const activePreset = SFX_PRESETS[lastPlayed];
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setTick((prev) => (prev + 1) % 8);
+    }, 240);
+    return () => window.clearInterval(id);
+  }, []);
 
   return (
     <section
       aria-labelledby="soundboard-heading"
-      className="nb-card overflow-hidden bg-[var(--paper)]"
+      className="rpg-frame-shelter overflow-hidden"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[var(--border)] bg-[#FF79C6] px-4 py-2.5 text-[#101010]">
+      {/* Crystal-Violet Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] bg-[#C86DF2] px-4 py-2.5 text-[#120B19]">
         <div className="flex items-center gap-2">
           <PixelIcon name="music" size={16} />
           <span className="text-xs font-bold tracking-wider uppercase">
-            PIXEL SPRITE VAULT &amp; ZZFX ARCADE SOUNDBOARD
+            ANIMATED SPRITE VAULT &amp; ZZFX ARCADE SOUNDBOARD
           </span>
         </div>
         <button
           type="button"
           onClick={toggleMuted}
-          className={`nb-btn px-2.5 py-1 text-[10px] ${
-            muted ? "bg-[#FF554D] text-white" : "bg-[#FFFEFA] text-[#101010]"
+          className={`rpg-btn px-2.5 py-1 text-[10px] ${
+            muted ? "rpg-btn-crimson" : "rpg-btn-surface"
           }`}
         >
           <PixelIcon name={muted ? "volume-x" : "volume"} size={13} />
@@ -76,35 +102,52 @@ export default function ArcadeSoundboard() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 lg:grid-cols-12">
-        {/* Left: Crafted Pixel Sprites */}
+        {/* Left: Live Animated Rain World Sprite Vault */}
         <div className="space-y-3 lg:col-span-5">
           <h2
             id="soundboard-heading"
             className="font-display text-xs leading-relaxed text-[var(--ink)] sm:text-sm"
           >
-            ORIGINAL PIXEL SPRITES
+            ANIMATED SPRITE VAULT
           </h2>
           <p className="text-xs text-[var(--ink-muted)]">
-            Rendered natively with crisp nearest-neighbor scaling (image-rendering: pixelated).
+            Custom horizontal pixel sprite sheets stepping live with nearest-neighbor scaling.
           </p>
-          <div className="grid grid-cols-3 gap-3">
-            {SPRITE_SHOWCASE.map((item) => (
-              <div
-                key={item.name}
-                className={`nb-box flex flex-col items-center justify-between p-3 text-center text-[#101010] ${item.bg}`}
-              >
-                <img
-                  src={item.src}
-                  width={56}
-                  height={56}
-                  alt={item.role}
-                  className="pixelated h-14 w-14"
-                />
-                <p className="mt-2 text-[10px] font-bold leading-tight uppercase">
-                  {item.name}
-                </p>
-              </div>
-            ))}
+          <div className="grid grid-cols-3 gap-2.5">
+            {SPRITE_VAULT.map((item) => {
+              const spriteSize = 56;
+              const currentFrame = tick % item.frames;
+              return (
+                <div
+                  key={item.name}
+                  className="rpg-frame-inset flex flex-col items-center justify-between bg-[#0F1820] p-2.5 text-center"
+                >
+                  <span
+                    aria-label={item.role}
+                    role="img"
+                    className="pixelated block shrink-0"
+                    style={{
+                      width: `${spriteSize}px`,
+                      height: `${spriteSize}px`,
+                      backgroundImage: `url("${item.src}")`,
+                      backgroundRepeat: "no-repeat",
+                      backgroundSize: `${spriteSize * item.frames}px ${spriteSize}px`,
+                      backgroundPosition: `-${currentFrame * spriteSize}px 0px`,
+                    }}
+                  />
+                  <div className="mt-2">
+                    <p
+                      className={`text-[9px] font-bold leading-tight uppercase ${item.accent}`}
+                    >
+                      {item.name}
+                    </p>
+                    <p className="mt-0.5 text-[9px] leading-tight text-[#9AB0B8]">
+                      {item.role}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -122,32 +165,36 @@ export default function ArcadeSoundboard() {
                     setLastPlayed(id);
                     sfx(id);
                   }}
-                  className={`nb-btn flex flex-col items-start gap-1 p-3 text-left ${
-                    PAD_COLORS[preset.color]
-                  } ${isSelected ? "ring-2 ring-[var(--ink)] ring-offset-2 ring-offset-[var(--paper)]" : ""}`}
+                  className={`rpg-btn ${PAD_VARIANTS[preset.color]} flex flex-col items-start gap-1 p-3 text-left ${
+                    isSelected
+                      ? "ring-2 ring-[var(--accent-gold)] ring-offset-2 ring-offset-[var(--surface-sheet)]"
+                      : ""
+                  }`}
                 >
-                  <span className="border border-[#101010] bg-[#FFFEFA] px-1.5 py-0.5 text-[9px] font-bold text-[#101010]">
+                  <span className="border border-[#09101A] bg-[#0F1820] px-1.5 py-0.5 text-[9px] font-bold text-[#EEF4F6]">
                     {preset.tag}
                   </span>
-                  <span className="text-xs font-bold leading-tight">{preset.label}</span>
+                  <span className="text-xs font-bold leading-tight">
+                    {preset.label}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="nb-box bg-[#101010] p-3.5 text-xs text-[#F4F4F0]">
+          <div className="rpg-frame-inset bg-[#09101A] p-3.5 text-xs text-[#EEF4F6]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-[#50E3C2]">
+              <span className="font-bold text-[#3EB489]">
                 LAST TRIGGERED: {activePreset.label}
               </span>
-              <span className="font-bold text-[#F8E71C]">
+              <span className="font-bold text-[#E6B83A]">
                 {activePreset.params.length} ZZFX PARAMS
               </span>
             </div>
-            <p className="mt-1.5 text-[11px] text-[#F4F4F0]/90">
+            <p className="mt-1.5 text-[11px] text-[#EEF4F6]/90">
               {activePreset.summary}
             </p>
-            <p className="mt-1 truncate font-mono text-[10px] text-[#FF79C6]">
+            <p className="mt-1 truncate font-mono text-[10px] text-[#C86DF2]">
               zzfx({activePreset.params.map((v) => v ?? 0).join(", ")})
             </p>
           </div>

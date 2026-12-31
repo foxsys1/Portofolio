@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
+import { LanternMoteBadge } from "@/components/WanderingRpgCompanion";
 
 interface NavItem {
   href: string;
   label: string;
-  bgClass: string;
+  btnClass: string;
   matchPrefix?: string[];
 }
 
@@ -16,28 +17,28 @@ const NAV_ITEMS: NavItem[] = [
   {
     href: "/",
     label: "PROFILE",
-    bgClass: "bg-[#4A90E2] text-white",
+    btnClass: "rpg-btn-cyan",
   },
   {
     href: "/projects",
     label: "PROJECTS",
-    bgClass: "bg-[#F8E71C] text-[#101010]",
+    btnClass: "rpg-btn-gold",
     matchPrefix: ["/projects", "/work"],
   },
   {
     href: "/lab",
     label: "LAB",
-    bgClass: "bg-[#50E3C2] text-[#101010]",
+    btnClass: "rpg-btn-emerald",
   },
   {
     href: "/journey",
     label: "JOURNEY",
-    bgClass: "bg-[#FF79C6] text-[#101010]",
+    btnClass: "rpg-btn-violet",
   },
   {
     href: "/contact",
     label: "CONTACT",
-    bgClass: "bg-[#FFFBE4] text-[#101010]",
+    btnClass: "rpg-btn-surface",
   },
 ];
 
@@ -53,8 +54,8 @@ export default function TopNav() {
 
   return (
     <header className="mx-auto w-full max-w-6xl px-4 pt-3.5 sm:px-6">
-      <div className="nb-card flex flex-col gap-3 px-3 py-3 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
-        {/* Left / Center Comic Navigation Buttons */}
+      <div className="rpg-frame-shelter flex flex-col gap-3 px-3 py-2.5 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
+        {/* Left / Center Beveled RPG Navigation Tabs */}
         <nav
           aria-label="Primary navigation"
           className="flex flex-wrap items-center gap-2 sm:gap-2.5"
@@ -67,8 +68,10 @@ export default function TopNav() {
                 href={item.href}
                 onClick={() => sfx("nav")}
                 aria-current={active ? "page" : undefined}
-                className={`nb-btn px-3 py-2 text-[11px] leading-none sm:px-3.5 sm:py-2.5 sm:text-xs ${item.bgClass} ${
-                  active ? "ring-2 ring-[var(--ink)] ring-offset-2 ring-offset-[var(--paper)]" : ""
+                className={`rpg-btn ${item.btnClass} px-3 py-2 text-[11px] leading-none sm:px-3.5 sm:py-2.5 sm:text-xs ${
+                  active
+                    ? "ring-2 ring-[var(--accent-gold)] ring-offset-2 ring-offset-[var(--surface-sheet)]"
+                    : ""
                 }`}
               >
                 {active && (
@@ -97,18 +100,24 @@ export default function TopNav() {
           })}
         </nav>
 
-        {/* Right Controls: Theme Toggle + DON'T CLICK ME Easter Egg */}
-        <div className="flex items-center justify-end gap-2.5">
+        {/* Right Controls: Lantern-Mote Shelter Tracker + Rain Cycle Toggle + Boss Alert */}
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <LanternMoteBadge />
+
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={
               theme === "dark"
-                ? "Switch to light paper theme"
-                : "Switch to comic dark theme"
+                ? "Switch to Sky Islands light theme"
+                : "Switch to Shaded Industrial dark theme"
             }
-            title={theme === "dark" ? "Light Mode" : "Dark Mode"}
-            className="nb-btn h-10 w-10 shrink-0 bg-[var(--paper)] text-[var(--ink)]"
+            title={
+              theme === "dark"
+                ? "Cycle: Sky Islands (Light)"
+                : "Cycle: Rain Cycle (Dark)"
+            }
+            className="rpg-btn rpg-btn-surface h-10 w-10 shrink-0"
           >
             <PixelIcon name={theme === "dark" ? "sun" : "moon"} size={18} />
           </button>
@@ -116,7 +125,7 @@ export default function TopNav() {
           <button
             type="button"
             onClick={openBossModal}
-            className="nb-btn h-10 shrink-0 bg-[#FF554D] px-3.5 text-[11px] leading-none text-white sm:text-xs"
+            className="rpg-btn rpg-btn-crimson h-10 shrink-0 px-3.5 text-[11px] leading-none sm:text-xs"
           >
             <img
               src="/assets/pixel-pop/sprite-skull.png"

@@ -80,10 +80,10 @@ export default function MeshFailoverSim() {
   return (
     <section
       aria-labelledby="mesh-sim-heading"
-      className="nb-card overflow-hidden bg-[var(--paper)]"
+      className="rpg-frame-shelter overflow-hidden"
     >
-      {/* Blue Retro OS Window Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[var(--border)] bg-[#4A90E2] px-4 py-2.5 text-white">
+      {/* Soul-Cyan Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] bg-[#34D5FF] px-4 py-2.5 text-[#09101A]">
         <div className="flex items-center gap-2">
           <PixelIcon name="terminal" size={16} />
           <span className="text-xs font-bold tracking-wider uppercase">
@@ -91,9 +91,9 @@ export default function MeshFailoverSim() {
           </span>
         </div>
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#50E3C2]" />
-          <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#F8E71C]" />
-          <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#FF554D]" />
+          <span className="inline-block h-2.5 w-2.5 border-2 border-[#09101A] bg-[#3EB489]" />
+          <span className="inline-block h-2.5 w-2.5 border-2 border-[#09101A] bg-[#E6B83A]" />
+          <span className="inline-block h-2.5 w-2.5 border-2 border-[#09101A] bg-[#C9243C]" />
         </div>
       </div>
 
@@ -107,7 +107,7 @@ export default function MeshFailoverSim() {
               429 / 503 FAULT INJECTION
             </h2>
             <p className="mt-1.5 max-w-2xl text-xs text-[var(--ink-muted)] sm:text-sm">
-              Click any free provider pill to cycle HEALTHY → 429 → 503. Paid routes stay
+              Click any free provider pill to cycle HEALTHY -&gt; 429 -&gt; 503. Paid routes stay
               fail-closed at $0.00/mo.
             </p>
           </div>
@@ -116,7 +116,7 @@ export default function MeshFailoverSim() {
             <button
               type="button"
               onClick={injectStorm}
-              className="nb-btn bg-[#FF554D] px-3 py-2 text-xs text-white"
+              className="rpg-btn rpg-btn-crimson px-3 py-2 text-xs"
             >
               <PixelIcon name="warning" size={14} />
               <span>INJECT 429 STORM</span>
@@ -124,7 +124,7 @@ export default function MeshFailoverSim() {
             <button
               type="button"
               onClick={restoreAll}
-              className="nb-btn bg-[#50E3C2] px-3 py-2 text-xs text-[#101010]"
+              className="rpg-btn rpg-btn-emerald px-3 py-2 text-xs"
             >
               <PixelIcon name="check" size={14} />
               <span>RESTORE ALL</span>
@@ -134,19 +134,19 @@ export default function MeshFailoverSim() {
 
         {/* Live KPI Strip */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="nb-box bg-[#FFFBE4] p-3 text-[#101010]">
+          <div className="rpg-box border-[#09101A] bg-[#34D5FF] p-3 text-[#09101A]">
             <p className="text-[10px] font-bold tracking-widest uppercase">ACTIVE ROUTE</p>
             <p className="mt-1 font-display text-xs leading-snug">
               {activeRoute ? activeRoute.name : "QUEUE HOLD"}
             </p>
           </div>
-          <div className="nb-box bg-[#50E3C2] p-3 text-[#101010]">
+          <div className="rpg-box border-[#09101A] bg-[#3EB489] p-3 text-[#09101A]">
             <p className="text-[10px] font-bold tracking-widest uppercase">FREE MODELS UP</p>
             <p className="mt-1 font-display text-xs leading-snug tabular-nums">
               {healthyModels} / {totalModels}
             </p>
           </div>
-          <div className="nb-box bg-[#F8E71C] p-3 text-[#101010]">
+          <div className="rpg-box border-[#09101A] bg-[#E6B83A] p-3 text-[#16120B]">
             <p className="text-[10px] font-bold tracking-widest uppercase">INFERENCE BILL</p>
             <p className="mt-1 font-display text-xs leading-snug">$0.00 / MO</p>
           </div>
@@ -157,14 +157,14 @@ export default function MeshFailoverSim() {
           {MESH_PROVIDERS.map((p) => {
             const st = getStatus(p.id);
             const isActive = activeRoute?.id === p.id;
-            const bg =
+            const variant =
               st === "OK"
                 ? isActive
-                  ? "bg-[#50E3C2] text-[#101010]"
-                  : "bg-[var(--paper-alt)] text-[var(--ink)]"
+                  ? "rpg-btn-emerald"
+                  : "rpg-btn-surface"
                 : st === "429"
-                  ? "bg-[#F8E71C] text-[#101010]"
-                  : "bg-[#FF554D] text-white";
+                  ? "rpg-btn-gold"
+                  : "rpg-btn-crimson";
 
             return (
               <button
@@ -172,11 +172,11 @@ export default function MeshFailoverSim() {
                 type="button"
                 onClick={() => cycleProvider(p.id, p.name)}
                 aria-pressed={st !== "OK"}
-                className={`nb-btn flex w-full flex-col items-start justify-between gap-1 p-3 text-left ${bg}`}
+                className={`rpg-btn ${variant} flex w-full flex-col items-start justify-between gap-1 p-3 text-left`}
               >
                 <div className="flex w-full items-center justify-between gap-2">
                   <span className="text-xs font-bold">{p.name}</span>
-                  <span className="border-2 border-[#101010] bg-[#FFFEFA] px-1.5 py-0.5 text-[10px] font-bold text-[#101010]">
+                  <span className="border-2 border-[#09101A] bg-[#0F1820] px-1.5 py-0.5 text-[10px] font-bold text-[#EEF4F6]">
                     {st === "OK" ? (isActive ? "PRIMARY" : "OK") : st}
                   </span>
                 </div>
@@ -189,8 +189,8 @@ export default function MeshFailoverSim() {
         </div>
 
         {/* Live Mesh Terminal Log */}
-        <div className="nb-box bg-[#101010] p-3.5 text-xs text-[#F4F4F0]">
-          <p className="mb-2 font-bold text-[#50E3C2]">
+        <div className="rpg-frame-inset bg-[#09101A] p-3.5 text-xs text-[#EEF4F6]">
+          <p className="mb-2 font-bold text-[#3EB489]">
             root@laptopold:~# tail -n 6 /var/log/9router-mesh.log
           </p>
           <ul className="space-y-1 font-mono text-[11px] sm:text-xs">
@@ -198,9 +198,11 @@ export default function MeshFailoverSim() {
               <li
                 key={`${i}-${line.slice(0, 12)}`}
                 className={
-                  line.startsWith("[429") || line.startsWith("[503") || line.startsWith("[STORM")
-                    ? "text-[#F8E71C]"
-                    : "text-[#F4F4F0]"
+                  line.startsWith("[429") ||
+                  line.startsWith("[503") ||
+                  line.startsWith("[STORM")
+                    ? "text-[#E6B83A]"
+                    : "text-[#EEF4F6]"
                 }
               >
                 &gt; {line}
@@ -209,9 +211,9 @@ export default function MeshFailoverSim() {
           </ul>
         </div>
 
-        {/* Framed Neo-Brutalist D2 Architecture Diagram */}
-        <div className="nb-box overflow-x-auto bg-[#FFFEFA] p-3">
-          <p className="mb-2 text-[11px] font-bold tracking-wider text-[#101010] uppercase">
+        {/* Rain World D2 Architecture Diagram */}
+        <div className="rpg-frame-inset overflow-x-auto bg-[#09101A] p-3">
+          <p className="mb-2 text-[11px] font-bold tracking-wider text-[#34D5FF] uppercase">
             ARCHITECTURE: /assets/diagrams/alfred-homelab-mesh.svg
           </p>
           <img

@@ -5,37 +5,44 @@ import type { WorkProject } from "@/lib/data";
 import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
 
-const BAR_STYLES: Record<WorkProject["barColor"], { bar: string; text: string }> = {
-  blue: { bar: "bg-[#4A90E2]", text: "text-white" },
-  coral: { bar: "bg-[#FF554D]", text: "text-white" },
-  pink: { bar: "bg-[#FF79C6]", text: "text-[#101010]" },
-  yellow: { bar: "bg-[#F8E71C]", text: "text-[#101010]" },
-  mint: { bar: "bg-[#50E3C2]", text: "text-[#101010]" },
+const BAR_STYLES: Record<
+  WorkProject["barColor"],
+  { bar: string; text: string }
+> = {
+  blue: { bar: "bg-[#34D5FF]", text: "text-[#09101A]" },
+  coral: { bar: "bg-[#B0441E]", text: "text-white" },
+  pink: { bar: "bg-[#C86DF2]", text: "text-[#120B19]" },
+  yellow: { bar: "bg-[#E6B83A]", text: "text-[#16120B]" },
+  mint: { bar: "bg-[#3EB489]", text: "text-[#09101A]" },
 };
 
-const PASTEL_CHIPS = [
-  "bg-[#FFF9D8]",
-  "bg-[#FFE4F2]",
-  "bg-[#D9FBF0]",
-  "bg-[#E4F0FF]",
+const CHIP_ACCENTS = [
+  "border-l-[#34D5FF]",
+  "border-l-[#E6B83A]",
+  "border-l-[#3EB489]",
+  "border-l-[#C86DF2]",
 ];
 
-export default function ProjectWindowCard({ project }: { project: WorkProject }) {
+export default function ProjectWindowCard({
+  project,
+}: {
+  project: WorkProject;
+}) {
   const { sfx } = useTheme();
   const bar = BAR_STYLES[project.barColor];
 
   return (
-    <article className="nb-card flex h-full flex-col overflow-hidden bg-[var(--paper)]">
-      {/* Retro OS Colored Title Bar */}
+    <article className="rpg-frame-shelter flex h-full flex-col overflow-hidden">
+      {/* Rain World Industrial Header Bar */}
       <div
-        className={`flex items-center justify-between border-b-[3px] border-[var(--border)] px-3 py-2 ${bar.bar}`}
+        className={`flex items-center justify-between border-b-[3px] border-[#09101A] px-3 py-2 ${bar.bar} ${bar.text}`}
       >
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#FFFEFA]" />
-          <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#F8E71C]" />
-          <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#50E3C2]" />
+          <span className="inline-block h-2.5 w-2.5 border-2 border-[#09101A] bg-[#EEF4F6]" />
+          <span className="inline-block h-2.5 w-2.5 border-2 border-[#09101A] bg-[#E6B83A]" />
+          <span className="inline-block h-2.5 w-2.5 border-2 border-[#09101A] bg-[#3EB489]" />
         </div>
-        <span className="border-2 border-[#101010] bg-[#FFFEFA] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#101010] uppercase">
+        <span className="border-2 border-[#09101A] bg-[#0F1820] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#EEF4F6] uppercase">
           APP_ID: {project.appId}
         </span>
       </div>
@@ -43,11 +50,11 @@ export default function ProjectWindowCard({ project }: { project: WorkProject })
       {/* Card Body */}
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
-          {/* 16:9 Pixel Banner Artwork */}
+          {/* 16:9 Rain World Pixel Banner */}
           <Link
             href={`/work/${project.slug}`}
             onClick={() => sfx("nav")}
-            className="block overflow-hidden border-[3px] border-[var(--border)] bg-[#101010]"
+            className="block overflow-hidden border-[3px] border-[#09101A] bg-[#09101A] shadow-[3px_3px_0_var(--shadow-hard)]"
           >
             <img
               src={project.bannerSrc}
@@ -58,12 +65,12 @@ export default function ProjectWindowCard({ project }: { project: WorkProject })
             />
           </Link>
 
-          {/* Title + Category Stamp */}
+          {/* Title + Karma-Gold Stamp */}
           <div className="mt-4 flex flex-wrap items-start justify-between gap-2">
             <h3 className="font-display text-xs leading-relaxed text-[var(--ink)] sm:text-[13px]">
               {project.title}
             </h3>
-            <span className="shrink-0 border-2 border-[#101010] bg-[#F8E71C] px-2 py-0.5 text-[10px] font-bold text-[#101010] uppercase shadow-[2px_2px_0_#101010]">
+            <span className="rpg-chip shrink-0 border-[#8A6210] bg-[#E6B83A] px-2 py-0.5 text-[10px] font-bold text-[#16120B] uppercase">
               {project.badge}
             </span>
           </div>
@@ -73,7 +80,7 @@ export default function ProjectWindowCard({ project }: { project: WorkProject })
           </p>
 
           {/* Proof Metric Strip */}
-          <div className="mt-3 border-2 border-[var(--border)] bg-[#FFFBE4] px-2.5 py-1.5 text-[11px] font-bold text-[#101010]">
+          <div className="rpg-frame-inset mt-3 px-2.5 py-1.5 text-[11px] font-bold text-[var(--accent-cyan)]">
             {project.proofLine}
           </div>
 
@@ -86,8 +93,8 @@ export default function ProjectWindowCard({ project }: { project: WorkProject })
               {project.techStack.map((tech, idx) => (
                 <span
                   key={tech}
-                  className={`border-2 border-[#101010] px-2 py-0.5 text-[11px] font-bold text-[#101010] ${
-                    PASTEL_CHIPS[idx % PASTEL_CHIPS.length]
+                  className={`rpg-chip border-l-4 bg-[var(--surface-card)] px-2 py-0.5 text-[11px] font-bold text-[var(--ink)] ${
+                    CHIP_ACCENTS[idx % CHIP_ACCENTS.length]
                   }`}
                 >
                   {tech}
@@ -97,12 +104,12 @@ export default function ProjectWindowCard({ project }: { project: WorkProject })
           </div>
         </div>
 
-        {/* Full-Width Mint CASE STUDY + Slate REPO Actions */}
+        {/* Outskirts-Emerald CASE STUDY + Slate REPO Actions */}
         <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <Link
             href={`/work/${project.slug}`}
             onClick={() => sfx("nav")}
-            className="nb-btn bg-[#50E3C2] px-3 py-2.5 text-xs text-[#101010]"
+            className="rpg-btn rpg-btn-emerald px-3 py-2.5 text-xs"
           >
             <PixelIcon name="book" size={14} />
             <span>CASE STUDY</span>
@@ -114,7 +121,7 @@ export default function ProjectWindowCard({ project }: { project: WorkProject })
               target="_blank"
               rel="noreferrer"
               onClick={() => sfx("click")}
-              className="nb-btn bg-[#334155] px-3 py-2.5 text-xs text-white"
+              className="rpg-btn rpg-btn-slate px-3 py-2.5 text-xs"
             >
               <PixelIcon name="git-branch" size={14} />
               <span>REPO</span>
@@ -123,7 +130,7 @@ export default function ProjectWindowCard({ project }: { project: WorkProject })
             <Link
               href={project.labLink ?? "/lab"}
               onClick={() => sfx("nav")}
-              className="nb-btn bg-[#334155] px-3 py-2.5 text-xs text-white"
+              className="rpg-btn rpg-btn-slate px-3 py-2.5 text-xs"
             >
               <PixelIcon name="zap" size={14} />
               <span>MESH SIM</span>

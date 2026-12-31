@@ -32,7 +32,7 @@ function getInitialDuration(track: DeckTrack): number {
 }
 
 export default function ChiptuneSynthDeck() {
-  const { muted, toggleMuted, sfx } = useTheme();
+  const { muted, toggleMuted, setDeckPlaying, sfx } = useTheme();
   const [trackIndex, setTrackIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [repeat, setRepeat] = useState(true);
@@ -104,6 +104,14 @@ export default function ChiptuneSynthDeck() {
       audioRef.current.muted = muted;
     }
   }, [muted]);
+
+  // Broadcast live deck playback state to ThemeProvider so Slug-Byte reacts
+  useEffect(() => {
+    setDeckPlaying(playing && !muted);
+    return () => {
+      setDeckPlaying(false);
+    };
+  }, [playing, muted, setDeckPlaying]);
 
   const playChiptuneStep = useCallback(
     (chipTrack: ChiptuneDeckTrack, idx: number, isMuted: boolean) => {
@@ -395,7 +403,11 @@ export default function ChiptuneSynthDeck() {
   return (
     <section
       aria-label="Interactive audio preview and ZzFX chiptune deck"
-      className="border-[3px] border-[var(--border)] bg-[#50E3C2] p-4 text-[#101010] shadow-[6px_6px_0_var(--shadow-color)]"
+      className="rpg-frame-inset overflow-hidden bg-[#0F1820] text-[#EEF4F6]"
+      style={{
+        backgroundColor: "#0F1820",
+        color: "#EEF4F6",
+      }}
     >
       {/* Plain HTML5 audio stream without crossOrigin for Apple preview CDN */}
       <audio
@@ -421,8 +433,8 @@ export default function ChiptuneSynthDeck() {
         }}
       />
 
-      {/* Top Row: Label + Track Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Outskirts-Emerald Top Hardware Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] bg-[#3EB489] px-3.5 py-2 text-[#09101A]">
         <span className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
           <PixelIcon name="music" size={14} />
           <span>NOW PLAYING:</span>
@@ -437,7 +449,7 @@ export default function ChiptuneSynthDeck() {
               selectTrack(idx, "toggle");
             }
           }}
-          className="max-w-full min-w-0 border-2 border-[#101010] bg-[#FFFEFA] px-2.5 py-1 text-xs font-bold text-[#101010] uppercase shadow-[3px_3px_0_#101010]"
+          className="max-w-full min-w-0 border-2 border-[#09101A] bg-[#0F1820] px-2.5 py-1 text-xs font-bold text-[#E6B83A] uppercase shadow-[2px_2px_0_#050910]"
         >
           {DECK_TRACKS.map((t) => (
             <option key={t.id} value={t.id}>
@@ -447,141 +459,151 @@ export default function ChiptuneSynthDeck() {
         </select>
       </div>
 
-      {/* Middle Row: Square Cover Portrait + EQ + Metadata + Transport */}
-      <div className="mt-3.5 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden border-[3px] border-[#101010] bg-[#FFFBE4] shadow-[3px_3px_0_#101010]">
-            <img
-              src={track.coverUrl}
-              width={64}
-              height={64}
-              alt={track.coverAlt}
-              className={`h-full w-full object-cover ${
-                track.coverPixelated ? "pixelated" : ""
-              }`}
-            />
-          </div>
+      <div className="p-3.5 sm:p-4">
+        {/* Middle Row: Square Cover Portrait + EQ + Metadata + Transport */}
+        <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden border-[3px] border-[#E6B83A] bg-[#09101A] shadow-[3px_3px_0_#050910]">
+              <img
+                src={track.coverUrl}
+                width={64}
+                height={64}
+                alt={track.coverAlt}
+                className={`h-full w-full object-cover ${
+                  track.coverPixelated ? "pixelated" : ""
+                }`}
+              />
+            </div>
 
-          <div className="min-w-0">
-            <p className="truncate text-sm font-bold tracking-tight uppercase">
-              {track.title}
-            </p>
-            <p className="mt-0.5 truncate text-[11px] font-bold text-[#101010]/80">
-              {track.subtitle}
-            </p>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold tracking-tight text-[#EEF4F6] uppercase">
+                {track.title}
+              </p>
+              <p className="mt-0.5 truncate text-[11px] font-bold text-[#9AB0B8]">
+                {track.subtitle}
+              </p>
 
-            {/* 8 Animated Pixel EQ Bars */}
-            <div
-              aria-hidden="true"
-              className="mt-2 flex h-4 items-end gap-1"
-            >
-              {EQ_HEIGHTS.map((base, idx) => (
-                <span
-                  key={idx}
-                  className={`eq-bar inline-block w-2 border border-[#101010] bg-[#101010] ${
-                    playing && !muted && !audioLoading ? "eq-bar-active" : ""
-                  }`}
-                  style={{
-                    height: `${Math.round(base * 100)}%`,
-                    animationDelay: `${idx * 0.07}s`,
-                  }}
-                />
-              ))}
-              <span className="ml-2 truncate text-[10px] font-bold uppercase">
-                {eqStatusLabel}
-              </span>
+              {/* 8 Animated Pixel EQ Bars */}
+              <div
+                aria-hidden="true"
+                className="mt-2 flex h-4 items-end gap-1"
+              >
+                {EQ_HEIGHTS.map((base, idx) => (
+                  <span
+                    key={idx}
+                    className={`eq-bar inline-block w-2 border border-[#09101A] ${
+                      idx >= 6
+                        ? "bg-[#E6B83A]"
+                        : idx >= 3
+                          ? "bg-[#34D5FF]"
+                          : "bg-[#3EB489]"
+                    } ${playing && !muted && !audioLoading ? "eq-bar-active" : ""}`}
+                    style={{
+                      height: `${Math.round(base * 100)}%`,
+                      animationDelay: `${idx * 0.07}s`,
+                    }}
+                  />
+                ))}
+                <span className="ml-2 truncate text-[10px] font-bold text-[#E6B83A] uppercase">
+                  {eqStatusLabel}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Arcade Transport Buttons */}
-        <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={toggleMuted}
-            aria-label={muted ? "Unmute audio" : "Mute audio"}
-            aria-pressed={muted}
-            title={muted ? "Sound: Muted" : "Sound: On"}
-            className={`inline-flex h-9 w-9 items-center justify-center border-2 border-[#101010] shadow-[3px_3px_0_#101010] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${
-              muted ? "bg-[#FF554D] text-white" : "bg-[#FFFEFA] text-[#101010]"
-            }`}
-          >
-            <PixelIcon name={muted ? "volume-x" : "volume"} size={15} />
-          </button>
+          {/* RPG Beveled Transport Buttons */}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleMuted}
+              aria-label={muted ? "Unmute audio" : "Mute audio"}
+              aria-pressed={muted}
+              title={muted ? "Sound: Muted" : "Sound: On"}
+              className={`rpg-btn h-9 w-9 ${
+                muted ? "rpg-btn-crimson" : "rpg-btn-slate"
+              }`}
+            >
+              <PixelIcon name={muted ? "volume-x" : "volume"} size={15} />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => selectTrack(trackIndex - 1, "click")}
-            aria-label="Previous track"
-            className="inline-flex h-9 w-9 items-center justify-center border-2 border-[#101010] bg-[#FFFEFA] text-[#101010] shadow-[3px_3px_0_#101010] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
-          >
-            <PixelIcon name="prev" size={14} />
-          </button>
+            <button
+              type="button"
+              onClick={() => selectTrack(trackIndex - 1, "click")}
+              aria-label="Previous track"
+              className="rpg-btn rpg-btn-slate h-9 w-9"
+            >
+              <PixelIcon name="prev" size={14} />
+            </button>
 
-          <button
-            type="button"
-            onClick={handleTogglePlay}
-            aria-label={playing ? "Pause track" : "Play track"}
-            aria-pressed={playing}
-            className="inline-flex h-11 w-11 items-center justify-center border-[3px] border-[#101010] bg-[#FF79C6] text-[#101010] shadow-[4px_4px_0_#101010] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
-          >
-            <PixelIcon name={playing ? "pause" : "play"} size={18} />
-          </button>
+            <button
+              type="button"
+              onClick={handleTogglePlay}
+              aria-label={playing ? "Pause track" : "Play track"}
+              aria-pressed={playing}
+              className="rpg-btn rpg-btn-violet h-11 w-11"
+            >
+              <PixelIcon name={playing ? "pause" : "play"} size={18} />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => selectTrack(trackIndex + 1, "click")}
-            aria-label="Next track"
-            className="inline-flex h-9 w-9 items-center justify-center border-2 border-[#101010] bg-[#FFFEFA] text-[#101010] shadow-[3px_3px_0_#101010] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
-          >
-            <PixelIcon name="forward" size={14} />
-          </button>
+            <button
+              type="button"
+              onClick={() => selectTrack(trackIndex + 1, "click")}
+              aria-label="Next track"
+              className="rpg-btn rpg-btn-slate h-9 w-9"
+            >
+              <PixelIcon name="forward" size={14} />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setRepeat((r) => !r);
-              sfx("toggle");
-            }}
-            aria-label={repeat ? "Disable loop" : "Enable loop"}
-            aria-pressed={repeat}
-            className={`inline-flex h-9 w-9 items-center justify-center border-2 border-[#101010] shadow-[3px_3px_0_#101010] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${
-              repeat ? "bg-[#F8E71C] text-[#101010]" : "bg-[#FFFEFA] text-[#101010]"
-            }`}
-          >
-            <PixelIcon name="repeat" size={14} />
-          </button>
-        </div>
-      </div>
-
-      {/* Bottom Interactive Seekable Progress Bar */}
-      <div className="mt-3.5">
-        <div className="relative flex h-6 items-center">
-          <input
-            type="range"
-            min={0}
-            max={durationSec}
-            step={isAudio ? 0.1 : Math.max(0.05, stepMs / 1000)}
-            value={Math.min(durationSec, elapsedSec)}
-            onChange={(e) => handleSeek(Number(e.target.value))}
-            aria-label={`Seek ${track.title}`}
-            aria-valuetext={`${formatClock(elapsedSec)} of ${formatClock(durationSec)}`}
-            className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
-          />
-          <div
-            className="relative h-3 w-full overflow-hidden border-2 border-[#101010] bg-[#C8FFEE] transition-colors peer-hover:bg-[#A8FCE4] peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#4A90E2]"
-            aria-hidden="true"
-          >
-            <div
-              className="h-full bg-[#101010] transition-[width] duration-100"
-              style={{ width: `${pct}%` }}
-            />
+            <button
+              type="button"
+              onClick={() => {
+                setRepeat((r) => !r);
+                sfx("toggle");
+              }}
+              aria-label={repeat ? "Disable loop" : "Enable loop"}
+              aria-pressed={repeat}
+              className={`rpg-btn h-9 w-9 ${
+                repeat ? "rpg-btn-gold" : "rpg-btn-slate"
+              }`}
+            >
+              <PixelIcon name="repeat" size={14} />
+            </button>
           </div>
         </div>
-        <div className="mt-0.5 flex items-center justify-between text-[11px] font-bold tabular-nums">
-          <span>{formatClock(elapsedSec)}</span>
-          <span className="hidden sm:inline">{footerStatusText}</span>
-          <span>{formatClock(durationSec)}</span>
+
+        {/* Bottom Karma-Gold Seekable Progress Bar */}
+        <div className="mt-3.5">
+          <div className="relative flex h-6 items-center">
+            <input
+              type="range"
+              min={0}
+              max={durationSec}
+              step={isAudio ? 0.1 : Math.max(0.05, stepMs / 1000)}
+              value={Math.min(durationSec, elapsedSec)}
+              onChange={(e) => handleSeek(Number(e.target.value))}
+              aria-label={`Seek ${track.title}`}
+              aria-valuetext={`${formatClock(elapsedSec)} of ${formatClock(durationSec)}`}
+              className="peer absolute inset-0 z-10 h-full w-full opacity-0"
+            />
+            <div
+              className="relative h-3.5 w-full border-2 border-[#4D5E66] bg-[#070D16] transition-colors peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#34D5FF]"
+              aria-hidden="true"
+            >
+              <div
+                className="h-full bg-[#E6B83A] transition-[width] duration-100"
+                style={{ width: `${pct}%` }}
+              />
+              <span
+                className="absolute top-1/2 h-5 w-2.5 -translate-x-1/2 -translate-y-1/2 border-2 border-[#09101A] bg-[#F6DC8A] shadow-[2px_2px_0_#050910]"
+                style={{ left: `${pct}%` }}
+              />
+            </div>
+          </div>
+          <div className="mt-1 flex items-center justify-between text-[11px] font-bold text-[#9AB0B8] tabular-nums">
+            <span className="text-[#E6B83A]">{formatClock(elapsedSec)}</span>
+            <span className="hidden text-[#3EB489] sm:inline">{footerStatusText}</span>
+            <span className="text-[#EEF4F6]">{formatClock(durationSec)}</span>
+          </div>
         </div>
       </div>
     </section>

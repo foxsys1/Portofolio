@@ -4,23 +4,20 @@ import Link from "next/link";
 import { IDENTITY } from "@/lib/data";
 import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
+import {
+  AlfredSentinelBadge,
+  SlugBytePatrol,
+} from "@/components/WanderingRpgCompanion";
 
 export default function Footer() {
   const { sfx } = useTheme();
 
   return (
-    <footer className="mx-auto mt-14 w-full max-w-6xl px-4 pb-8 sm:px-6">
-      <div className="nb-card flex flex-col gap-5 bg-[var(--paper)] p-5 md:flex-row md:items-center md:justify-between">
+    <footer className="mx-auto mt-12 w-full max-w-6xl px-4 pb-8 sm:px-6">
+      <SlugBytePatrol variant="footer" />
+      <div className="rpg-frame-shelter flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3.5">
-          <div className="nb-box flex h-12 w-12 shrink-0 items-center justify-center bg-[#F8E71C] p-1">
-            <img
-              src="/assets/pixel-pop/mascot-alfred.png"
-              width={40}
-              height={40}
-              alt="Alfred pixel mascot"
-              className="pixelated h-9 w-9"
-            />
-          </div>
+          <AlfredSentinelBadge size={44} compact />
           <div>
             <p className="font-display text-[11px] leading-relaxed text-[var(--ink)]">
               YAZID ATA // 2026
@@ -35,7 +32,7 @@ export default function Footer() {
           <Link
             href="/projects"
             onClick={() => sfx("nav")}
-            className="nb-btn bg-[#F8E71C] px-3 py-2 text-[11px] text-[#101010]"
+            className="rpg-btn rpg-btn-gold px-3 py-2 text-[11px]"
           >
             <PixelIcon name="folder" size={14} />
             <span>PROJECTS</span>
@@ -43,7 +40,7 @@ export default function Footer() {
           <Link
             href="/lab"
             onClick={() => sfx("nav")}
-            className="nb-btn bg-[#50E3C2] px-3 py-2 text-[11px] text-[#101010]"
+            className="rpg-btn rpg-btn-emerald px-3 py-2 text-[11px]"
           >
             <PixelIcon name="zap" size={14} />
             <span>LAB</span>
@@ -53,7 +50,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             onClick={() => sfx("click")}
-            className="nb-btn bg-[#334155] px-3 py-2 text-[11px] text-white"
+            className="rpg-btn rpg-btn-slate px-3 py-2 text-[11px]"
           >
             <PixelIcon name="github" size={14} />
             <span>GITHUB</span>
@@ -63,7 +60,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             onClick={() => sfx("click")}
-            className="nb-btn bg-[#4A90E2] px-3 py-2 text-[11px] text-white"
+            className="rpg-btn rpg-btn-cyan px-3 py-2 text-[11px]"
           >
             <PixelIcon name="linkedin" size={14} />
             <span>LINKEDIN</span>

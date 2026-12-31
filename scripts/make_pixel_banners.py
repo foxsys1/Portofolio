@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Deterministic 16-bit Neo-Brutalist Comic Pixel-Pop asset generator.
+"""Rain World x Soul Knight x Hollow Knight x Terraria Pixel-Pop asset generator.
 
 Generates razor-sharp native-grid pixel art upscaled strictly 4x via
 NEAREST neighbor (0 blur, 0 mixels):
-  - public/assets/pixel-pop/mascot-alfred.png       (32x32  -> 128x128 RGBA, transparent bg)
-  - public/assets/pixel-pop/banner-dune-api.png     (160x90 -> 640x360 RGBA)
-  - public/assets/pixel-pop/banner-ml-benchmarks.png(160x90 -> 640x360 RGBA)
-  - public/assets/pixel-pop/banner-ugm-systems.png  (160x90 -> 640x360 RGBA)
-  - public/assets/pixel-pop/banner-alfred-mesh.png  (160x90 -> 640x360 RGBA, upgraded)
-  - public/assets/pixel-pop/banner-chess-ml.png     (160x90 -> 640x360 RGBA, upgraded)
+  - public/assets/pixel-pop/mascot-alfred.png        (32x32  -> 128x128 RGBA)
+  - public/assets/pixel-pop/sprite-skull.png         (32x32  -> 128x128 RGBA)
+  - public/assets/pixel-pop/sprite-star.png          (32x32  -> 128x128 RGBA)
+  - public/assets/pixel-pop/banner-dune-api.png      (160x90 -> 640x360 RGBA)
+  - public/assets/pixel-pop/banner-ml-benchmarks.png (160x90 -> 640x360 RGBA)
+  - public/assets/pixel-pop/banner-ugm-systems.png   (160x90 -> 640x360 RGBA)
+  - public/assets/pixel-pop/banner-alfred-mesh.png   (160x90 -> 640x360 RGBA)
+  - public/assets/pixel-pop/banner-chess-ml.png      (160x90 -> 640x360 RGBA)
 """
 
 from __future__ import annotations
@@ -20,45 +22,74 @@ from PIL import Image, ImageDraw
 OUT_DIR = Path("/workspace/portfolio/public/assets/pixel-pop")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+
+def hex_rgba(h: str, a: int = 255) -> tuple[int, int, int, int]:
+    h = h.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
+
+
 # ---------------------------------------------------------------------------
-# Neo-Brutalist Comic Pixel-Pop Palette (with hue-shifted ramps)
+# Cohesive Rain World x Soul Knight x Hollow Knight x Terraria Palette
 # ---------------------------------------------------------------------------
 TRANSPARENT = (0, 0, 0, 0)
-INK = (16, 16, 16, 255)            # #101010
-PAPER = (255, 254, 250, 255)       # #FFFEFA
-NEWSPRINT = (244, 244, 240, 255)   # #F4F4F0
-PAPER_SH = (221, 217, 204, 255)    # #DDD9CC
-PAPER_DEEP = (194, 189, 174, 255)
+INK = hex_rgba("#050910")          # Hard outline / shadow
+VOID = hex_rgba("#09101A")         # Deep cavern void
+INSET = hex_rgba("#0F1820")        # Recessed console well
+FOG = hex_rgba("#13212D")          # Atmospheric teal haze
+CONCRETE = hex_rgba("#17242B")     # Wet concrete shelter
+SLATE = hex_rgba("#1D2D35")        # Dungeon slate masonry
+STEEL_SH = hex_rgba("#2D3B42")
+STEEL = hex_rgba("#4D5E66")        # Oxidized steel / stone
+STEEL_HI = hex_rgba("#6B808A")
 
-BLUE = (74, 144, 226, 255)         # #4A90E2
-BLUE_HI = (140, 194, 255, 255)     # #8CC2FF
-BLUE_PALE = (216, 238, 255, 255)   # #D8EEFF
-BLUE_SH = (35, 88, 156, 255)       # #23589C
-BLUE_DEEP = (20, 50, 96, 255)
+BRONZE_SH = hex_rgba("#3A2D24")
+BRONZE = hex_rgba("#5C493C")       # Aged bronze trim
+BRONZE_HI = hex_rgba("#876D59")
 
-YELLOW = (248, 231, 28, 255)       # #F8E71C
-YELLOW_HI = (255, 246, 133, 255)   # #FFF685
-YELLOW_MID = (229, 184, 11, 255)   # #E5B80B
-YELLOW_SH = (200, 155, 8, 255)     # #C89B08
-YELLOW_DEEP = (125, 82, 0, 255)    # #7D5200
+BONE_HI = hex_rgba("#EEF4F6")      # Slugcat bone-white
+BONE = hex_rgba("#C8D6DA")
+BONE_SH = hex_rgba("#9AB0B8")
 
-MINT = (80, 227, 194, 255)         # #50E3C2
-MINT_HI = (154, 245, 223, 255)     # #9AF5DF
-MINT_SH = (30, 155, 130, 255)      # #1E9B82
-MINT_DEEP = (14, 96, 84, 255)
+# Soul / Five-Pebbles Cyan
+BLUE_DEEP = hex_rgba("#08496B")
+BLUE_SH = hex_rgba("#0E7AA8")
+BLUE = hex_rgba("#34D5FF")
+BLUE_HI = hex_rgba("#9CEEFF")
+BLUE_PALE = hex_rgba("#16394B")    # Deep twilight cyan-slate wash
 
-CORAL = (255, 85, 77, 255)         # #FF554D
-CORAL_HI = (255, 150, 143, 255)    # #FF968F
-CORAL_SH = (181, 38, 32, 255)      # #B52620
+# Karma Gold
+YELLOW_DEEP = hex_rgba("#734A08")
+YELLOW_SH = hex_rgba("#B97A12")
+YELLOW_MID = hex_rgba("#D69E24")
+YELLOW = hex_rgba("#E6B83A")
+YELLOW_HI = hex_rgba("#FFE28A")
 
-PINK = (255, 121, 198, 255)        # #FF79C6
-PINK_HI = (255, 179, 224, 255)     # #FFB3E0
-PINK_SH = (181, 53, 129, 255)      # #B53581
+# Outskirts Emerald
+MINT_DEEP = hex_rgba("#114530")
+MINT_SH = hex_rgba("#227A54")
+MINT = hex_rgba("#3EB489")
+MINT_HI = hex_rgba("#83E3BD")
 
-SLATE = (31, 36, 48, 255)          # #1F2430
-SLATE_HI = (53, 61, 79, 255)       # #353D4F
-SLATE_MID = (39, 45, 60, 255)      # #272D3C
-SLATE_LIGHT = (98, 108, 130, 255)
+# Chartreuse Moss
+MOSS_SH = hex_rgba("#6E8219")
+MOSS = hex_rgba("#B3BF26")
+MOSS_HI = hex_rgba("#DBE667")
+
+# Industrial Rust / Terracotta
+RUST_DEEP = hex_rgba("#592310")
+RUST_SH = hex_rgba("#8F3B1B")
+RUST = hex_rgba("#D16236")
+RUST_HI = hex_rgba("#F0926B")
+
+# Wormgrass Crimson
+CORAL_SH = hex_rgba("#991A2D")
+CORAL = hex_rgba("#E6324B")
+CORAL_HI = hex_rgba("#FF7D90")
+
+# Crystal Violet
+PINK_SH = hex_rgba("#8B3FB8")
+PINK = hex_rgba("#C86DF2")
+PINK_HI = hex_rgba("#E6B3FF")
 
 BAYER_4X4 = (
     (0, 8, 2, 10),
@@ -191,7 +222,7 @@ def draw_brutalist_box(
 def text_width(text: str) -> int:
     if not text:
         return 0
-    return sum(2 if ch == "." else (2 if ch == "!" else 4) for ch in text) - 1
+    return sum(2 if ch in (".", "!") else 4 for ch in text) - 1
 
 
 def draw_pixel_text(
@@ -202,7 +233,6 @@ def draw_pixel_text(
     color: tuple[int, int, int, int],
     shadow: tuple[int, int, int, int] | None = None,
 ) -> int:
-    """Render 3x5 bitmap text at native pixels; returns end x."""
     cx = x
     for ch in text.upper():
         glyph = FONT_3X5.get(ch, FONT_3X5[" "])
@@ -226,7 +256,7 @@ def draw_badge(
     y: int,
     text: str,
     fill: tuple[int, int, int, int],
-    fg: tuple[int, int, int, int] = INK,
+    fg: tuple[int, int, int, int] = VOID,
     shadow_dx: int = 1,
     shadow_dy: int = 1,
 ) -> tuple[int, int]:
@@ -258,13 +288,12 @@ def draw_starburst(
         pts.append((round(cx + math.cos(ang) * r), round(cy + math.sin(ang) * r)))
     d = ImageDraw.Draw(img)
     if shadow is not None:
-        spts = [(px + 2, py + 2) for px, py in pts]
-        d.polygon(spts, fill=shadow)
+        d.polygon([(px + 2, py + 2) for px, py in pts], fill=shadow)
     d.polygon(pts, fill=fill, outline=outline)
 
 
 def draw_pixel_sparkle(img: Image.Image, cx: int, cy: int, col: tuple[int, int, int, int], size: int = 1) -> None:
-    pset(img, cx, cy, PAPER)
+    pset(img, cx, cy, BONE_HI)
     for k in range(1, size + 1):
         pset(img, cx - k, cy, col)
         pset(img, cx + k, cy, col)
@@ -274,40 +303,49 @@ def draw_pixel_sparkle(img: Image.Image, cx: int, cy: int, col: tuple[int, int, 
 
 def draw_window_frame(
     img: Image.Image,
-    title_color: tuple[int, int, int, int],
+    accent_color: tuple[int, int, int, int],
     bg_color: tuple[int, int, int, int],
     title_text: str = "",
 ) -> None:
+    """Weathered dungeon-slate & oxidized-bronze Rain World console frame."""
     w, h = img.width, img.height
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, w - 1, h - 1), fill=bg_color)
-    # Titlebar
-    d.rectangle((2, 2, w - 3, 9), fill=title_color)
-    # Titlebar subtle top highlight
-    d.line((2, 2, w - 3, 2), fill=tuple(min(255, c + 40) for c in title_color[:3]) + (255,))
-    # 3 retro dots
+    # Recessed titlebar plate in concrete/steel
+    d.rectangle((2, 2, w - 3, 9), fill=SLATE)
+    d.line((2, 2, w - 3, 2), fill=STEEL_HI)
+    d.line((2, 9, w - 3, 9), fill=STEEL_SH)
+    # Accent glow strip along left titlebar edge
+    d.rectangle((2, 2, 24, 9), fill=STEEL_SH)
+    d.line((2, 2, 24, 2), fill=accent_color)
+    # 3 glowing shelter status pips (crimson, gold, emerald)
     for i, dc in enumerate((CORAL, YELLOW, MINT)):
         dx = 5 + i * 5
-        d.rectangle((dx, 4, dx + 2, 6), fill=dc, outline=None)
-        pset(img, dx, 4, PAPER)
+        d.rectangle((dx, 4, dx + 2, 6), fill=dc)
+        pset(img, dx, 4, BONE_HI)
         d.rectangle((dx - 1, 4, dx - 1, 6), fill=INK)
         d.rectangle((dx + 3, 4, dx + 3, 6), fill=INK)
         d.line((dx, 3, dx + 2, 3), fill=INK)
         d.line((dx, 7, dx + 2, 7), fill=INK)
-    # Title text on right
+    # Crisp cyan/bone title text on right
     if title_text:
         tw = text_width(title_text)
-        tx = w - 6 - tw
-        fg = INK if sum(title_color[:3]) > 380 else PAPER
-        draw_pixel_text(img, tx, 3, title_text, fg)
-    # Divider + thick outer border (2px)
+        tx = w - 8 - tw
+        draw_pixel_text(img, tx, 3, title_text, BONE_HI, shadow=INK)
+    # Divider + thick weathered outer border (2px)
     d.rectangle((0, 10, w - 1, 11), fill=INK)
+    d.line((2, 10, w - 3, 10), fill=BRONZE)
     d.rectangle((0, 0, w - 1, h - 1), outline=INK)
-    d.rectangle((1, 1, w - 2, h - 2), outline=INK)
+    d.rectangle((1, 1, w - 2, h - 2), outline=STEEL_SH)
+    # Oxidized bronze corner rivets
+    for rx, ry in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2)):
+        pset(img, rx, ry, BRONZE_HI)
+    # Tiny chartreuse moss flecks along upper frame edge
+    for mx, my, mc in ((28, 1, MOSS), (29, 1, MINT_SH), (w - 18, 1, MOSS_SH), (3, h - 2, MOSS_SH), (4, h - 2, MOSS)):
+        pset(img, mx, my, mc)
 
 
 def outline_alpha_sprite(img: Image.Image, outline_col: tuple[int, int, int, int] = INK) -> None:
-    """Apply clean 4-neighbor comic outline to transparent RGBA sprite."""
     src = img.copy()
     sp = src.load()
     dp = img.load()
@@ -330,376 +368,412 @@ def save_pixel_art(img: Image.Image, name: str, scale: int = 4) -> Path:
 
 
 # ---------------------------------------------------------------------------
-# 1. mascot-alfred.png (32x32 -> 128x128 RGBA transparent background)
+# 1. mascot-alfred.png (32x32 -> 128x128 RGBA) — matches alfred-sentinel-sheet
 # ---------------------------------------------------------------------------
 def make_mascot_alfred() -> Path:
     img = Image.new("RGBA", (32, 32), TRANSPARENT)
     d = ImageDraw.Draw(img)
 
-    # Antenna stem & yellow spark bulb
-    d.rectangle((15, 3, 16, 5), fill=SLATE_HI)
-    pset(img, 15, 3, SLATE_LIGHT)
+    # Brass antenna stem & Karma-gold/cyan spark bulb
+    d.rectangle((15, 3, 16, 5), fill=BRONZE)
+    pset(img, 15, 3, BRONZE_HI)
     d.rectangle((14, 1, 17, 2), fill=YELLOW)
-    pset(img, 15, 1, PAPER)
+    pset(img, 15, 1, BONE_HI)
     pset(img, 13, 1, YELLOW_HI)
-    pset(img, 18, 2, YELLOW_MID)
+    pset(img, 18, 2, BLUE_HI)
 
-    # Little CRT ear dials on sides
-    d.rectangle((4, 11, 5, 14), fill=CORAL)
-    pset(img, 4, 11, CORAL_HI)
-    pset(img, 4, 14, CORAL_SH)
-    d.rectangle((26, 11, 27, 14), fill=BLUE)
-    pset(img, 27, 11, BLUE_HI)
-    pset(img, 27, 14, BLUE_SH)
+    # Oxidized rust/bronze side dials
+    d.rectangle((4, 11, 5, 14), fill=RUST)
+    pset(img, 4, 11, RUST_HI)
+    pset(img, 4, 14, RUST_SH)
+    d.rectangle((26, 11, 27, 14), fill=BRONZE)
+    pset(img, 27, 11, BRONZE_HI)
+    pset(img, 27, 14, BRONZE_SH)
 
-    # Chunky newsprint CRT monitor head (x=6..25, y=6..20)
-    d.rectangle((6, 6, 25, 20), fill=PAPER)
-    # Remove outer corners for rounded retro CRT feel
+    # Dungeon-stone CRT chassis
+    d.rectangle((6, 6, 25, 20), fill=STEEL)
     for cx, cy in ((6, 6), (25, 6), (6, 20), (25, 20)):
         pset(img, cx, cy, TRANSPARENT)
-    # Top-left bright bevel, bottom-right warm shading
-    d.line((7, 6, 24, 6), fill=PAPER)
-    d.line((6, 7, 6, 19), fill=PAPER)
-    d.rectangle((7, 18, 24, 19), fill=PAPER_SH)
-    d.rectangle((23, 8, 24, 19), fill=PAPER_SH)
-    d.line((7, 20, 24, 20), fill=PAPER_DEEP)
-    d.line((25, 7, 25, 19), fill=PAPER_DEEP)
-    # Subtle power LED dot bottom-right bezel
+    d.line((7, 6, 24, 6), fill=STEEL_HI)
+    d.line((6, 7, 6, 19), fill=STEEL_HI)
+    d.rectangle((7, 18, 24, 19), fill=STEEL_SH)
+    d.rectangle((23, 8, 24, 19), fill=STEEL_SH)
+    d.line((7, 20, 24, 20), fill=CONCRETE)
+    d.line((25, 7, 25, 19), fill=CONCRETE)
+
+    # Bronze rivets & moss fleck
+    for rx, ry in ((7, 7), (24, 7), (7, 19), (24, 19)):
+        pset(img, rx, ry, BRONZE_HI if rx < 12 else BRONZE)
+    pset(img, 9, 6, MOSS)
+    pset(img, 10, 6, MINT_SH)
+    pset(img, 9, 7, MOSS)
     pset(img, 22, 18, MINT)
     pset(img, 20, 18, CORAL)
 
-    # Recessed dark CRT screen (x=8..23, y=8..16)
-    d.rectangle((8, 8, 23, 16), fill=SLATE)
-    # CRT glass reflection corner + subtle scanlines
+    # Recessed dark visor screen
+    d.rectangle((8, 8, 23, 16), fill=VOID)
     for sy in (10, 12, 14, 16):
-        d.line((9, sy, 22, sy), fill=SLATE_MID)
-    d.line((9, 8, 12, 8), fill=SLATE_HI)
-    pset(img, 9, 9, SLATE_HI)
-    # Screen inner rim outline
+        d.line((9, sy, 22, sy), fill=CONCRETE)
+    d.line((9, 8, 13, 8), fill=STEEL_SH)
     d.rectangle((8, 8, 23, 16), outline=INK)
 
-    # Glowing mint pixel eyes (happy expressive rectangles with white glint)
-    d.rectangle((11, 10, 13, 12), fill=MINT)
-    pset(img, 11, 10, PAPER)
-    pset(img, 13, 12, MINT_SH)
-    d.rectangle((18, 10, 20, 12), fill=MINT)
-    pset(img, 18, 10, PAPER)
-    pset(img, 20, 12, MINT_SH)
+    # Glowing Soul-cyan pixel eyes & smile
+    d.rectangle((11, 10, 13, 12), fill=BLUE)
+    pset(img, 11, 10, BONE_HI)
+    pset(img, 13, 12, BLUE_SH)
+    d.rectangle((18, 10, 20, 12), fill=BLUE)
+    pset(img, 18, 10, BONE_HI)
+    pset(img, 20, 12, BLUE_SH)
+    d.line((13, 14, 18, 14), fill=BLUE)
+    pset(img, 12, 13, BLUE_HI)
+    pset(img, 19, 13, BLUE_HI)
 
-    # Happy pixel smile
-    d.line((13, 14, 18, 14), fill=MINT)
-    pset(img, 12, 13, MINT_HI)
-    pset(img, 19, 13, MINT_HI)
-    # Tiny blush cheeks
-    pset(img, 10, 13, PINK)
-    pset(img, 21, 13, PINK)
-
-    # Butler neck & tuxedo shoulders (x=7..24, y=21..29)
-    d.rectangle((13, 21, 18, 22), fill=PAPER)
+    # Iron tuxedo shoulders & bone shirt V-front
+    d.rectangle((13, 21, 18, 22), fill=STEEL_SH)
     d.rectangle((8, 23, 23, 29), fill=SLATE)
     d.rectangle((7, 24, 24, 29), fill=SLATE)
-    # Tuxedo right-side shading & left-shoulder highlight
-    d.line((8, 23, 11, 23), fill=SLATE_HI)
-    d.line((7, 24, 7, 28), fill=SLATE_HI)
-    d.rectangle((21, 24, 24, 29), fill=INK)
-    # Crisp white shirt V-front
-    d.polygon([(12, 23), (19, 23), (16, 29), (15, 29)], fill=PAPER)
-    d.line((12, 23, 15, 29), fill=PAPER_SH)
-    # Tuxedo lapel lines
-    d.line((11, 23, 14, 28), fill=SLATE_HI)
-    d.line((20, 23, 17, 28), fill=SLATE_HI)
-    # Gold butler button
-    pset(img, 15, 27, YELLOW)
-    pset(img, 16, 27, YELLOW_MID)
+    d.line((8, 23, 11, 23), fill=STEEL)
+    d.line((7, 24, 7, 28), fill=STEEL)
+    d.rectangle((21, 24, 24, 29), fill=CONCRETE)
+    d.polygon([(12, 23), (19, 23), (16, 29), (15, 29)], fill=BONE)
+    d.line((12, 23, 15, 29), fill=BONE_SH)
+    d.line((11, 23, 14, 28), fill=STEEL_HI)
+    d.line((20, 23, 17, 28), fill=STEEL_SH)
+    pset(img, 15, 27, YELLOW_HI)
+    pset(img, 16, 27, YELLOW)
     pset(img, 15, 28, YELLOW_SH)
     pset(img, 16, 28, YELLOW_DEEP)
-    # Subtle cuff/pocket square pop
     d.line((9, 26, 10, 26), fill=MINT)
 
-    # Coral red butler bowtie (y=21..24)
-    # Left wing
+    # Crimson butler bowtie
     d.rectangle((11, 21, 14, 23), fill=CORAL)
     pset(img, 11, 21, CORAL_HI)
     pset(img, 12, 21, CORAL_HI)
     pset(img, 11, 23, CORAL_SH)
-    pset(img, 14, 23, CORAL_SH)
-    # Right wing
     d.rectangle((17, 21, 20, 23), fill=CORAL)
     pset(img, 18, 21, CORAL_HI)
     pset(img, 19, 21, CORAL_HI)
-    pset(img, 17, 23, CORAL_SH)
     pset(img, 20, 23, CORAL_SH)
-    # Bowtie knot
     d.rectangle((15, 21, 16, 23), fill=CORAL_SH)
     pset(img, 15, 21, CORAL)
-    pset(img, 16, 22, CORAL_SH)
-    # Tiny dark collar separation
     pset(img, 14, 22, INK)
     pset(img, 17, 22, INK)
 
-    # Clean thick #101010 outline pass
     outline_alpha_sprite(img, INK)
     return save_pixel_art(img, "mascot-alfred.png", scale=4)
 
 
 # ---------------------------------------------------------------------------
-# 2. banner-dune-api.png (160x90 -> 640x360)
+# 2. sprite-skull.png (32x32 -> 128x128 RGBA) — Rain World / Hollow Knight skull
+# ---------------------------------------------------------------------------
+def make_sprite_skull() -> Path:
+    img = Image.new("RGBA", (32, 32), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+
+    # Cranium dome (bone-white with cool slate shading)
+    d.ellipse((6, 4, 25, 21), fill=BONE)
+    d.ellipse((8, 5, 20, 14), fill=BONE_HI)
+    d.arc((7, 5, 24, 21), start=310, end=105, fill=BONE_SH)
+    d.rectangle((21, 10, 24, 17), fill=BONE_SH)
+    # Cheekbones
+    d.rectangle((8, 17, 23, 21), fill=BONE)
+    d.line((19, 17, 23, 17), fill=BONE_SH)
+    d.line((20, 18, 23, 21), fill=BONE_SH)
+    # Jaw / teeth block
+    d.rectangle((10, 21, 21, 26), fill=BONE)
+    d.line((19, 22, 21, 26), fill=BONE_SH)
+    d.line((11, 26, 20, 26), fill=BONE_SH)
+    # Tooth vertical gaps
+    for tx in (12, 15, 18):
+        d.line((tx, 23, tx, 26), fill=CONCRETE)
+    d.line((10, 22, 21, 22), fill=STEEL_SH)
+
+    # Hairline bone crack on crown
+    for cx, cy in ((18, 5), (17, 6), (17, 7), (16, 8), (15, 8), (14, 9)):
+        pset(img, cx, cy, STEEL_SH)
+    pset(img, 18, 6, CONCRETE)
+
+    # Chartreuse moss fleck clinging to left temple
+    for mx, my, mc in ((8, 7, MOSS), (9, 6, MOSS_HI), (7, 8, MINT_SH), (8, 8, MOSS_SH), (7, 9, MINT)):
+        pset(img, mx, my, mc)
+
+    # Deep dark eye sockets with glowing Wormgrass crimson cores
+    for sx0, sx1 in ((9, 14), (17, 22)):
+        d.rectangle((sx0, 12, sx1, 17), fill=VOID)
+        d.line((sx0, 12, sx1, 12), fill=INK)
+        # Glowing crimson iris embers inside sockets
+        d.rectangle((sx0 + 1, 14, sx1 - 1, 16), fill=CORAL_SH)
+        d.rectangle((sx0 + 2, 14, sx1 - 2, 15), fill=CORAL)
+        pset(img, sx0 + 2, 14, CORAL_HI)
+
+    # Nasal triangular cavity
+    d.polygon([(15, 17), (16, 17), (14, 20), (17, 20)], fill=VOID)
+
+    # Tiny floating crimson ember glint above skull
+    outline_alpha_sprite(img, INK)
+    pset(img, 11, 14, BONE_HI)
+    pset(img, 19, 14, BONE_HI)
+    return save_pixel_art(img, "sprite-skull.png", scale=4)
+
+
+# ---------------------------------------------------------------------------
+# 3. sprite-star.png (32x32 -> 128x128 RGBA) — Karma-gold 8-pt relic star
+# ---------------------------------------------------------------------------
+def make_sprite_star() -> Path:
+    img = Image.new("RGBA", (32, 32), TRANSPARENT)
+    cx, cy = 16, 16
+
+    # Outer 8-point gold relic starburst (4 long cardinal + 4 shorter diagonal)
+    draw_starburst(img, cx, cy, r_outer=13.5, r_inner=5.0, spikes=4, fill=YELLOW, outline=YELLOW_SH, angle_offset=-math.pi / 2)
+    draw_starburst(img, cx, cy, r_outer=9.5, r_inner=4.5, spikes=4, fill=YELLOW_MID, outline=YELLOW_DEEP, angle_offset=-math.pi / 4)
+    # Re-paint bright top-left highlight arms on cardinal spikes
+    d = ImageDraw.Draw(img)
+    d.polygon([(16, 3), (14, 13), (16, 16)], fill=YELLOW_HI)
+    d.polygon([(3, 16), (13, 14), (16, 16)], fill=YELLOW_HI)
+    d.polygon([(16, 3), (18, 13), (16, 16)], fill=YELLOW)
+    d.polygon([(29, 16), (19, 14), (16, 16)], fill=YELLOW)
+    d.polygon([(16, 29), (14, 19), (16, 16)], fill=YELLOW_SH)
+    d.polygon([(16, 29), (18, 19), (16, 16)], fill=YELLOW_DEEP)
+
+    # Central bronze bezel + Soul-cyan luminous jewel
+    d.ellipse((11, 11, 21, 21), fill=BRONZE_SH, outline=INK)
+    d.ellipse((12, 12, 20, 20), fill=BLUE_SH)
+    d.ellipse((13, 13, 19, 19), fill=BLUE)
+    d.ellipse((14, 14, 17, 17), fill=BLUE_HI)
+    pset(img, 14, 14, BONE_HI)
+    pset(img, 15, 14, BONE_HI)
+    pset(img, 14, 15, BLUE_HI)
+
+    outline_alpha_sprite(img, INK)
+    # Delicate gold glint pixels at tips
+    pset(img, 16, 4, BONE_HI)
+    pset(img, 4, 16, BONE_HI)
+    return save_pixel_art(img, "sprite-star.png", scale=4)
+
+
+# ---------------------------------------------------------------------------
+# 4. banner-dune-api.png (160x90 -> 640x360) — Outskirts twilight Arrakis
 # ---------------------------------------------------------------------------
 def make_banner_dune_api() -> Path:
-    img = Image.new("RGBA", (160, 90), PAPER)
+    img = Image.new("RGBA", (160, 90), VOID)
     d = ImageDraw.Draw(img)
-    draw_window_frame(img, BLUE, BLUE_PALE, "DUNE.GO")
+    draw_window_frame(img, RUST, VOID, "DUNE.GO")
 
-    # Bayer-dithered Arrakis sky
-    fill_bayer_gradient(img, (2, 12, 157, 56), BLUE, BLUE_HI, vertical=True)
-    draw_halftone_dots(img, (2, 12, 46, 36), BLUE_SH, step=4, fade_y=True)
-    draw_halftone_dots(img, (112, 12, 157, 30), BLUE_PALE, step=4, fade_y=True)
+    # Twilight Rain World dusk sky Bayer-dithered from void -> slate -> warm horizon
+    fill_bayer_gradient(img, (2, 12, 157, 34), VOID, FOG, vertical=True)
+    fill_bayer_gradient(img, (2, 34, 157, 56), FOG, RUST_DEEP, vertical=True)
+    draw_halftone_dots(img, (2, 12, 52, 32), STEEL_SH, step=4, fade_y=True)
+    draw_halftone_dots(img, (110, 12, 157, 30), BLUE_DEEP, step=4, fade_y=True)
 
-    # Blazing twin Arrakis suns (top-left/center sky)
-    d.ellipse((20, 18, 52, 50), fill=CORAL, outline=INK)
+    # Blazing rust & Karma-gold twin suns
+    d.ellipse((20, 18, 52, 50), fill=RUST, outline=INK)
     d.ellipse((24, 22, 48, 46), fill=YELLOW, outline=None)
     d.ellipse((28, 25, 42, 39), fill=YELLOW_HI, outline=None)
-    # Second smaller moon/sun
-    d.ellipse((55, 20, 67, 32), fill=PAPER, outline=INK)
+    d.ellipse((55, 20, 67, 32), fill=BONE, outline=INK)
     d.ellipse((57, 22, 63, 28), fill=YELLOW_HI, outline=None)
-    # Comic heat lines around main sun
     for ang_deg in (-145, -120, -90, -60, -35):
         rad = math.radians(ang_deg)
-        x0 = round(36 + math.cos(rad) * 19)
-        y0 = round(34 + math.sin(rad) * 19)
-        x1 = round(36 + math.cos(rad) * 23)
-        y1 = round(34 + math.sin(rad) * 23)
-        d.line((x0, y0, x1, y1), fill=YELLOW_HI)
+        d.line((
+            round(36 + math.cos(rad) * 19), round(34 + math.sin(rad) * 19),
+            round(36 + math.cos(rad) * 23), round(34 + math.sin(rad) * 23),
+        ), fill=YELLOW_HI)
 
-    # Layered golden spice dunes (back -> mid -> fore)
-    # Back dune
+    # Layered terracotta / rust / ochre dunes
     back_pts = [(2, 54), (24, 44), (58, 51), (92, 39), (128, 48), (157, 42), (157, 87), (2, 87)]
-    d.polygon(back_pts, fill=YELLOW_MID)
+    d.polygon(back_pts, fill=RUST_SH)
     d.line(back_pts[:6], fill=INK)
-    # Shadow face on back dune
-    d.polygon([(92, 40), (128, 49), (112, 62), (76, 62)], fill=YELLOW_SH)
+    d.polygon([(92, 40), (128, 49), (112, 62), (76, 62)], fill=RUST_DEEP)
 
-    # Mid dune with rich shaded ridge
     mid_pts = [(2, 62), (38, 52), (78, 60), (114, 52), (157, 60), (157, 87), (2, 87)]
-    d.polygon(mid_pts, fill=YELLOW)
-    d.line(mid_pts[:5], fill=INK)
-    d.polygon([(38, 53), (78, 61), (66, 75), (22, 75)], fill=YELLOW_MID)
-    # Crisp halftone spice texture along dune shadow
-    draw_halftone_dots(img, (2, 62, 157, 86), YELLOW_SH, step=5)
+    d.polygon(mid_pts, fill=RUST)
+    d.line(mid_pts[:5], fill=RUST_HI)
+    d.polygon([(38, 53), (78, 61), (66, 75), (22, 75)], fill=RUST_SH)
+    draw_halftone_dots(img, (2, 62, 157, 86), YELLOW_DEEP, step=5)
 
-    # Foreground dune ridge
     fore_pts = [(2, 76), (50, 70), (102, 78), (157, 71), (157, 87), (2, 87)]
-    d.polygon(fore_pts, fill=YELLOW_DEEP)
+    d.polygon(fore_pts, fill=BRONZE_SH)
     d.line(fore_pts[:4], fill=INK)
     d.line([(2, 77), (50, 71), (102, 79), (157, 72)], fill=YELLOW_SH)
 
-    # Floating spice sparkles
-    for sx, sy, sc in ((14, 50, PINK), (74, 45, MINT), (84, 34, PINK_HI), (108, 66, PINK), (146, 56, MINT)):
+    # Bioluminescent cyan & crystal-violet spice sparkles
+    for sx, sy, sc in ((14, 50, PINK), (74, 45, BLUE), (84, 34, PINK_HI), (108, 66, BLUE_HI), (146, 56, MINT)):
         draw_pixel_sparkle(img, sx, sy, sc, size=1)
 
-    # Glowing electric blue cable connecting Go Gopher/key to server rack
+    # Glowing Soul-cyan cable connecting Go Gopher/key to server rack
     cable_pts = [(68, 66), (78, 66), (82, 70), (96, 70), (100, 62), (108, 62)]
     d.line(cable_pts, fill=INK, width=3)
-    d.line(cable_pts, fill=BLUE_HI, width=1)
+    d.line(cable_pts, fill=BLUE, width=1)
     for px, py in ((76, 66), (89, 70), (103, 62)):
-        pset(img, px, py, YELLOW)
+        pset(img, px, py, YELLOW_HI)
 
-    # --- Go Gopher (left-center, standing on sand) ---
+    # Go Gopher (emerald/cyan with rust scarf)
     gx, gy = 26, 36
-    # Shadow oval under gopher
     d.ellipse((gx + 1, gy + 36, gx + 31, gy + 43), fill=INK)
-    # Little ears
     d.ellipse((gx + 2, gy + 1, gx + 9, gy + 8), fill=MINT, outline=INK)
     d.ellipse((gx + 23, gy + 1, gx + 30, gy + 8), fill=MINT, outline=INK)
-    pset(img, gx + 5, gy + 4, PINK)
-    pset(img, gx + 26, gy + 4, PINK)
-    # Body silhouette
+    pset(img, gx + 5, gy + 4, RUST_HI)
+    pset(img, gx + 26, gy + 4, RUST_HI)
     d.rounded_rectangle((gx + 3, gy + 4, gx + 29, gy + 38), radius=10, fill=MINT, outline=INK)
-    # Shading crescent on right/bottom side
     d.rectangle((gx + 22, gy + 12, gx + 27, gy + 33), fill=MINT_SH)
-    d.line((gx + 8, gy + 36, gx + 24, gy + 36), fill=MINT_SH)
-    # Specular head highlight
+    d.line((gx + 8, gy + 36, gx + 24, gy + 36), fill=MINT_DEEP)
     d.line((gx + 9, gy + 6, gx + 16, gy + 6), fill=MINT_HI)
     d.line((gx + 6, gy + 9, gx + 6, gy + 17), fill=MINT_HI)
-    # Big comic white eyes
-    d.ellipse((gx + 7, gy + 10, gx + 15, gy + 18), fill=PAPER, outline=INK)
-    d.ellipse((gx + 17, gy + 10, gx + 25, gy + 18), fill=PAPER, outline=INK)
-    # Pupils looking toward JWT key
-    d.rectangle((gx + 12, gy + 13, gx + 14, gy + 15), fill=INK)
-    pset(img, gx + 12, gy + 13, PAPER)
-    d.rectangle((gx + 22, gy + 13, gx + 24, gy + 15), fill=INK)
-    pset(img, gx + 22, gy + 13, PAPER)
-    # Cute pink snout & nose
-    d.ellipse((gx + 11, gy + 18, gx + 21, gy + 24), fill=PINK_HI, outline=INK)
+    d.ellipse((gx + 7, gy + 10, gx + 15, gy + 18), fill=BONE_HI, outline=INK)
+    d.ellipse((gx + 17, gy + 10, gx + 25, gy + 18), fill=BONE_HI, outline=INK)
+    d.rectangle((gx + 12, gy + 13, gx + 14, gy + 15), fill=VOID)
+    pset(img, gx + 12, gy + 13, BLUE_HI)
+    d.rectangle((gx + 22, gy + 13, gx + 24, gy + 15), fill=VOID)
+    pset(img, gx + 22, gy + 13, BLUE_HI)
+    d.ellipse((gx + 11, gy + 18, gx + 21, gy + 24), fill=BONE, outline=INK)
     d.rectangle((gx + 14, gy + 18, gx + 18, gy + 20), fill=INK)
-    # Two white buck teeth
-    d.rectangle((gx + 13, gy + 24, gx + 15, gy + 27), fill=PAPER, outline=INK)
-    d.rectangle((gx + 16, gy + 24, gx + 18, gy + 27), fill=PAPER, outline=INK)
-    # Coral red desert neckerchief tucked under chin/teeth
-    d.polygon([(gx + 6, gy + 26), (gx + 26, gy + 26), (gx + 23, gy + 30), (gx + 9, gy + 30)], fill=CORAL, outline=INK)
-    d.polygon([(gx + 14, gy + 28), (gx + 19, gy + 28), (gx + 16, gy + 34)], fill=CORAL_SH, outline=INK)
-    d.line((gx + 8, gy + 27, gx + 22, gy + 27), fill=CORAL_HI)
-    # Feet
-    d.rectangle((gx + 7, gy + 37, gx + 13, gy + 40), fill=PINK_HI, outline=INK)
-    d.rectangle((gx + 19, gy + 37, gx + 25, gy + 40), fill=PINK_HI, outline=INK)
-    # Arm raised holding JWT key
+    d.rectangle((gx + 13, gy + 24, gx + 15, gy + 27), fill=BONE_HI, outline=INK)
+    d.rectangle((gx + 16, gy + 24, gx + 18, gy + 27), fill=BONE_HI, outline=INK)
+    # Rust desert scarf
+    d.polygon([(gx + 6, gy + 26), (gx + 26, gy + 26), (gx + 23, gy + 30), (gx + 9, gy + 30)], fill=RUST, outline=INK)
+    d.polygon([(gx + 14, gy + 28), (gx + 19, gy + 28), (gx + 16, gy + 34)], fill=RUST_SH, outline=INK)
+    d.line((gx + 8, gy + 27, gx + 22, gy + 27), fill=RUST_HI)
+    d.rectangle((gx + 7, gy + 37, gx + 13, gy + 40), fill=BONE_SH, outline=INK)
+    d.rectangle((gx + 19, gy + 37, gx + 25, gy + 40), fill=BONE_SH, outline=INK)
     d.rectangle((gx + 27, gy + 22, gx + 34, gy + 27), fill=MINT, outline=INK)
-    d.rectangle((gx + 32, gy + 21, gx + 36, gy + 26), fill=PINK_HI, outline=INK)
+    d.rectangle((gx + 32, gy + 21, gx + 36, gy + 26), fill=BONE_SH, outline=INK)
 
-    # --- Ornate Golden JWT Key (center) ---
+    # Glowing Karma-gold JWT Key
     kx, ky = 65, 36
-    # Key halo glow
     draw_pixel_sparkle(img, kx + 4, ky - 2, YELLOW_HI, size=2)
-    # Key bow (ornate circle)
     d.ellipse((kx, ky, kx + 14, ky + 14), fill=YELLOW, outline=INK)
-    d.ellipse((kx + 4, ky + 4, kx + 10, ky + 10), fill=BLUE_HI, outline=INK)
-    d.line((kx + 3, ky + 2, kx + 9, ky + 2), fill=PAPER)
-    # Key shaft pointing down-right
+    d.ellipse((kx + 4, ky + 4, kx + 10, ky + 10), fill=BLUE, outline=INK)
+    d.line((kx + 3, ky + 2, kx + 9, ky + 2), fill=BONE_HI)
     d.rectangle((kx + 12, ky + 5, kx + 33, ky + 9), fill=YELLOW, outline=INK)
-    d.line((kx + 13, ky + 6, kx + 32, ky + 6), fill=PAPER)
+    d.line((kx + 13, ky + 6, kx + 32, ky + 6), fill=YELLOW_HI)
     d.line((kx + 13, ky + 8, kx + 32, ky + 8), fill=YELLOW_SH)
-    # Key teeth
     d.rectangle((kx + 22, ky + 9, kx + 25, ky + 15), fill=YELLOW, outline=INK)
     d.rectangle((kx + 28, ky + 9, kx + 31, ky + 13), fill=YELLOW, outline=INK)
-    # Crisp JWT badge below key
-    draw_badge(img, 69, 54, "JWT", fill=PINK, fg=INK)
+    draw_badge(img, 69, 54, "JWT", fill=PINK, fg=VOID)
 
-    # --- Neo-Brutalist Server Rack (right-center) ---
+    # Dungeon-slate GIN Server Rack
     rx, ry = 109, 34
-    draw_brutalist_box(img, rx, ry, rx + 36, ry + 45, fill=SLATE, outline=INK, shadow=INK, shadow_dx=3, shadow_dy=3, bevel_hi=SLATE_HI, bevel_sh=INK)
-    # Top vent cap
-    d.rectangle((rx + 2, ry + 2, rx + 34, ry + 5), fill=SLATE_HI)
+    draw_brutalist_box(img, rx, ry, rx + 36, ry + 45, fill=SLATE, outline=INK, shadow=INK, shadow_dx=3, shadow_dy=3, bevel_hi=STEEL, bevel_sh=INSET)
+    d.rectangle((rx + 2, ry + 2, rx + 34, ry + 5), fill=STEEL_SH)
     for vx in range(rx + 5, rx + 32, 4):
-        d.line((vx, ry + 3, vx + 1, ry + 3), fill=INK)
-    # 4 detailed server blades
+        d.line((vx, ry + 3, vx + 1, ry + 3), fill=VOID)
     led_rows = (
-        (MINT, MINT, YELLOW),
+        (MINT, BLUE, YELLOW),
         (MINT, CORAL, BLUE_HI),
-        (MINT, MINT, MINT),
+        (BLUE, MINT, MINT),
         (YELLOW, BLUE_HI, PINK),
     )
     for i, leds in enumerate(led_rows):
         by = ry + 8 + i * 9
-        draw_brutalist_box(img, rx + 3, by, rx + 33, by + 6, fill=SLATE_MID, outline=INK, shadow=None, bevel_hi=SLATE_HI)
-        # Vent slots left
+        draw_brutalist_box(img, rx + 3, by, rx + 33, by + 6, fill=CONCRETE, outline=INK, shadow=None, bevel_hi=STEEL_SH)
         for sx in range(rx + 5, rx + 19, 3):
-            d.line((sx, by + 2, sx + 1, by + 2), fill=INK)
-            d.line((sx, by + 4, sx + 1, by + 4), fill=INK)
-        # Status LEDs right
+            d.line((sx, by + 2, sx + 1, by + 2), fill=VOID)
+            d.line((sx, by + 4, sx + 1, by + 4), fill=VOID)
         for li, lc in enumerate(leds):
             lx = rx + 22 + li * 4
             d.rectangle((lx, by + 2, lx + 1, by + 4), fill=lc)
-            pset(img, lx, by + 2, PAPER)
-    # Rack label badge
-    draw_badge(img, rx + 6, ry + 40, "GIN", fill=MINT, fg=INK)
+            pset(img, lx, by + 2, BONE_HI)
+    draw_badge(img, rx + 6, ry + 40, "GIN", fill=MINT, fg=VOID)
 
-    # --- Top-Right Comic Burst ("200!") cleanly below titlebar ---
-    draw_starburst(img, 134, 29, r_outer=16, r_inner=10, spikes=11, fill=CORAL, outline=INK, shadow=INK)
-    draw_starburst(img, 134, 29, r_outer=11, r_inner=7, spikes=9, fill=YELLOW, outline=INK)
-    draw_pixel_text(img, 126, 27, "200!", INK)
-
-    # Crisp inner corner badge
-    draw_badge(img, 7, 15, "GO", fill=YELLOW, fg=INK)
+    # Top-right 200! starburst
+    draw_starburst(img, 134, 29, r_outer=17, r_inner=11, spikes=11, fill=CORAL, outline=INK, shadow=INK)
+    draw_starburst(img, 134, 29, r_outer=12, r_inner=9, spikes=9, fill=YELLOW, outline=INK)
+    draw_pixel_text(img, 128, 27, "200!", VOID)
+    draw_badge(img, 7, 15, "GO", fill=YELLOW, fg=VOID)
 
     return save_pixel_art(img, "banner-dune-api.png", scale=4)
 
 
 # ---------------------------------------------------------------------------
-# 3. banner-ml-benchmarks.png (160x90 -> 640x360)
+# 5. banner-ml-benchmarks.png (160x90 -> 640x360) — Dark console + 5-CV
 # ---------------------------------------------------------------------------
 def make_banner_ml_benchmarks() -> Path:
-    img = Image.new("RGBA", (160, 90), NEWSPRINT)
+    img = Image.new("RGBA", (160, 90), INSET)
     d = ImageDraw.Draw(img)
-    draw_window_frame(img, PINK, NEWSPRINT, "ML.BENCH // 5-CV")
-    draw_halftone_dots(img, (2, 12, 157, 87), PAPER_SH, step=4)
+    draw_window_frame(img, PINK, INSET, "ML.BENCH // 5-CV")
+    draw_halftone_dots(img, (2, 12, 157, 87), CONCRETE, step=4)
 
-    # --- Top-Left Mini Panel: Ames Craftsman House ---
+    # --- Top-Left Mini Panel: Outskirts Twilight Ames House ---
     hx0, hy0, hx1, hy1 = 5, 14, 75, 47
-    draw_brutalist_box(img, hx0, hy0, hx1, hy1, fill=BLUE_PALE, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2)
-    fill_bayer_gradient(img, (hx0 + 1, hy0 + 1, hx1 - 1, hy0 + 20), BLUE_HI, BLUE_PALE, vertical=True)
-    # Lawn
-    d.rectangle((hx0 + 1, hy1 - 8, hx1 - 1, hy1 - 1), fill=MINT)
-    d.line((hx0 + 1, hy1 - 8, hx1 - 1, hy1 - 8), fill=MINT_SH)
-    # Tiny picket fence dots
+    draw_brutalist_box(img, hx0, hy0, hx1, hy1, fill=FOG, outline=STEEL, shadow=INK, shadow_dx=2, shadow_dy=2)
+    fill_bayer_gradient(img, (hx0 + 1, hy0 + 1, hx1 - 1, hy0 + 22), VOID, BLUE_PALE, vertical=True)
+    # Tiny distant stars
+    for sx, sy in ((hx0 + 8, hy0 + 6), (hx0 + 26, hy0 + 4), (hx0 + 64, hy0 + 8)):
+        pset(img, sx, sy, BONE_HI)
+    # Emerald/moss yard
+    d.rectangle((hx0 + 1, hy1 - 8, hx1 - 1, hy1 - 1), fill=MINT_SH)
+    d.line((hx0 + 1, hy1 - 8, hx1 - 1, hy1 - 8), fill=MOSS)
     for fx in range(hx0 + 3, hx0 + 22, 3):
-        d.line((fx, hy1 - 11, fx, hy1 - 8), fill=PAPER)
-        pset(img, fx, hy1 - 12, INK)
-    # Chimney + pixel smoke puffs
-    d.rectangle((hx0 + 50, hy0 + 6, hx0 + 55, hy0 + 17), fill=CORAL_SH, outline=INK)
+        d.line((fx, hy1 - 11, fx, hy1 - 8), fill=BONE)
+        pset(img, fx, hy1 - 12, STEEL_SH)
+    # Chimney + slate smoke puffs
+    d.rectangle((hx0 + 50, hy0 + 6, hx0 + 55, hy0 + 17), fill=RUST_SH, outline=INK)
     for sx, sy, sr in ((hx0 + 54, hy0 + 3, 2), (hx0 + 59, hy0 + 2, 2), (hx0 + 64, hy0 + 3, 1)):
-        d.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=PAPER, outline=None)
-    # Gabled terracotta roof
-    d.polygon([(hx0 + 20, hy0 + 19), (hx0 + 40, hy0 + 6), (hx0 + 60, hy0 + 19)], fill=CORAL, outline=INK)
-    d.polygon([(hx0 + 40, hy0 + 7), (hx0 + 59, hy0 + 19), (hx0 + 44, hy0 + 19)], fill=CORAL_SH)
-    d.line((hx0 + 22, hy0 + 18, hx0 + 40, hy0 + 7), fill=CORAL_HI)
-    # House body (cream siding)
-    d.rectangle((hx0 + 23, hy0 + 19, hx0 + 57, hy1 - 6), fill=PAPER, outline=INK)
-    d.rectangle((hx0 + 48, hy0 + 20, hx0 + 56, hy1 - 7), fill=PAPER_SH)
-    # Upper gable triangle window
+        d.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=BONE_SH, outline=None)
+    # Rust-terracotta gabled roof
+    d.polygon([(hx0 + 20, hy0 + 19), (hx0 + 40, hy0 + 6), (hx0 + 60, hy0 + 19)], fill=RUST, outline=INK)
+    d.polygon([(hx0 + 40, hy0 + 7), (hx0 + 59, hy0 + 19), (hx0 + 44, hy0 + 19)], fill=RUST_SH)
+    d.line((hx0 + 22, hy0 + 18, hx0 + 40, hy0 + 7), fill=RUST_HI)
+    # Weathered bone-stone siding
+    d.rectangle((hx0 + 23, hy0 + 19, hx0 + 57, hy1 - 6), fill=BONE, outline=INK)
+    d.rectangle((hx0 + 48, hy0 + 20, hx0 + 56, hy1 - 7), fill=BONE_SH)
+    # Warm glowing amber windows
     d.rectangle((hx0 + 37, hy0 + 12, hx0 + 42, hy0 + 16), fill=YELLOW, outline=INK)
-    # Ground floor lit windows & front door
-    d.rectangle((hx0 + 26, hy0 + 21, hx0 + 33, hy0 + 26), fill=YELLOW, outline=INK)
-    d.line((hx0 + 29, hy0 + 21, hx0 + 29, hy0 + 26), fill=INK)
+    d.rectangle((hx0 + 26, hy0 + 21, hx0 + 33, hy0 + 26), fill=YELLOW_HI, outline=INK)
+    d.line((hx0 + 29, hy0 + 21, hx0 + 29, hy0 + 26), fill=BRONZE)
     d.rectangle((hx0 + 47, hy0 + 21, hx0 + 54, hy0 + 26), fill=YELLOW, outline=INK)
-    d.line((hx0 + 50, hy0 + 21, hx0 + 50, hy0 + 26), fill=INK)
-    d.rectangle((hx0 + 37, hy0 + 21, hx0 + 43, hy1 - 6), fill=YELLOW_SH, outline=INK)
+    d.line((hx0 + 50, hy0 + 21, hx0 + 50, hy0 + 26), fill=BRONZE)
+    d.rectangle((hx0 + 37, hy0 + 21, hx0 + 43, hy1 - 6), fill=BRONZE, outline=INK)
     pset(img, hx0 + 41, hy0 + 25, YELLOW_HI)
-    # Craftsman porch pillars
     d.rectangle((hx0 + 22, hy0 + 19, hx0 + 58, hy0 + 20), fill=INK)
-    draw_badge(img, hx0 + 3, hy0 + 3, "AMES", fill=YELLOW, fg=INK, shadow_dx=1, shadow_dy=1)
+    draw_badge(img, hx0 + 3, hy0 + 3, "AMES", fill=YELLOW, fg=VOID)
 
-    # --- Bottom-Left Mini Panel: Titanic Ship ---
+    # --- Bottom-Left Mini Panel: Moonlit Abyssal Titanic Ship ---
     tx0, ty0, tx1, ty1 = 5, 51, 75, 84
-    draw_brutalist_box(img, tx0, ty0, tx1, ty1, fill=BLUE_PALE, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2)
-    fill_bayer_gradient(img, (tx0 + 1, ty0 + 1, tx1 - 1, ty0 + 20), BLUE_HI, PAPER, vertical=True)
-    # Tiny distant iceberg tip
-    d.polygon([(tx0 + 58, ty0 + 24), (tx0 + 65, ty0 + 14), (tx0 + 70, ty0 + 24)], fill=PAPER, outline=INK)
-    d.polygon([(tx0 + 65, ty0 + 15), (tx0 + 69, ty0 + 24), (tx0 + 64, ty0 + 24)], fill=BLUE_HI)
-    # Diagonal smoke trails from 4 iconic smokestacks
-    stack_xs = (tx0 + 22, tx0 + 30, tx0 + 38, tx0 + 46)
-    for idx, sx in enumerate(stack_xs):
+    draw_brutalist_box(img, tx0, ty0, tx1, ty1, fill=VOID, outline=STEEL, shadow=INK, shadow_dx=2, shadow_dy=2)
+    fill_bayer_gradient(img, (tx0 + 1, ty0 + 1, tx1 - 1, ty0 + 21), VOID, FOG, vertical=True)
+    # Pale cyan-white moon
+    d.ellipse((tx0 + 56, ty0 + 3, tx0 + 64, ty0 + 11), fill=BLUE_HI)
+    pset(img, tx0 + 59, ty0 + 5, BONE_HI)
+    # Distant iceberg tip
+    d.polygon([(tx0 + 58, ty0 + 24), (tx0 + 65, ty0 + 14), (tx0 + 70, ty0 + 24)], fill=BONE_HI, outline=INK)
+    d.polygon([(tx0 + 65, ty0 + 15), (tx0 + 69, ty0 + 24), (tx0 + 64, ty0 + 24)], fill=BLUE_SH)
+    # 4 smokestacks + smoke trails
+    for idx, sx in enumerate((tx0 + 22, tx0 + 30, tx0 + 38, tx0 + 46)):
         if idx < 3:
             for k in range(1, 5):
-                pset(img, sx + k * 2, ty0 + 8 - (k // 2), SLATE_LIGHT)
-                pset(img, sx + k * 2 + 1, ty0 + 7 - (k // 2), PAPER_SH)
+                pset(img, sx + k * 2, ty0 + 8 - (k // 2), STEEL_HI)
+                pset(img, sx + k * 2 + 1, ty0 + 7 - (k // 2), STEEL_SH)
         d.rectangle((sx, ty0 + 10, sx + 4, ty0 + 17), fill=YELLOW_MID, outline=INK)
         d.rectangle((sx, ty0 + 10, sx + 4, ty0 + 11), fill=INK)
         d.line((sx + 1, ty0 + 12, sx + 1, ty0 + 16), fill=YELLOW_HI)
-    # White upper superstructure deck
-    d.rectangle((tx0 + 16, ty0 + 17, tx0 + 54, ty0 + 21), fill=PAPER, outline=INK)
+    d.rectangle((tx0 + 16, ty0 + 17, tx0 + 54, ty0 + 21), fill=BONE, outline=INK)
     for wx in range(tx0 + 19, tx0 + 52, 4):
         d.rectangle((wx, ty0 + 18, wx + 1, ty0 + 19), fill=BLUE)
-    # Dark hull
-    hull_pts = [(tx0 + 6, ty0 + 21), (tx0 + 61, ty0 + 21), (tx0 + 55, ty0 + 27), (tx0 + 12, ty0 + 27)]
-    d.polygon(hull_pts, fill=SLATE, outline=INK)
+    d.polygon([(tx0 + 6, ty0 + 21), (tx0 + 61, ty0 + 21), (tx0 + 55, ty0 + 27), (tx0 + 12, ty0 + 27)], fill=CONCRETE, outline=INK)
     d.line((tx0 + 8, ty0 + 22, tx0 + 59, ty0 + 22), fill=CORAL)
     for px_dot in range(tx0 + 14, tx0 + 52, 4):
         pset(img, px_dot, ty0 + 24, YELLOW)
-    # Bayer-dithered ocean waves
-    fill_bayer_gradient(img, (tx0 + 1, ty0 + 26, tx1 - 1, ty1 - 1), BLUE, BLUE_SH, vertical=True)
+    # Cyan-dithered dark abyssal sea
+    fill_bayer_gradient(img, (tx0 + 1, ty0 + 26, tx1 - 1, ty1 - 1), BLUE_SH, VOID, vertical=True)
     for wx in range(tx0 + 2, tx1 - 2, 6):
-        d.line((wx, ty0 + 26, wx + 3, ty0 + 26), fill=MINT_HI)
-        d.line((wx + 2, ty0 + 30, wx + 4, ty0 + 30), fill=BLUE_HI)
-    draw_badge(img, tx0 + 3, ty0 + 3, "SHIP", fill=MINT, fg=INK, shadow_dx=1, shadow_dy=1)
+        d.line((wx, ty0 + 26, wx + 3, ty0 + 26), fill=BLUE_HI)
+        d.line((wx + 2, ty0 + 30, wx + 4, ty0 + 30), fill=BLUE)
+    draw_badge(img, tx0 + 3, ty0 + 3, "SHIP", fill=MINT, fg=VOID)
 
-    # --- Right Panel: Bold Benchmark Bar Chart ---
+    # --- Right Panel: Dark-Slate 5-FOLD CV Bar Chart ---
     cx0, cy0, cx1, cy1 = 80, 14, 154, 84
-    draw_brutalist_box(img, cx0, cy0, cx1, cy1, fill=PAPER, outline=INK, shadow=INK, shadow_dx=3, shadow_dy=3)
-    # Chart header bar
+    draw_brutalist_box(img, cx0, cy0, cx1, cy1, fill=SLATE, outline=STEEL, shadow=INK, shadow_dx=3, shadow_dy=3, bevel_hi=STEEL_HI)
     d.rectangle((cx0 + 1, cy0 + 1, cx1 - 1, cy0 + 11), fill=YELLOW)
     d.line((cx0 + 1, cy0 + 11, cx1 - 1, cy0 + 11), fill=INK)
-    draw_pixel_text(img, cx0 + 14, cy0 + 4, "5-FOLD CV", INK)
+    draw_pixel_text(img, cx0 + 14, cy0 + 4, "5-FOLD CV", VOID)
 
-    # Subtle dotted horizontal gridlines
     base_y = cy1 - 14
     for gy in (cy0 + 22, cy0 + 34, cy0 + 46):
         for gx in range(cx0 + 6, cx1 - 5, 3):
-            pset(img, gx, gy, PAPER_SH)
-    # Baseline axis
-    d.line((cx0 + 6, base_y, cx1 - 6, base_y), fill=INK)
-    d.line((cx0 + 6, cy0 + 18, cx0 + 6, base_y), fill=INK)
+            pset(img, gx, gy, STEEL_SH)
+    d.line((cx0 + 6, base_y, cx1 - 6, base_y), fill=BONE_SH)
+    d.line((cx0 + 6, cy0 + 18, cx0 + 6, base_y), fill=BONE_SH)
 
-    # 3 Bold Shaded Bars (CAT winner tall, RDG runner-up, LAS failure mode)
     bars = [
         ("CAT", ".113", 31, MINT, MINT_HI, MINT_SH, "crown"),
         ("RDG", ".118", 25, BLUE, BLUE_HI, BLUE_SH, None),
@@ -710,222 +784,196 @@ def make_banner_ml_benchmarks() -> Path:
         bx1 = bx0 + 13
         by0 = base_y - bh
         draw_brutalist_box(img, bx0, by0, bx1, base_y, fill=col, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=0, bevel_hi=hi, bevel_sh=sh)
-        # Diagonal comic stripe sheen
         d.line((bx0 + 3, by0 + 4, bx0 + 9, by0 + 2), fill=hi)
-        # Score label above bar
-        draw_pixel_text(img, bx0 - 1, by0 - 7, score, INK)
-        # Model label below baseline
-        draw_pixel_text(img, bx0 + 1, base_y + 4, label, INK)
+        draw_pixel_text(img, bx0 - 1, by0 - 7, score, BONE_HI)
+        draw_pixel_text(img, bx0 + 1, base_y + 4, label, BONE)
         if badge == "crown":
-            # Gold star/crown cleanly above score & below header bar
             d.polygon([(bx0 + 2, by0 - 9), (bx0 + 2, by0 - 14), (bx0 + 5, by0 - 11), (bx0 + 7, by0 - 15), (bx0 + 9, by0 - 11), (bx0 + 12, by0 - 14), (bx0 + 12, by0 - 9)], fill=YELLOW, outline=INK)
         elif badge == "fail":
-            # Jagged coral failure "!" burst
             draw_starburst(img, bx0 + 7, by0 - 15, r_outer=7, r_inner=4, spikes=7, fill=PINK, outline=INK)
-            draw_pixel_text(img, bx0 + 6, by0 - 17, "!", INK)
+            draw_pixel_text(img, bx0 + 6, by0 - 17, "!", VOID)
 
     return save_pixel_art(img, "banner-ml-benchmarks.png", scale=4)
 
 
 # ---------------------------------------------------------------------------
-# 4. banner-ugm-systems.png (160x90 -> 640x360)
+# 6. banner-ugm-systems.png (160x90 -> 640x360) — Shelter Dashboard
 # ---------------------------------------------------------------------------
 def make_banner_ugm_systems() -> Path:
-    img = Image.new("RGBA", (160, 90), NEWSPRINT)
+    img = Image.new("RGBA", (160, 90), INSET)
     d = ImageDraw.Draw(img)
-    draw_window_frame(img, YELLOW, NEWSPRINT, "UGM.SYS // LIVE")
-    draw_halftone_dots(img, (2, 12, 157, 87), MINT_HI, step=4)
+    draw_window_frame(img, YELLOW, INSET, "UGM.SYS // LIVE")
+    draw_halftone_dots(img, (2, 12, 157, 87), CONCRETE, step=4)
 
-    # --- Retro Browser OS Window (left/center) ---
+    # Retro Shelter Browser Window
     bx0, by0, bx1, by1 = 6, 15, 92, 82
-    draw_brutalist_box(img, bx0, by0, bx1, by1, fill=PAPER, outline=INK, shadow=INK, shadow_dx=3, shadow_dy=3)
-    # Browser chrome bar
-    d.rectangle((bx0 + 1, by0 + 1, bx1 - 1, by0 + 11), fill=BLUE)
+    draw_brutalist_box(img, bx0, by0, bx1, by1, fill=CONCRETE, outline=STEEL, shadow=INK, shadow_dx=3, shadow_dy=3)
+    d.rectangle((bx0 + 1, by0 + 1, bx1 - 1, by0 + 11), fill=BLUE_SH)
     for i, dc in enumerate((CORAL, YELLOW, MINT)):
         d.rectangle((bx0 + 4 + i * 5, by0 + 5, bx0 + 6 + i * 5, by0 + 7), fill=dc)
-    # URL bar (tall enough for crisp 5px bitmap font padding)
-    d.rectangle((bx0 + 21, by0 + 2, bx1 - 4, by0 + 10), fill=PAPER, outline=INK)
-    draw_pixel_text(img, bx0 + 24, by0 + 4, "FINDIT.UGM", INK)
+    d.rectangle((bx0 + 21, by0 + 2, bx1 - 4, by0 + 10), fill=VOID, outline=INK)
+    draw_pixel_text(img, bx0 + 24, by0 + 4, "FINDIT.UGM", BLUE_HI)
     d.line((bx0 + 1, by0 + 11, bx1 - 1, by0 + 11), fill=INK)
 
-    # Dashboard Hero strip inside browser
+    # FINDIT! gold hero card
     draw_brutalist_box(img, bx0 + 5, by0 + 14, bx1 - 18, by0 + 31, fill=YELLOW, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=YELLOW_HI, bevel_sh=YELLOW_SH)
-    draw_pixel_text(img, bx0 + 9, by0 + 18, "FINDIT!", INK)
-    d.line((bx0 + 9, by0 + 26, bx0 + 46, by0 + 26), fill=INK)
-    d.line((bx0 + 9, by0 + 28, bx0 + 34, by0 + 28), fill=CORAL)
+    draw_pixel_text(img, bx0 + 9, by0 + 18, "FINDIT!", VOID)
+    d.line((bx0 + 9, by0 + 26, bx0 + 46, by0 + 26), fill=VOID)
+    d.line((bx0 + 9, by0 + 28, bx0 + 34, by0 + 28), fill=RUST_SH)
 
-    # Stat cards inside browser
+    # KPU emerald card
     draw_brutalist_box(img, bx0 + 5, by0 + 36, bx0 + 35, by0 + 54, fill=MINT, outline=INK, shadow=INK, shadow_dx=1, shadow_dy=1, bevel_hi=MINT_HI)
-    draw_pixel_text(img, bx0 + 9, by0 + 39, "KPU", INK)
-    d.rectangle((bx0 + 9, by0 + 46, bx0 + 31, by0 + 50), fill=PAPER, outline=INK)
+    draw_pixel_text(img, bx0 + 9, by0 + 39, "KPU", VOID)
+    d.rectangle((bx0 + 9, by0 + 46, bx0 + 31, by0 + 50), fill=VOID, outline=INK)
     d.rectangle((bx0 + 10, by0 + 47, bx0 + 26, by0 + 49), fill=BLUE)
 
+    # VOTE violet card
     draw_brutalist_box(img, bx0 + 39, by0 + 36, bx0 + 68, by0 + 54, fill=PINK, outline=INK, shadow=INK, shadow_dx=1, shadow_dy=1, bevel_hi=PINK_HI)
-    draw_pixel_text(img, bx0 + 43, by0 + 39, "VOTE", INK)
+    draw_pixel_text(img, bx0 + 43, by0 + 39, "VOTE", VOID)
     for k in range(3):
-        d.line((bx0 + 43, by0 + 46 + k * 2, bx0 + 63 - k * 4, by0 + 46 + k * 2), fill=INK)
+        d.line((bx0 + 43, by0 + 46 + k * 2, bx0 + 63 - k * 4, by0 + 46 + k * 2), fill=VOID)
 
-    # Bottom status ticker
-    d.rectangle((bx0 + 5, by0 + 57, bx0 + 68, by0 + 65), fill=SLATE, outline=INK)
-    draw_pixel_text(img, bx0 + 8, by0 + 59, "PR OK", MINT)
+    # PR OK cyan ticker
+    d.rectangle((bx0 + 5, by0 + 57, bx0 + 68, by0 + 65), fill=VOID, outline=BLUE_SH)
+    draw_pixel_text(img, bx0 + 8, by0 + 59, "PR OK", BLUE)
 
-    # --- Overlapping Mobile HRIS Phone Frame (center-right) ---
+    # Overlapping Dark-Slate Mobile HRIS Handheld
     mx0, my0, mx1, my1 = 76, 25, 113, 84
-    draw_brutalist_box(img, mx0, my0, mx1, my1, fill=SLATE, outline=INK, shadow=INK, shadow_dx=3, shadow_dy=3, bevel_hi=SLATE_HI)
-    # Speaker notch
-    d.line((mx0 + 13, my0 + 2, mx0 + 23, my0 + 2), fill=SLATE_LIGHT)
-    # Phone inner screen
-    d.rectangle((mx0 + 3, my0 + 5, mx1 - 3, my1 - 6), fill=PAPER, outline=INK)
-    draw_pixel_text(img, mx0 + 6, my0 + 7, "HRIS", INK)
-    # 3 stacked Neo-Brutalist HRIS cards
-    cards = (
-        (PINK, PINK_HI, True),
-        (MINT, MINT_HI, True),
-        (YELLOW, YELLOW_HI, False),
-    )
-    for i, (col, hi, checked) in enumerate(cards):
+    draw_brutalist_box(img, mx0, my0, mx1, my1, fill=SLATE, outline=BRONZE_HI, shadow=INK, shadow_dx=3, shadow_dy=3, bevel_hi=STEEL_HI)
+    d.line((mx0 + 13, my0 + 2, mx0 + 23, my0 + 2), fill=STEEL)
+    d.rectangle((mx0 + 3, my0 + 5, mx1 - 3, my1 - 6), fill=VOID, outline=INK)
+    draw_pixel_text(img, mx0 + 6, my0 + 7, "HRIS", BONE_HI)
+    for i, (col, hi, checked) in enumerate(((PINK, PINK_HI, True), (MINT, MINT_HI, True), (YELLOW, YELLOW_HI, False))):
         cy = my0 + 14 + i * 12
         draw_brutalist_box(img, mx0 + 6, cy, mx1 - 6, cy + 9, fill=col, outline=INK, shadow=INK, shadow_dx=1, shadow_dy=1, bevel_hi=hi)
-        # Pixel avatar square
-        d.rectangle((mx0 + 8, cy + 2, mx0 + 13, cy + 7), fill=PAPER, outline=INK)
-        pset(img, mx0 + 10, cy + 3, SLATE)
-        d.line((mx0 + 9, cy + 6, mx0 + 12, cy + 6), fill=BLUE)
-        # Text stub lines
-        d.line((mx0 + 16, cy + 3, mx0 + 24, cy + 3), fill=INK)
-        d.line((mx0 + 16, cy + 6, mx0 + 21, cy + 6), fill=SLATE_HI)
-        # Checkmark badge
+        d.rectangle((mx0 + 8, cy + 2, mx0 + 13, cy + 7), fill=VOID, outline=INK)
+        pset(img, mx0 + 10, cy + 3, BLUE_HI)
+        d.line((mx0 + 9, cy + 6, mx0 + 12, cy + 6), fill=BONE)
+        d.line((mx0 + 16, cy + 3, mx0 + 24, cy + 3), fill=VOID)
+        d.line((mx0 + 16, cy + 6, mx0 + 21, cy + 6), fill=STEEL_SH)
         if checked:
-            pset(img, mx0 + 26, cy + 5, INK)
-            pset(img, mx0 + 27, cy + 6, INK)
-            pset(img, mx0 + 28, cy + 5, INK)
-            pset(img, mx0 + 29, cy + 4, INK)
-    # Home bar
-    d.line((mx0 + 13, my1 - 3, mx0 + 23, my1 - 3), fill=PAPER)
+            pset(img, mx0 + 26, cy + 5, VOID)
+            pset(img, mx0 + 27, cy + 6, VOID)
+            pset(img, mx0 + 28, cy + 5, VOID)
+            pset(img, mx0 + 29, cy + 4, VOID)
+    d.line((mx0 + 13, my1 - 3, mx0 + 23, my1 - 3), fill=BONE_SH)
 
-    # --- Top-Right UGM Pixel Sunburst Shield Badge ---
+    # Top-Right Karma-Gold & Cyan UGM Sunburst Crest
     draw_starburst(img, 136, 30, r_outer=18, r_inner=13, spikes=12, fill=YELLOW, outline=INK, shadow=INK)
     d.ellipse((125, 19, 147, 41), fill=BLUE, outline=INK)
-    d.ellipse((128, 22, 144, 38), fill=PAPER, outline=INK)
-    draw_pixel_text(img, 131, 28, "UGM", INK)
+    d.ellipse((128, 22, 144, 38), fill=VOID, outline=INK)
+    draw_pixel_text(img, 131, 28, "UGM", YELLOW_HI)
     draw_pixel_sparkle(img, 121, 16, CORAL, size=1)
     draw_pixel_sparkle(img, 151, 18, MINT, size=1)
 
-    # --- Bottom-Right Go API Node Cluster ---
+    # Bottom-Right GO API Node Cluster
     nx0, ny0, nx1, ny1 = 119, 52, 154, 84
-    draw_brutalist_box(img, nx0, ny0, nx1, ny1, fill=SLATE, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=SLATE_HI)
-    # Connectors between 3 API nodes
-    d.line((127, 63, 146, 63), fill=PAPER)
-    d.line((127, 63, 136, 75), fill=PAPER)
-    d.line((146, 63, 136, 75), fill=PAPER)
-    # Packet beads
-    pset(img, 136, 63, YELLOW)
-    pset(img, 131, 69, YELLOW)
-    pset(img, 141, 69, YELLOW)
-    # 3 Shaded nodes
-    for nx, ny, nc in ((123, 59, MINT), (142, 59, BLUE_HI), (132, 71, CORAL)):
+    draw_brutalist_box(img, nx0, ny0, nx1, ny1, fill=SLATE, outline=STEEL, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=STEEL_HI)
+    d.line((127, 63, 146, 63), fill=BLUE)
+    d.line((127, 63, 136, 75), fill=BLUE)
+    d.line((146, 63, 136, 75), fill=BLUE)
+    pset(img, 136, 63, YELLOW_HI)
+    pset(img, 131, 69, YELLOW_HI)
+    pset(img, 141, 69, YELLOW_HI)
+    for nx, ny, nc in ((123, 59, MINT), (142, 59, BLUE), (132, 71, RUST)):
         d.rectangle((nx, ny, nx + 7, ny + 7), fill=nc, outline=INK)
-        d.line((nx + 1, ny + 1, nx + 6, ny + 1), fill=PAPER)
-    draw_badge(img, 121, 48, "GO API", fill=MINT, fg=INK, shadow_dx=1, shadow_dy=1)
+        d.line((nx + 1, ny + 1, nx + 6, ny + 1), fill=BONE_HI)
+    draw_badge(img, 121, 48, "GO API", fill=MINT, fg=VOID)
 
     return save_pixel_art(img, "banner-ugm-systems.png", scale=4)
 
 
 # ---------------------------------------------------------------------------
-# 5. UPGRADE banner-alfred-mesh.png (160x90 -> 640x360)
+# 7. banner-alfred-mesh.png (160x90 -> 640x360) — Cavern $0 BGP Mesh
 # ---------------------------------------------------------------------------
 def make_banner_alfred_mesh() -> Path:
-    img = Image.new("RGBA", (160, 90), PAPER)
+    img = Image.new("RGBA", (160, 90), VOID)
     d = ImageDraw.Draw(img)
-    draw_window_frame(img, BLUE, BLUE_PALE, "MESH // $0 BGP")
+    draw_window_frame(img, BLUE, VOID, "MESH // $0 BGP")
 
-    # Sky gradient + corner comic Ben-Day dots
-    fill_bayer_gradient(img, (2, 12, 157, 62), BLUE_PALE, PAPER, vertical=True)
-    draw_halftone_dots(img, (2, 12, 34, 40), BLUE_HI, step=4, fade_y=True)
-    draw_halftone_dots(img, (126, 12, 157, 40), BLUE_HI, step=4, fade_y=True)
+    # Deep cavern sky + distant megastructure silhouettes
+    fill_bayer_gradient(img, (2, 12, 157, 62), VOID, FOG, vertical=True)
+    for tx, ty, tw in ((10, 24, 18), (36, 32, 16), (62, 18, 22), (96, 26, 20), (128, 20, 24)):
+        d.rectangle((tx, ty, tx + tw, 62), fill=CONCRETE)
+        d.line((tx, ty, tx + tw, ty), fill=STEEL_SH)
+        d.line((tx + tw // 2, ty - 6, tx + tw // 2, ty), fill=STEEL_SH)
+    draw_halftone_dots(img, (2, 12, 34, 38), BLUE_DEEP, step=4, fade_y=True)
+    draw_halftone_dots(img, (126, 12, 157, 38), BLUE_DEEP, step=4, fade_y=True)
 
-    # 9 Free LLM provider pips along top horizon
-    pip_cols = (MINT, YELLOW, PINK, CORAL, BLUE, MINT, YELLOW, PINK, CORAL)
+    # 9 glowing free LLM provider pips
+    pip_cols = (MINT, YELLOW, PINK, CORAL, BLUE, MINT, YELLOW, PINK, RUST)
     for i, pc in enumerate(pip_cols):
         px = 26 + i * 13
         py = 16
         d.rectangle((px, py, px + 5, py + 5), fill=pc, outline=INK)
-        pset(img, px + 1, py + 1, PAPER)
+        pset(img, px + 1, py + 1, BONE_HI)
 
-    # Desk horizon surface
-    d.rectangle((2, 62, 157, 87), fill=NEWSPRINT)
-    d.line((2, 62, 157, 62), fill=INK)
+    # Wet concrete & bronze desk horizon
+    d.rectangle((2, 62, 157, 87), fill=SLATE)
+    d.line((2, 62, 157, 62), fill=STEEL_HI)
     d.line((2, 63, 157, 63), fill=INK)
-    # Warm comic yellow desk accent strip
-    d.rectangle((2, 81, 157, 87), fill=YELLOW)
-    d.line((2, 81, 157, 81), fill=INK)
-    draw_halftone_dots(img, (2, 65, 157, 80), PAPER_SH, step=5)
+    d.rectangle((2, 81, 157, 87), fill=BRONZE)
+    d.line((2, 81, 157, 81), fill=BRONZE_HI)
+    d.line((2, 82, 157, 82), fill=INK)
+    draw_halftone_dots(img, (2, 65, 157, 80), CONCRETE, step=5)
+    # Moss flecks on desk edge
+    for mx in (6, 7, 56, 148, 149):
+        pset(img, mx, 62, MOSS if mx % 2 == 0 else MINT_SH)
 
-    # Curved overhead Tailscale WireGuard mesh arc linking laptops
+    # Glowing Soul-cyan WireGuard mesh arc
     arc_pts = [(33, 39), (48, 29), (66, 25), (94, 25), (112, 29), (127, 39)]
     d.line(arc_pts, fill=INK, width=5)
-    d.line(arc_pts, fill=MINT, width=3)
-    d.line(arc_pts, fill=MINT_HI, width=1)
-    # Animated-feel packet beads along arc
+    d.line(arc_pts, fill=BLUE, width=3)
+    d.line(arc_pts, fill=BLUE_HI, width=1)
     for bx, by, bc in ((48, 29, CORAL), (80, 25, YELLOW), (112, 29, PINK)):
         d.rectangle((bx - 2, by - 2, bx + 2, by + 2), fill=bc, outline=INK)
-        pset(img, bx - 1, by - 1, PAPER)
+        pset(img, bx - 1, by - 1, BONE_HI)
 
-    # Horizontal pink data bus behind router
+    # Horizontal crystal-violet data bus
     d.rectangle((51, 51, 108, 56), fill=PINK, outline=INK)
     d.line((52, 52, 107, 52), fill=PINK_HI)
 
-    # --- Left Node: laptopold (3.2 GiB Linux terminal) ---
+    # Left Node: laptopold (3.2G)
     lx, ly = 10, 38
-    # Laptop lid
-    draw_brutalist_box(img, lx + 2, ly, lx + 42, ly + 28, fill=SLATE, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=SLATE_HI)
-    # Glowing mint screen
-    d.rectangle((lx + 5, ly + 3, lx + 39, ly + 24), fill=MINT_DEEP, outline=INK)
-    d.rectangle((lx + 6, ly + 4, lx + 38, ly + 23), fill=SLATE)
-    # Terminal lines
+    draw_brutalist_box(img, lx + 2, ly, lx + 42, ly + 28, fill=STEEL_SH, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=STEEL_HI)
+    d.rectangle((lx + 5, ly + 3, lx + 39, ly + 24), fill=VOID, outline=INK)
     d.line((lx + 9, ly + 8, lx + 24, ly + 8), fill=MINT)
-    d.line((lx + 9, ly + 12, lx + 33, ly + 12), fill=MINT_HI)
-    d.line((lx + 9, ly + 16, lx + 20, ly + 16), fill=CORAL)
+    d.line((lx + 9, ly + 12, lx + 33, ly + 12), fill=BLUE)
+    d.line((lx + 9, ly + 16, lx + 20, ly + 16), fill=RUST)
     d.rectangle((lx + 22, ly + 15, lx + 25, ly + 17), fill=YELLOW)
-    # Laptop base deck
-    draw_brutalist_box(img, lx - 2, ly + 28, lx + 46, ly + 35, fill=PAPER_SH, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=PAPER)
-    d.rectangle((lx + 38, ly + 31, lx + 42, ly + 32), fill=MINT)
-    draw_badge(img, lx + 11, ly + 37, "3.2G", fill=MINT, fg=INK)
+    draw_brutalist_box(img, lx - 2, ly + 28, lx + 46, ly + 35, fill=STEEL, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=STEEL_HI)
+    d.rectangle((lx + 38, ly + 31, lx + 42, ly + 32), fill=MINT_HI)
+    draw_badge(img, lx + 11, ly + 37, "3.2G", fill=MINT, fg=VOID)
 
-    # --- Right Node: oldlaptop (3.3 GiB pgvector/n8n workers) ---
+    # Right Node: oldlaptop (3.3G)
     rx, ry = 108, 38
-    draw_brutalist_box(img, rx + 2, ry, rx + 42, ry + 28, fill=SLATE, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=SLATE_HI)
-    d.rectangle((rx + 5, ry + 3, rx + 39, ry + 24), fill=BLUE, outline=INK)
-    # pgvector / n8n card blocks on screen
+    draw_brutalist_box(img, rx + 2, ry, rx + 42, ry + 28, fill=STEEL_SH, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=STEEL_HI)
+    d.rectangle((rx + 5, ry + 3, rx + 39, ry + 24), fill=BLUE_DEEP, outline=INK)
     d.rectangle((rx + 8, ry + 6, rx + 20, ry + 20), fill=YELLOW, outline=INK)
-    d.line((rx + 10, ry + 10, rx + 18, ry + 10), fill=INK)
-    d.line((rx + 10, ry + 14, rx + 16, ry + 14), fill=CORAL)
+    d.line((rx + 10, ry + 10, rx + 18, ry + 10), fill=VOID)
+    d.line((rx + 10, ry + 14, rx + 16, ry + 14), fill=RUST_SH)
     d.rectangle((rx + 23, ry + 6, rx + 36, ry + 12), fill=PINK, outline=INK)
     d.rectangle((rx + 23, ry + 14, rx + 36, ry + 20), fill=MINT, outline=INK)
-    # Laptop base deck
-    draw_brutalist_box(img, rx - 2, ry + 28, rx + 46, ry + 35, fill=PAPER_SH, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=PAPER)
-    d.rectangle((rx + 38, ry + 31, rx + 42, ry + 32), fill=MINT)
-    draw_badge(img, rx + 11, ry + 37, "3.3G", fill=PINK, fg=INK)
+    draw_brutalist_box(img, rx - 2, ry + 28, rx + 46, ry + 35, fill=STEEL, outline=INK, shadow=INK, shadow_dx=2, shadow_dy=2, bevel_hi=STEEL_HI)
+    d.rectangle((rx + 38, ry + 31, rx + 42, ry + 32), fill=MINT_HI)
+    draw_badge(img, rx + 11, ry + 37, "3.3G", fill=PINK, fg=VOID)
 
-    # --- Center BGP Router Hub Comic Starburst ---
-    draw_starburst(img, 80, 50, r_outer=22, r_inner=13, spikes=10, fill=CORAL, outline=INK, shadow=INK)
+    # Center BGP Router Hub Karma-gold / rust $0 burst
+    draw_starburst(img, 80, 50, r_outer=22, r_inner=13, spikes=10, fill=RUST, outline=INK, shadow=INK)
     draw_starburst(img, 80, 50, r_outer=16, r_inner=10, spikes=8, fill=YELLOW, outline=INK)
-    draw_pixel_text(img, 76, 47, "$0", INK)
-    # 90+ badge just below hub
-    draw_badge(img, 72, 68, "90+", fill=YELLOW, fg=INK)
+    draw_pixel_text(img, 76, 47, "$0", VOID)
+    draw_badge(img, 72, 68, "90+", fill=YELLOW, fg=VOID)
 
-    # Tiny sparkles
-    draw_pixel_sparkle(img, 59, 34, YELLOW, size=1)
-    draw_pixel_sparkle(img, 102, 34, MINT, size=1)
+    draw_pixel_sparkle(img, 59, 34, YELLOW_HI, size=1)
+    draw_pixel_sparkle(img, 102, 34, BLUE_HI, size=1)
 
     return save_pixel_art(img, "banner-alfred-mesh.png", scale=4)
 
 
 # ---------------------------------------------------------------------------
-# 6. UPGRADE banner-chess-ml.png (160x90 -> 640x360)
+# 8. banner-chess-ml.png (160x90 -> 640x360) — Shaded Citadel Chess.ML
 # ---------------------------------------------------------------------------
 def draw_pixel_knight(img: Image.Image, x: int, y: int) -> None:
-    """Detailed 16-bit electric-blue chess knight."""
-    d = ImageDraw.Draw(img)
     rows = [
         "....OO...",
         "...OHHO..",
@@ -940,7 +988,7 @@ def draw_pixel_knight(img: Image.Image, x: int, y: int) -> None:
         ".OBBBSSO.",
         ".OOOOOOO.",
     ]
-    cmap = {"O": INK, "H": BLUE_HI, "B": BLUE, "S": BLUE_SH, "E": PAPER}
+    cmap = {"O": INK, "H": BLUE_HI, "B": BLUE, "S": BLUE_SH, "E": BONE_HI}
     for r, row in enumerate(rows):
         for c, ch in enumerate(row):
             if ch != ".":
@@ -948,7 +996,6 @@ def draw_pixel_knight(img: Image.Image, x: int, y: int) -> None:
 
 
 def draw_pixel_king(img: Image.Image, x: int, y: int) -> None:
-    """Detailed 16-bit coral-red chess king with golden crown."""
     rows = [
         "....Y....",
         "...YYY...",
@@ -981,14 +1028,21 @@ def draw_pixel_rook(img: Image.Image, x: int, y: int) -> None:
         ".OHSSSO.",
         ".OOOOOO.",
     ]
-    cmap = {"O": INK, "H": PAPER, "S": PAPER_SH}
+    cmap = {"O": INK, "H": BONE_HI, "S": BONE_SH}
     for r, row in enumerate(rows):
         for c, ch in enumerate(row):
             if ch != ".":
                 pset(img, x + c, y + r, cmap[ch])
 
 
-def draw_pixel_pawn(img: Image.Image, x: int, y: int, hi: tuple[int, int, int, int], mid: tuple[int, int, int, int], sh: tuple[int, int, int, int]) -> None:
+def draw_pixel_pawn(
+    img: Image.Image,
+    x: int,
+    y: int,
+    hi: tuple[int, int, int, int],
+    mid: tuple[int, int, int, int],
+    sh: tuple[int, int, int, int],
+) -> None:
     rows = [
         "..OO..",
         ".OHMO.",
@@ -1005,30 +1059,32 @@ def draw_pixel_pawn(img: Image.Image, x: int, y: int, hi: tuple[int, int, int, i
 
 
 def make_banner_chess_ml() -> Path:
-    img = Image.new("RGBA", (160, 90), NEWSPRINT)
+    img = Image.new("RGBA", (160, 90), INSET)
     d = ImageDraw.Draw(img)
-    draw_window_frame(img, MINT, NEWSPRINT, "CHESS.ML // 0.749")
-    draw_halftone_dots(img, (2, 12, 157, 87), PAPER_SH, step=4)
+    draw_window_frame(img, MINT, INSET, "CHESS.ML // 0.749")
+    draw_halftone_dots(img, (2, 12, 157, 87), CONCRETE, step=4)
 
-    # --- Left 6x5 Checkerboard inside Neo-Brutalist Frame ---
+    # Left 6x5 Bone-and-Basalt Checkerboard in oxidized bronze frame
     bx0, by0 = 7, 15
     sq_w, sq_h = 15, 13
     cols, rows = 6, 5
     bx1 = bx0 + cols * sq_w + 3
     by1 = by0 + rows * sq_h + 3
-    draw_brutalist_box(img, bx0, by0, bx1, by1, fill=INK, outline=INK, shadow=INK, shadow_dx=3, shadow_dy=3)
+    draw_brutalist_box(img, bx0, by0, bx1, by1, fill=BRONZE_SH, outline=BRONZE_HI, shadow=INK, shadow_dx=3, shadow_dy=3)
 
     for r in range(rows):
         for c in range(cols):
             sx0 = bx0 + 2 + c * sq_w
             sy0 = by0 + 2 + r * sq_h
             light = (r + c) % 2 == 0
-            sq_col = PAPER if light else SLATE_MID
+            sq_col = BONE if light else SLATE
             d.rectangle((sx0, sy0, sx0 + sq_w - 1, sy0 + sq_h - 1), fill=sq_col)
             if not light:
-                d.line((sx0, sy0, sx0 + sq_w - 1, sy0), fill=SLATE_HI)
+                d.line((sx0, sy0, sx0 + sq_w - 1, sy0), fill=STEEL_SH)
+            else:
+                d.line((sx0, sy0, sx0 + sq_w - 1, sy0), fill=BONE_HI)
 
-    # Dashed yellow L-shaped attack path from Knight (col 1, row 2) to King (col 3, row 1)
+    # Glowing Karma-gold L-shaped attack path
     path_pts = [
         (bx0 + 2 + 1 * sq_w + 7, by0 + 2 + 2 * sq_h + 6),
         (bx0 + 2 + 3 * sq_w + 7, by0 + 2 + 2 * sq_h + 6),
@@ -1039,46 +1095,38 @@ def make_banner_chess_ml() -> Path:
     for y in range(path_pts[2][1], path_pts[1][1], 4):
         d.rectangle((path_pts[1][0] - 1, y, path_pts[1][0] + 1, y + 2), fill=YELLOW, outline=INK)
 
-    # Supporting Rook & Pawns
     draw_pixel_rook(img, bx0 + 2 + 0 * sq_w + 3, by0 + 2 + 0 * sq_h + 3)
     draw_pixel_pawn(img, bx0 + 2 + 4 * sq_w + 4, by0 + 2 + 3 * sq_h + 5, MINT_HI, MINT, MINT_SH)
     draw_pixel_pawn(img, bx0 + 2 + 2 * sq_w + 4, by0 + 2 + 3 * sq_h + 5, CORAL_HI, CORAL, CORAL_SH)
-    draw_pixel_pawn(img, bx0 + 2 + 5 * sq_w + 4, by0 + 2 + 1 * sq_h + 5, PAPER, PAPER_SH, PAPER_DEEP)
+    draw_pixel_pawn(img, bx0 + 2 + 5 * sq_w + 4, by0 + 2 + 1 * sq_h + 5, BONE_HI, BONE, BONE_SH)
 
-    # Highlight fork square under King with subtle mint tint ring
     kx_sq = bx0 + 2 + 3 * sq_w
     ky_sq = by0 + 2 + 1 * sq_h
     d.rectangle((kx_sq + 1, ky_sq + 1, kx_sq + sq_w - 2, ky_sq + sq_h - 2), outline=YELLOW)
 
-    # Electric-blue Knight & Coral-red King (centered neatly inside squares)
     draw_pixel_knight(img, bx0 + 2 + 1 * sq_w + 3, by0 + 2 + 2 * sq_h + 1)
     draw_pixel_king(img, kx_sq + 3, ky_sq + 1)
+    draw_pixel_sparkle(img, bx0 + 2 + 1 * sq_w + 12, by0 + 2 + 2 * sq_h + 2, BLUE_HI, size=1)
 
-    # Comic "!" fork burst top-right of board
     draw_starburst(img, bx1 - 2, by0 + 4, r_outer=8, r_inner=5, spikes=8, fill=PINK, outline=INK)
-    draw_pixel_text(img, bx1 - 3, by0 + 2, "!", INK)
+    draw_pixel_text(img, bx1 - 3, by0 + 2, "!", VOID)
+    draw_badge(img, bx0 + 4, by1 - 12, "M-20", fill=YELLOW, fg=VOID)
 
-    # Move-20 micro-badge
-    draw_badge(img, bx0 + 4, by1 - 12, "M-20", fill=YELLOW, fg=INK)
-
-    # --- Right Panel: CatBoost Eval Gauge vs Elo Baseline ---
+    # Right Panel: Dark-Slate CatBoost Eval Gauge
     px0, py0, px1, py1 = 109, 15, 154, 83
-    draw_brutalist_box(img, px0, py0, px1, py1, fill=PAPER, outline=INK, shadow=INK, shadow_dx=3, shadow_dy=3)
+    draw_brutalist_box(img, px0, py0, px1, py1, fill=SLATE, outline=STEEL, shadow=INK, shadow_dx=3, shadow_dy=3, bevel_hi=STEEL_HI)
     d.rectangle((px0 + 1, py0 + 1, px1 - 1, py0 + 11), fill=PINK)
     d.line((px0 + 1, py0 + 11, px1 - 1, py0 + 11), fill=INK)
-    draw_pixel_text(img, px0 + 11, py0 + 4, "+11.5%", INK)
+    draw_pixel_text(img, px0 + 11, py0 + 4, "+11.5%", VOID)
 
-    # Eval bars baseline
     base_y = py1 - 12
-    d.line((px0 + 5, base_y, px1 - 5, base_y), fill=INK)
-    # CatBoost bar (.749)
+    d.line((px0 + 5, base_y, px1 - 5, base_y), fill=BONE_SH)
     draw_brutalist_box(img, px0 + 8, base_y - 36, px0 + 19, base_y, fill=MINT, outline=INK, shadow=INK, shadow_dx=1, shadow_dy=0, bevel_hi=MINT_HI, bevel_sh=MINT_SH)
-    draw_pixel_text(img, px0 + 6, base_y - 43, ".749", INK)
-    draw_pixel_text(img, px0 + 7, base_y + 3, "CAT", INK)
-    # Elo bar (.634)
+    draw_pixel_text(img, px0 + 6, base_y - 43, ".749", BONE_HI)
+    draw_pixel_text(img, px0 + 7, base_y + 3, "CAT", BONE)
     draw_brutalist_box(img, px0 + 25, base_y - 25, px0 + 36, base_y, fill=YELLOW, outline=INK, shadow=INK, shadow_dx=1, shadow_dy=0, bevel_hi=YELLOW_HI, bevel_sh=YELLOW_SH)
-    draw_pixel_text(img, px0 + 23, base_y - 32, ".634", INK)
-    draw_pixel_text(img, px0 + 24, base_y + 3, "ELO", INK)
+    draw_pixel_text(img, px0 + 23, base_y - 32, ".634", BONE_HI)
+    draw_pixel_text(img, px0 + 24, base_y + 3, "ELO", BONE)
 
     return save_pixel_art(img, "banner-chess-ml.png", scale=4)
 
@@ -1086,6 +1134,8 @@ def make_banner_chess_ml() -> Path:
 def main() -> None:
     generators = [
         make_mascot_alfred,
+        make_sprite_skull,
+        make_sprite_star,
         make_banner_dune_api,
         make_banner_ml_benchmarks,
         make_banner_ugm_systems,

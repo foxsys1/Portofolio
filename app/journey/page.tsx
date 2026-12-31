@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageTransition from "@/components/PageTransition";
 import PixelIcon from "@/components/PixelIcon";
+import { AlfredSentinelBadge } from "@/components/WanderingRpgCompanion";
 import { EXPERIENCE_LIST, IDENTITY, TOOLKIT_GROUPS } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -10,11 +11,11 @@ export const metadata: Metadata = {
 };
 
 const COLOR_BAR = {
-  blue: "bg-[#4A90E2] text-white",
-  mint: "bg-[#50E3C2] text-[#101010]",
-  coral: "bg-[#FF554D] text-white",
-  yellow: "bg-[#F8E71C] text-[#101010]",
-  pink: "bg-[#FF79C6] text-[#101010]",
+  blue: "bg-[#34D5FF] text-[#09101A]",
+  mint: "bg-[#3EB489] text-[#09101A]",
+  coral: "bg-[#B0441E] text-white",
+  yellow: "bg-[#E6B83A] text-[#16120B]",
+  pink: "bg-[#C86DF2] text-[#120B19]",
 } as const;
 
 export default function JourneyPage() {
@@ -24,12 +25,12 @@ export default function JourneyPage() {
         {/* Header */}
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <div className="nb-box flex h-12 w-12 items-center justify-center bg-[#FF79C6] text-[#101010]">
+            <div className="rpg-box flex h-12 w-12 items-center justify-center border-[#09101A] bg-[#C86DF2] text-[#120B19]">
               <PixelIcon name="calendar" size={26} />
             </div>
             <h1 className="font-display flex flex-wrap items-center gap-3 text-xl leading-relaxed text-[var(--ink)] sm:text-3xl">
               <span>MY</span>{" "}
-              <span className="inline-block -rotate-2 border-4 border-[var(--border)] bg-[#FF79C6] px-3 py-1.5 text-[#101010] shadow-[5px_5px_0_var(--shadow-color)]">
+              <span className="inline-block -rotate-2 border-4 border-[#09101A] bg-[#C86DF2] px-3 py-1.5 text-[#120B19] shadow-[5px_5px_0_var(--shadow-hard)]">
                 JOURNEY
               </span>
             </h1>
@@ -41,13 +42,13 @@ export default function JourneyPage() {
         </header>
 
         {/* UGM Education Feature Card */}
-        <section className="nb-sheet overflow-hidden bg-[var(--paper)]">
-          <div className="flex items-center justify-between border-b-4 border-[var(--border)] bg-[#F8E71C] px-4 py-2.5 text-[#101010]">
+        <section className="rpg-frame-karma overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] bg-[#E6B83A] px-4 py-2.5 text-[#16120B]">
             <span className="flex items-center gap-2 text-xs font-bold uppercase">
               <PixelIcon name="trophy" size={16} />
               <span>EDUCATION // {IDENTITY.institution}</span>
             </span>
-            <span className="border-2 border-[#101010] bg-[#FFFEFA] px-2 py-0.5 text-[10px] font-bold">
+            <span className="border-2 border-[#09101A] bg-[#0F1820] px-2 py-0.5 text-[10px] font-bold text-[#34D5FF]">
               {IDENTITY.timezone}
             </span>
           </div>
@@ -62,17 +63,11 @@ export default function JourneyPage() {
                 self-hosted Linux infrastructure, and disciplined machine learning.
               </p>
             </div>
-            <div className="nb-box flex h-20 w-20 items-center justify-center bg-[#50E3C2] p-2">
-              <img
-                src="/assets/pixel-pop/mascot-alfred.png"
-                width={56}
-                height={56}
-                alt="Alfred mascot"
-                className="pixelated h-14 w-14"
-              />
-            </div>
+            <AlfredSentinelBadge size={56} compact />
           </div>
         </section>
+
+        <hr className="rpg-divider-chain" />
 
         {/* Timeline Cards */}
         <section aria-labelledby="timeline-heading" className="space-y-5">
@@ -83,25 +78,25 @@ export default function JourneyPage() {
             EXPERIENCE &amp; CAMPUS LEADERSHIP
           </h2>
 
-          <div className="space-y-5 border-l-4 border-[var(--border)] pl-5 sm:pl-7">
+          <div className="space-y-5 border-l-4 border-[var(--accent-gold)] pl-5 sm:pl-7">
             {EXPERIENCE_LIST.map((item) => (
               <article
                 key={item.index}
-                className="nb-card relative overflow-hidden bg-[var(--paper)]"
+                className="rpg-frame-shelter relative overflow-hidden"
               >
                 <div
-                  className={`flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[var(--border)] px-4 py-2 ${COLOR_BAR[item.color]}`}
+                  className={`flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] px-4 py-2 ${COLOR_BAR[item.color]}`}
                 >
                   <span className="text-xs font-bold uppercase">
                     [{item.index}] {item.org}
                   </span>
                   <div className="flex items-center gap-2">
                     {item.current && (
-                      <span className="border-2 border-[#101010] bg-[#F8E71C] px-2 py-0.5 text-[10px] font-bold text-[#101010]">
+                      <span className="border-2 border-[#09101A] bg-[#E6B83A] px-2 py-0.5 text-[10px] font-bold text-[#16120B]">
                         CURRENT
                       </span>
                     )}
-                    <span className="border-2 border-[#101010] bg-[#FFFEFA] px-2 py-0.5 text-[10px] font-bold text-[#101010]">
+                    <span className="border-2 border-[#09101A] bg-[#0F1820] px-2 py-0.5 text-[10px] font-bold text-[#EEF4F6]">
                       {item.period}
                     </span>
                   </div>
@@ -112,7 +107,7 @@ export default function JourneyPage() {
                     <h3 className="font-display text-xs leading-relaxed text-[var(--ink)] sm:text-[13px]">
                       {item.role}
                     </h3>
-                    <span className="text-xs font-bold text-[var(--ink-muted)] uppercase">
+                    <span className="text-xs font-bold text-[var(--accent-cyan)] uppercase">
                       {item.context}
                     </span>
                   </div>
@@ -124,6 +119,8 @@ export default function JourneyPage() {
             ))}
           </div>
         </section>
+
+        <hr className="rpg-divider-chain" />
 
         {/* Tech Stack Groups */}
         <section aria-labelledby="stack-heading" className="space-y-5">
@@ -138,10 +135,10 @@ export default function JourneyPage() {
             {TOOLKIT_GROUPS.map((group) => (
               <div
                 key={group.id}
-                className="nb-card flex flex-col overflow-hidden bg-[var(--paper)]"
+                className="rpg-frame-shelter flex flex-col overflow-hidden"
               >
                 <div
-                  className={`border-b-[3px] border-[var(--border)] px-4 py-2 text-xs font-bold uppercase ${COLOR_BAR[group.color]}`}
+                  className={`border-b-[3px] border-[#09101A] px-4 py-2 text-xs font-bold uppercase ${COLOR_BAR[group.color]}`}
                 >
                   {group.title}
                 </div>
@@ -153,7 +150,7 @@ export default function JourneyPage() {
                     {group.items.map((tool) => (
                       <span
                         key={tool}
-                        className="border-2 border-[#101010] bg-[#FFFBE4] px-2 py-0.5 text-[11px] font-bold text-[#101010]"
+                        className="rpg-chip bg-[var(--surface-inset)] px-2 py-0.5 text-[11px] font-bold text-[var(--ink)]"
                       >
                         {tool}
                       </span>

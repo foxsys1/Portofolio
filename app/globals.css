@@ -2,7 +2,7 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* ==========================================================================
-   SELF-HOSTED TYPOGRAPHY (local public/fonts/ — zero external network calls)
+   SELF-HOSTED TYPOGRAPHY (local public/fonts/ - zero external network calls)
    ========================================================================== */
 @font-face {
   font-family: "Press Start 2P";
@@ -63,77 +63,104 @@
 }
 
 /* ==========================================================================
-   NEO-BRUTALIST COMIC + PIXEL-POP DESIGN TOKENS (LIGHT DEFAULT)
+   RAIN WORLD x METROIDVANIA PIXEL RPG TOKENS (DARK DEFAULT)
    ========================================================================== */
-:root {
-  --bg: #f4f4f0;
-  --paper: #fffefa;
-  --paper-alt: #f2f2ec;
-  --ink: #101010;
-  --ink-muted: #52524e;
-  --border: #101010;
-  --shadow-color: #101010;
-
-  --comic-blue: #4a90e2;
-  --comic-yellow: #f8e71c;
-  --comic-mint: #50e3c2;
-  --comic-coral: #ff554d;
-  --comic-pink: #ff79c6;
-  --comic-cream: #fffbe4;
-  --comic-slate: #334155;
-}
-
+:root,
 html[data-theme="dark"] {
-  --bg: #121216;
-  --paper: #1c1c22;
-  --paper-alt: #262630;
-  --ink: #f4f4f0;
-  --ink-muted: #b8b8c4;
-  --border: #f4f4f0;
-  --shadow-color: #4a90e2;
+  --bg-void: #09101a;
+  --bg-fog: #13212d;
+  --surface-sheet: #17242b;
+  --surface-card: #1d2d35;
+  --surface-inset: #0f1820;
+  --ink: #eef4f6;
+  --ink-muted: #9ab0b8;
+  --border-stone: #4d5e66;
+  --border-bronze: #5c493c;
+  --shadow-hard: #050910;
+
+  --accent-cyan: #34d5ff;
+  --accent-gold: #e6b83a;
+  --accent-emerald: #3eb489;
+  --accent-moss: #b3bf26;
+  --accent-rust: #b0441e;
+  --accent-crimson: #d92642;
+  --accent-violet: #c86df2;
+
+  --balloon-bg: #0f1820;
+  --balloon-ink: #eef4f6;
+  --balloon-border: #e6b83a;
+
+  /* Compatibility aliases */
+  --bg: var(--bg-void);
+  --paper: var(--surface-sheet);
+  --paper-alt: var(--surface-card);
+  --border: var(--border-stone);
+  --shadow-color: var(--shadow-hard);
 }
 
+html[data-theme="light"] {
+  --bg-void: #c8d5d2;
+  --bg-fog: #dce7e4;
+  --surface-sheet: #efece1;
+  --surface-card: #f6f3ea;
+  --surface-inset: #e2ddd0;
+  --ink: #1d1917;
+  --ink-muted: #4e5852;
+  --border-stone: #2e3833;
+  --border-bronze: #5c493c;
+  --shadow-hard: #1a1715;
+
+  --accent-cyan: #095e82;
+  --accent-gold: #8c5905;
+  --accent-emerald: #176141;
+  --accent-moss: #4d5d0f;
+  --accent-rust: #a33d19;
+  --accent-crimson: #9e182e;
+  --accent-violet: #68278e;
+
+  --balloon-bg: #f6f3ea;
+  --balloon-ink: #1d1917;
+  --balloon-border: #5c493c;
+
+  --bg: var(--bg-void);
+  --paper: var(--surface-sheet);
+  --paper-alt: var(--surface-card);
+  --border: var(--border-stone);
+  --shadow-color: var(--shadow-hard);
+}
+
+/* ==========================================================================
+   BASE TYPOGRAPHY & CUSTOM 8-BIT PIXEL CURSORS
+   ========================================================================== */
 html,
 body {
-  background-color: var(--bg);
+  background-color: var(--bg-void);
   color: var(--ink);
   font-family: "Geist Mono", "Space Mono", ui-monospace, Menlo, monospace;
   font-size: 15px;
   line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Subtle warm comic newsprint dot texture */
-body {
-  background-image: radial-gradient(
-    rgba(16, 16, 16, 0.08) 1px,
-    transparent 1px
-  );
-  background-size: 18px 18px;
-}
-
-html[data-theme="dark"] body {
-  background-image: radial-gradient(
-    rgba(244, 244, 240, 0.07) 1px,
-    transparent 1px
-  );
+  cursor: url("/assets/rpg-ui/cursor-default.png") 2 2, auto;
 }
 
 ::selection {
-  background: var(--comic-yellow);
-  color: #101010;
+  background: var(--accent-gold);
+  color: #09101a;
 }
 
-button,
 a,
+button,
 select,
-[role="button"] {
-  cursor: pointer;
+input[type="range"],
+[role="button"],
+summary,
+label[for] {
+  cursor: url("/assets/rpg-ui/cursor-pointer.png") 4 2, pointer;
 }
 
 :focus-visible {
-  outline: 3px solid var(--comic-blue);
+  outline: 3px solid var(--accent-cyan);
   outline-offset: 2px;
 }
 
@@ -151,93 +178,276 @@ select,
   image-rendering: crisp-edges;
 }
 
-/* Hard zero-blur offset shadows & thick ink borders */
-.nb-sheet {
-  background-color: var(--paper);
-  border: 4px solid var(--border);
-  box-shadow: 8px 8px 0 var(--shadow-color);
+/* ==========================================================================
+   9-SLICE PIXEL ART FRAMES & CHAIN DIVIDER
+   ========================================================================== */
+.rpg-frame-shelter {
+  background-color: var(--surface-sheet);
+  background-clip: padding-box;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 12px;
+  border-image-source: url("/assets/rpg-ui/frame-shelter-dark.png");
+  border-image-slice: 16;
+  border-image-width: 12px;
+  border-image-repeat: stretch;
+  box-shadow: 6px 6px 0 var(--shadow-hard);
+  image-rendering: pixelated;
 }
 
-.nb-card {
-  background-color: var(--paper);
-  border: 3px solid var(--border);
-  box-shadow: 6px 6px 0 var(--shadow-color);
+html[data-theme="light"] .rpg-frame-shelter {
+  border-image-source: url("/assets/rpg-ui/frame-shelter-light.png");
 }
 
-.nb-box {
-  border: 3px solid var(--border);
-  box-shadow: 4px 4px 0 var(--shadow-color);
+.rpg-frame-karma {
+  background-color: var(--surface-card);
+  background-clip: padding-box;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 12px;
+  border-image-source: url("/assets/rpg-ui/frame-karma-gold.png");
+  border-image-slice: 16;
+  border-image-width: 12px;
+  border-image-repeat: stretch;
+  box-shadow: 6px 6px 0 var(--shadow-hard);
+  image-rendering: pixelated;
 }
 
-.nb-chip {
-  border: 2px solid var(--border);
-  box-shadow: 3px 3px 0 var(--shadow-color);
+.rpg-frame-inset {
+  background-color: var(--surface-inset);
+  background-clip: padding-box;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px;
+  border-image-source: url("/assets/rpg-ui/frame-inset-slate.png");
+  border-image-slice: 16;
+  border-image-width: 10px;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
 }
 
-/* Tactile press-down button physics */
-.nb-btn {
+.rpg-divider-chain {
+  display: block;
+  width: 100%;
+  height: 16px;
+  border: 0;
+  margin: 0;
+  background-image: url("/assets/rpg-ui/divider-karma-chain.png");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 128px 16px;
+  image-rendering: pixelated;
+}
+
+/* Crisp recessed panel & chip helpers */
+.rpg-box {
+  border: 3px solid var(--border-stone);
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+}
+
+.rpg-chip {
+  border: 2px solid var(--border-stone);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+}
+
+/* ==========================================================================
+   BEVELED RPG PIXEL BUTTONS (RPGUI / NES.css INSPIRED)
+   ========================================================================== */
+.rpg-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border: 3px solid var(--border);
-  box-shadow: 4px 4px 0 var(--shadow-color);
+  border-width: 3px;
+  border-style: solid;
+  border-color: #4d5e66 #09101a #09101a #4d5e66;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.28),
+    3px 3px 0 var(--shadow-hard);
   font-family: "Space Mono", "Geist Mono", monospace;
   font-weight: 700;
   text-transform: uppercase;
-  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+  transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end), filter 120ms ease;
 }
 
-.nb-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow-color);
+.rpg-btn:hover {
+  transform: translate(-1px, -1px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.28),
+    5px 5px 0 var(--shadow-hard);
 }
 
-.nb-btn:active {
+.rpg-btn:active {
   transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--shadow-color);
+  box-shadow:
+    inset 0 2px 0 rgba(0, 0, 0, 0.28),
+    0 0 0 var(--shadow-hard);
 }
 
-.nb-btn-static {
-  transition: background-color 120ms ease;
+.rpg-btn-cyan {
+  background-color: #34d5ff;
+  color: #09101a;
+  border-color: #8ce7ff #117fa3 #117fa3 #8ce7ff;
 }
 
-/* Two-tone Press Start 2P hard pixel shadow */
-.hero-shadow-dark {
-  text-shadow: 4px 4px 0 rgba(16, 16, 16, 0.16);
+.rpg-btn-gold {
+  background-color: #e6b83a;
+  color: #16120b;
+  border-color: #f6dc8a #8a6210 #8a6210 #f6dc8a;
 }
 
-html[data-theme="dark"] .hero-shadow-dark {
-  text-shadow: 4px 4px 0 rgba(74, 144, 226, 0.55);
+.rpg-btn-emerald {
+  background-color: #3eb489;
+  color: #09101a;
+  border-color: #7ee0ba #1d694d #1d694d #7ee0ba;
 }
 
-.hero-shadow-blue {
-  text-shadow: 4px 4px 0 #101010;
+.rpg-btn-crimson {
+  background-color: #c9243c;
+  color: #ffffff;
+  border-color: #ee6a7c #6e101e #6e101e #ee6a7c;
 }
 
-html[data-theme="dark"] .hero-shadow-blue {
-  text-shadow: 4px 4px 0 rgba(244, 244, 240, 0.3);
+.rpg-btn-violet {
+  background-color: #c86df2;
+  color: #120b19;
+  border-color: #e4b5fb #6d2a8e #6d2a8e #e4b5fb;
 }
 
-/* Comic warning diagonal stripe for Boss Alert modal */
+.rpg-btn-slate {
+  background-color: #24353f;
+  color: #eef4f6;
+  border-color: #5c7380 #0d161c #0d161c #5c7380;
+}
+
+html[data-theme="light"] .rpg-btn-slate {
+  background-color: #2e3833;
+  color: #f6f3ea;
+  border-color: #55665d #141916 #141916 #55665d;
+}
+
+.rpg-btn-surface {
+  background-color: var(--surface-card);
+  color: var(--ink);
+  border-color: var(--border-stone) var(--shadow-hard) var(--shadow-hard) var(--border-stone);
+}
+
+/* ==========================================================================
+   NES.css-STYLE STEPPED PIXEL RPG DIALOGUE BALLOON
+   ========================================================================== */
+.rpg-balloon {
+  position: relative;
+  background-color: var(--balloon-bg);
+  color: var(--balloon-ink);
+  border: 3px solid var(--balloon-border);
+  box-shadow:
+    inset 0 0 0 2px var(--shadow-hard),
+    4px 4px 0 var(--shadow-hard);
+}
+
+.rpg-balloon-tail-down::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 22px;
+  width: 12px;
+  height: 10px;
+  background-color: var(--balloon-bg);
+  border-right: 3px solid var(--balloon-border);
+  border-bottom: 3px solid var(--balloon-border);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  transform: rotate(45deg);
+}
+
+.rpg-balloon-tail-up::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 22px;
+  width: 12px;
+  height: 10px;
+  background-color: var(--balloon-bg);
+  border-left: 3px solid var(--balloon-border);
+  border-top: 3px solid var(--balloon-border);
+  transform: rotate(45deg);
+}
+
+.rpg-balloon-tail-left::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: -9px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--balloon-bg);
+  border-left: 3px solid var(--balloon-border);
+  border-bottom: 3px solid var(--balloon-border);
+  transform: rotate(45deg);
+}
+
+.rpg-balloon-tail-right::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: -9px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--balloon-bg);
+  border-right: 3px solid var(--balloon-border);
+  border-top: 3px solid var(--balloon-border);
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   TYPOGRAPHIC SHADOWS & ATMOSPHERIC EFFECTS
+   ========================================================================== */
+.hero-shadow-ink {
+  text-shadow: 4px 4px 0 rgba(5, 9, 16, 0.85);
+}
+
+html[data-theme="light"] .hero-shadow-ink {
+  text-shadow: 4px 4px 0 rgba(29, 25, 23, 0.22);
+}
+
+.hero-shadow-cyan {
+  text-shadow: 4px 4px 0 #050910;
+}
+
+html[data-theme="light"] .hero-shadow-cyan {
+  text-shadow: 4px 4px 0 rgba(29, 25, 23, 0.25);
+}
+
 .hazard-stripe {
   background-image: repeating-linear-gradient(
     -45deg,
-    #f8e71c,
-    #f8e71c 12px,
-    #101010 12px,
-    #101010 24px
+    #e6b83a,
+    #e6b83a 12px,
+    #0f1820 12px,
+    #0f1820 24px
   );
 }
 
-/* Animated pixel EQ bars (active only while sequencer is playing) */
+.rw-dither-overlay {
+  background-image: radial-gradient(
+    rgba(52, 213, 255, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+html[data-theme="light"] .rw-dither-overlay {
+  background-image: radial-gradient(
+    rgba(29, 25, 23, 0.05) 1px,
+    transparent 1px
+  );
+}
+
 @keyframes eqBounce {
-  0%, 100% {
-    transform: scaleY(0.28);
-  }
-  50% {
-    transform: scaleY(1);
-  }
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
 }
 
 .eq-bar {
@@ -248,11 +458,10 @@ html[data-theme="dark"] .hero-shadow-blue {
   animation: eqBounce 0.42s steps(4, end) infinite;
 }
 
-/* Reversible Boss Alert glitch jitter */
 @keyframes glitchJitter {
   0% { transform: translate(0, 0) rotate(0deg); }
-  20% { transform: translate(-4px, 2px) rotate(-0.6deg); }
-  40% { transform: translate(4px, -2px) rotate(0.6deg); }
+  20% { transform: translate(-4px, 2px) rotate(-0.5deg); }
+  40% { transform: translate(4px, -2px) rotate(0.5deg); }
   60% { transform: translate(-3px, -2px) rotate(-0.3deg); }
   80% { transform: translate(3px, 2px) rotate(0.4deg); }
   100% { transform: translate(0, 0) rotate(0deg); }
@@ -262,15 +471,74 @@ html[data-theme="dark"] .hero-shadow-blue {
   animation: glitchJitter 0.24s steps(2, end) infinite;
 }
 
+@keyframes pixelRainFall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-18px, 112vh, 0);
+    opacity: 0;
+  }
+}
+
+.pixel-rain-drop {
+  animation-name: pixelRainFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes sporeDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(8px, -18px, 0);
+    opacity: 0.9;
+  }
+}
+
+.spore-mote {
+  animation-name: sporeDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.float-gentle {
+  animation: floatGentle 2.6s steps(4, end) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nb-btn,
-  .nb-btn:hover,
-  .nb-btn:active {
+  .rpg-btn,
+  .rpg-btn:hover,
+  .rpg-btn:active {
     transition: none;
     transform: none;
   }
   .eq-bar-active,
-  .boss-glitch {
+  .boss-glitch,
+  .pixel-rain-drop,
+  .spore-mote,
+  .float-gentle {
     animation: none;
+  }
+  .pixel-rain-drop {
+    display: none;
   }
 }
