@@ -1,10 +1,20 @@
-export type ComicColor = "blue" | "coral" | "pink" | "yellow" | "mint" | "cream";
+export type KarmaLevel = 1 | 2 | 3 | 4 | 5;
+
+export const KARMA_ICONS: Record<KarmaLevel, string> = {
+  1: "/assets/rw-ui/karma-1.png",
+  2: "/assets/rw-ui/karma-2.png",
+  3: "/assets/rw-ui/karma-3.png",
+  4: "/assets/rw-ui/karma-4.png",
+  5: "/assets/rw-ui/karma-5.png",
+};
 
 export type VoxelRelicId =
   | "shelter-homelab"
   | "chess-knight-relic"
   | "dune-spice-rack"
   | "alfred-sentinel-3d";
+
+export type RelicAccent = "rain" | "rust" | "moss" | "ochre";
 
 export interface VoxelRelic {
   id: VoxelRelicId;
@@ -13,7 +23,7 @@ export interface VoxelRelic {
   glbSrc: string;
   posterSrc: string;
   projectSlug: string;
-  accent: "cyan" | "crimson" | "violet" | "gold";
+  accent: RelicAccent;
   lore: string;
   specs: string[];
 }
@@ -45,15 +55,10 @@ export interface Identity {
   availability: string;
 }
 
-export interface RolePill {
-  label: string;
-  color: Exclude<ComicColor, "cream">;
-}
-
 export interface ProfileStat {
   key: string;
   value: string;
-  tone?: "default" | "blue" | "online";
+  tone?: "default" | "rain" | "online";
 }
 
 export type WorkCategory =
@@ -87,7 +92,7 @@ export interface SubModule {
 export interface WorkProject {
   slug: string;
   appId: string;
-  barColor: Exclude<ComicColor, "cream">;
+  karmaLevel: KarmaLevel;
   category: Exclude<WorkCategory, "ALL">;
   badge: string;
   title: string;
@@ -156,14 +161,12 @@ export interface ExperienceItem {
   role: string;
   context: string;
   outcome: string;
-  color: Exclude<ComicColor, "cream">;
   current?: boolean;
 }
 
 export interface ToolkitGroup {
   id: string;
   title: string;
-  color: Exclude<ComicColor, "cream">;
   description: string;
   items: string[];
 }
@@ -188,15 +191,15 @@ export const IDENTITY: Identity = {
   availability: "Open for freelance & internships",
 };
 
-export const ROLE_PILLS: RolePill[] = [
-  { label: "HOMELAB ARCHITECT", color: "pink" },
-  { label: "ML ENGINEER", color: "blue" },
-  { label: "GO & NEXT.JS", color: "coral" },
-  { label: "UGM YOGYAKARTA", color: "yellow" },
+export const ROLE_PILLS: string[] = [
+  "HOMELAB ARCHITECT",
+  "ML ENGINEER",
+  "GO & NEXT.JS",
+  "UGM YOGYAKARTA",
 ];
 
 export const PROFILE_STATS: ProfileStat[] = [
-  { key: "CHESS_HOLDOUT", value: "74.91%", tone: "blue" },
+  { key: "CHESS_HOLDOUT", value: "74.91%", tone: "rain" },
   { key: "MESH_COST", value: "$0.00/MO", tone: "default" },
   { key: "FREE_MODELS", value: "90+", tone: "default" },
   { key: "LOC", value: "YOGYAKARTA // UTC+7", tone: "default" },
@@ -232,7 +235,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "alfred-homelab-mesh",
     appId: "000",
-    barColor: "blue",
+    karmaLevel: 1,
     category: "HOMELAB & AI",
     badge: "HOMELAB",
     title: "ALFRED DUAL-NODE AI HOMELAB",
@@ -274,7 +277,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "chess-move-prediction",
     appId: "001",
-    barColor: "coral",
+    karmaLevel: 2,
     category: "ML & DATA",
     badge: "ML STUDY",
     title: "LICHESS 20 GB CHESS PREDICTOR",
@@ -316,7 +319,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "dune-api",
     appId: "002",
-    barColor: "pink",
+    karmaLevel: 3,
     category: "BACKEND & GO",
     badge: "GO / GIN",
     title: "DUNE-API (HANDWRITTEN GO REST)",
@@ -358,7 +361,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "ml-benchmarks",
     appId: "003",
-    barColor: "yellow",
+    karmaLevel: 4,
     category: "ML & DATA",
     badge: "BENCHMARKS",
     title: "AMES HOUSING & TITANIC ML",
@@ -407,7 +410,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     slug: "ugm-systems",
     appId: "004",
-    barColor: "mint",
+    karmaLevel: 5,
     category: "FRONTEND & UGM",
     badge: "UGM & APIS",
     title: "UGM APIS & FRONTEND SYSTEMS",
@@ -599,7 +602,6 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     context: "Yogyakarta",
     outcome:
       "Lead student services web architecture, typed component standards, and contributor PR reviews for UGM's annual IT competition.",
-    color: "blue",
     current: true,
   },
   {
@@ -610,7 +612,6 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     context: "Community",
     outcome:
       "Built TypeScript backend endpoints (gdgoc-ugm-api), checkout flows, and Flutter hackathon/HRIS clients.",
-    color: "mint",
   },
   {
     index: "03",
@@ -620,7 +621,6 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     context: "Faculty",
     outcome:
       "Owned the faculty student election web app from layout spec through voter verification flows and launch week.",
-    color: "coral",
   },
   {
     index: "04",
@@ -630,7 +630,6 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     context: "Teaching",
     outcome:
       "Taught web engineering fundamentals to a UGM student cohort and handed off the production starter repository.",
-    color: "yellow",
   },
   {
     index: "05",
@@ -640,7 +639,6 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     context: "Campus Production",
     outcome:
       "Shipped the production website and visual identity for a campus stage production.",
-    color: "pink",
   },
 ];
 
@@ -648,7 +646,6 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   {
     id: "infra",
     title: "HOMELAB & INFRA",
-    color: "blue",
     description:
       "Constrained Linux servers, multi-provider $0 LLM routing, vector/KG storage, and automated verification.",
     items: ["Linux", "Docker", "Tailscale", "PostgreSQL", "pgvector", "Redis", "goss", "Git", "GitHub"],
@@ -656,7 +653,6 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   {
     id: "backend",
     title: "BACKEND & WEB",
-    color: "pink",
     description:
       "Handwritten layered Go/Gin APIs, TypeScript services, responsive Next.js frontends, and Flutter clients.",
     items: ["Go", "Gin", "GORM", "JWT", "TypeScript", "Next.js", "Tailwind CSS", "Flutter", "REST APIs"],
@@ -664,7 +660,6 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   {
     id: "ml",
     title: "MEASURED ML & DATA",
-    color: "yellow",
     description:
       "Chronological hold-outs, in-fold target encoding, gradient boosting, and honest failure reporting.",
     items: ["Python", "CatBoost", "Scikit-Learn", "Pandas", "NumPy", "python-chess", "PyTorch", "Jupyter"],
@@ -679,8 +674,8 @@ export const VOXEL_RELICS: VoxelRelic[] = [
     glbSrc: "/assets/models/shelter-homelab.glb",
     posterSrc: "/assets/models/shelter-homelab.png",
     projectSlug: "alfred-homelab-mesh",
-    accent: "cyan",
-    lore: "Concrete shelter housing laptopold and oldlaptop over a glowing cyan Tailscale bridge with hanging moss vines and a golden Karma halo.",
+    accent: "rain",
+    lore: "Weathered concrete shelter housing laptopold and oldlaptop across a muted rain-steel Tailscale bridge with moss vines and an aged ochre Karma halo.",
     specs: ["2 NODES", "90+ FREE MODELS", "23 GOSS CHECKS"],
   },
   {
@@ -690,8 +685,8 @@ export const VOXEL_RELICS: VoxelRelic[] = [
     glbSrc: "/assets/models/chess-knight-relic.glb",
     posterSrc: "/assets/models/chess-knight-relic.png",
     projectSlug: "chess-move-prediction",
-    accent: "crimson",
-    lore: "Basalt and bone carved knight standing on a checkered plinth lit with cyan move-path runes representing chronological move-20 geometry.",
+    accent: "rust",
+    lore: "Basalt and bone carved knight standing on a checkered concrete plinth etched with subtle rain-steel and ochre move-path runes.",
     specs: ["0.7491 ACC", "3,799 HOLD-OUT", "ZERO LEAKAGE"],
   },
   {
@@ -701,8 +696,8 @@ export const VOXEL_RELICS: VoxelRelic[] = [
     glbSrc: "/assets/models/dune-spice-rack.glb",
     posterSrc: "/assets/models/dune-spice-rack.png",
     projectSlug: "dune-api",
-    accent: "violet",
-    lore: "Terracotta dune pedestal supporting a layered Go/Gin server tower with glowing cyan status LEDs and a floating golden JWT key.",
+    accent: "moss",
+    lore: "Overcast terracotta pedestal supporting a layered Go/Gin server tower with muted moss status LEDs and a carved brass JWT key.",
     specs: ["GO + GIN", "GORM + PG", "HANDWRITTEN JWT"],
   },
   {
@@ -712,8 +707,8 @@ export const VOXEL_RELICS: VoxelRelic[] = [
     glbSrc: "/assets/models/alfred-sentinel-3d.glb",
     posterSrc: "/assets/models/alfred-sentinel-3d.png",
     projectSlug: "ml-benchmarks",
-    accent: "gold",
-    lore: "Rusted steel CRT-Automaton sentinel with a smiling cyan visor, crimson bowtie, and orbiting golden Karma pearl sculpted in Froxel.",
+    accent: "ochre",
+    lore: "Weathered steel CRT-Automaton sentinel with a pale bone visor, oxidized rust bowtie, and orbiting aged ochre Karma pearl sculpted in Froxel.",
     specs: ["FROXEL VOXEL", "THREE.JS PASS", "PIXELATED 3D"],
   },
 ];

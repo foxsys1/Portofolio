@@ -9,7 +9,7 @@ import PixelIcon from "@/components/PixelIcon";
 const SLUG_LORE_LINES = [
   "Cycle 402: laptopold humming at 3.2 GiB RAM, $0.00 spent.",
   "CatBoost hit 0.7491 on 3,799 dated Lichess games. Zero leakage.",
-  "Press Play on Estranged: Slash's solo drops right around 0:11!",
+  "Press Play on Estranged: Slash's solo drops right around 0:11.",
   "Handwritten Go/Gin in dune-api. Not a single line vibe coded.",
   "9Router tombstones dead free models for 24h so no 429 stalls.",
   "Drag any 3D voxel relic below to inspect the Froxel edge pass.",
@@ -167,7 +167,6 @@ export function SlugBytePatrol({
     return () => window.cancelAnimationFrame(rafId);
   }, [reducedMotion, size, variant]);
 
-  // Auto-dismiss dialogue balloon after 6.5s
   useEffect(() => {
     if (dialogueIdx === null) return;
     const t = window.setTimeout(() => setDialogueIdx(null), 6500);
@@ -206,11 +205,11 @@ export function SlugBytePatrol({
   const balloonTailClass =
     variant === "hero"
       ? isNarrowTrack
-        ? "rpg-balloon-tail-up"
+        ? "rw-balloon-tail-up"
         : balloonNearRight
-          ? "rpg-balloon-tail-right"
-          : "rpg-balloon-tail-left"
-      : "rpg-balloon-tail-down";
+          ? "rw-balloon-tail-right"
+          : "rw-balloon-tail-left"
+      : "rw-balloon-tail-down";
 
   return (
     <div
@@ -219,17 +218,16 @@ export function SlugBytePatrol({
         variant === "hero" ? "h-12 sm:h-14" : "h-10 sm:h-11"
       }`}
     >
-      {/* Subtle status tag on hero ledge */}
       {variant === "hero" && (
-        <div className="pointer-events-none absolute right-2 bottom-2 hidden items-center gap-1.5 text-[10px] font-bold tracking-widest text-[var(--ink-muted)] uppercase sm:flex">
+        <div className="pointer-events-none absolute right-2 bottom-2 hidden items-center gap-1.5 text-[10px] font-bold tracking-widest text-[var(--text-secondary)] uppercase sm:flex">
           <span
             className="inline-block h-2 w-2"
             style={{
               backgroundColor: bossModalOpen
-                ? "var(--accent-crimson)"
+                ? "var(--accent-rust)"
                 : deckPlaying
-                  ? "var(--accent-gold)"
-                  : "var(--accent-cyan)",
+                  ? "var(--accent-ochre)"
+                  : "var(--accent-rain)",
             }}
           />
           <span>
@@ -242,11 +240,10 @@ export function SlugBytePatrol({
         </div>
       )}
 
-      {/* Dialogue Balloon */}
       {dialogueIdx !== null && (
         <div
           role="status"
-          className={`rpg-balloon ${balloonTailClass} absolute z-30 p-3 text-xs leading-relaxed ${
+          className={`rw-balloon ${balloonTailClass} absolute z-30 p-3 text-xs leading-relaxed ${
             variant === "hero" && isNarrowTrack
               ? "inset-x-2"
               : "w-[260px] max-w-[calc(100vw-3rem)] sm:w-[300px]"
@@ -263,25 +260,24 @@ export function SlugBytePatrol({
           }
         >
           <div className="mb-1 flex items-center justify-between gap-2">
-            <span className="text-[10px] font-bold tracking-wider text-[var(--accent-gold)] uppercase">
-              SLUG-BYTE // {dialogueIdx + 1}/{SLUG_LORE_LINES.length}
+            <span className="font-rpg text-[11px] font-bold tracking-wider text-[var(--accent-ochre)] uppercase">
+              SLUG-BYTE {"//"} {dialogueIdx + 1}/{SLUG_LORE_LINES.length}
             </span>
             <button
               type="button"
               onClick={() => setDialogueIdx(null)}
               aria-label="Close Slug-Byte dialogue"
-              className="text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
               <PixelIcon name="close" size={12} />
             </button>
           </div>
-          <p className="text-[11px] font-bold sm:text-xs">
+          <p className="text-[11px] text-[var(--text-primary)] sm:text-xs">
             {SLUG_LORE_LINES[dialogueIdx]}
           </p>
         </div>
       )}
 
-      {/* Patrolling Sprite Button */}
       <button
         type="button"
         onClick={handleClick}
@@ -289,7 +285,7 @@ export function SlugBytePatrol({
         onMouseLeave={() => setHovered(false)}
         aria-label="Interact with Slug-Byte companion"
         title="Click Slug-Byte for homelab & ML lore"
-        className="absolute bottom-[-8px] z-20 block border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-cyan)]"
+        className="absolute bottom-[-8px] z-20 block border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--border-active)]"
         style={{
           left: `${x}px`,
           width: `${size}px`,
@@ -297,10 +293,10 @@ export function SlugBytePatrol({
           transform: `translateY(${hopping ? -10 : musicBob ? -3 : 0}px)`,
           transition: "transform 110ms steps(2, end)",
           filter: hovered
-            ? "drop-shadow(0 0 6px rgba(52, 213, 255, 0.8))"
+            ? "drop-shadow(0 0 6px rgba(234, 230, 223, 0.5))"
             : bossModalOpen
-              ? "drop-shadow(0 0 5px rgba(217, 38, 66, 0.75))"
-              : "drop-shadow(0 2px 0 rgba(5, 9, 16, 0.7))",
+              ? "drop-shadow(0 0 5px rgba(166, 93, 75, 0.65))"
+              : "drop-shadow(0 2px 0 rgba(5, 6, 8, 0.72))",
         }}
       >
         <span
@@ -370,7 +366,7 @@ export function LanternMoteBadge() {
         aria-expanded={open}
         aria-label={`Shelter discovery map: ${count} of ${total} visited`}
         title={`Shelters visited: ${count}/${total}`}
-        className="rpg-btn rpg-btn-surface h-10 px-2.5 text-[11px] leading-none"
+        className="rw-btn rw-btn-stone h-10 px-2.5 text-[12px] leading-none"
       >
         <span
           aria-hidden="true"
@@ -384,7 +380,7 @@ export function LanternMoteBadge() {
             backgroundPosition: `-${frame * size}px 0px`,
           }}
         />
-        <span className="font-bold tabular-nums text-[var(--accent-cyan)]">
+        <span className="font-bold tabular-nums text-[var(--accent-ochre)]">
           {count}/{total}
         </span>
       </button>
@@ -393,22 +389,22 @@ export function LanternMoteBadge() {
         <div
           role="dialog"
           aria-label="Shelter discovery checklist"
-          className="rpg-balloon rpg-balloon-tail-up absolute right-0 top-[calc(100%+12px)] z-50 w-64 p-3.5"
+          className="rw-balloon rw-balloon-tail-up absolute right-0 top-[calc(100%+12px)] z-50 w-64 p-3.5"
         >
-          <div className="mb-2 flex items-center justify-between border-b-2 border-[var(--border-stone)]/40 pb-1.5">
-            <span className="text-[10px] font-bold tracking-wider text-[var(--accent-gold)] uppercase">
+          <div className="mb-2 flex items-center justify-between border-b border-[var(--border-muted)] pb-1.5">
+            <span className="font-rpg text-[11px] font-bold tracking-wider text-[var(--accent-ochre)] uppercase">
               SHELTERS VISITED: {count} / {total}
             </span>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close shelter checklist"
-              className="text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
               <PixelIcon name="close" size={12} />
             </button>
           </div>
-          <ul className="space-y-1.5">
+          <ul className="space-y-1">
             {SHELTER_ROUTES.map((shelter) => {
               const visited = visitedShelters.includes(shelter.id);
               return (
@@ -419,21 +415,23 @@ export function LanternMoteBadge() {
                       sfx("nav");
                       setOpen(false);
                     }}
-                    className="flex items-center justify-between gap-2 px-2 py-1 text-[11px] font-bold transition-colors hover:bg-[var(--accent-cyan)]/15"
+                    className="flex items-center justify-between gap-2 px-2 py-1 text-[11px] transition-colors hover:bg-[var(--bg-card)]"
                   >
                     <span className="flex items-center gap-2">
                       <span
-                        className={`inline-flex h-4 w-4 items-center justify-center border-2 ${
+                        className={`inline-flex h-4 w-4 items-center justify-center border ${
                           visited
-                            ? "border-[#1D694D] bg-[#3EB489] text-[#09101A]"
-                            : "border-[var(--border-stone)] bg-transparent text-transparent"
+                            ? "border-[var(--accent-moss)] bg-[var(--accent-moss)] text-[#0A0B0D]"
+                            : "border-[var(--border-default)] bg-transparent text-transparent"
                         }`}
                       >
                         <PixelIcon name="check" size={10} />
                       </span>
-                      <span className="truncate">{shelter.name}</span>
+                      <span className="truncate font-bold text-[var(--text-primary)]">
+                        {shelter.name}
+                      </span>
                     </span>
-                    <span className="shrink-0 text-[9px] text-[var(--ink-muted)]">
+                    <span className="shrink-0 text-[9px] text-[var(--text-secondary)]">
                       {shelter.code}
                     </span>
                   </Link>
@@ -488,7 +486,7 @@ export function AlfredSentinelBadge({
       {lineIdx !== null && !compact && (
         <span
           role="status"
-          className="rpg-chip pointer-events-none absolute -top-7 right-0 z-20 whitespace-nowrap bg-[#09101A] px-2 py-0.5 text-[9px] font-bold text-[#34D5FF]"
+          className="rw-slot pointer-events-none absolute -top-8 right-0 z-20 whitespace-nowrap px-2 py-0.5 text-[10px] font-bold text-[var(--accent-ochre)]"
         >
           {SENTINEL_LINES[lineIdx]}
         </span>
@@ -499,12 +497,12 @@ export function AlfredSentinelBadge({
         onClick={handleClick}
         aria-label="Ping Alfred Sentinel automaton"
         title="Click Alfred Sentinel for live check blip"
-        className={`rpg-box flex items-center justify-center bg-[var(--surface-inset)] p-1.5 transition-transform hover:-translate-y-0.5 active:translate-y-0.5 ${
-          sparking ? "ring-2 ring-[#E6B83A]" : ""
+        className={`rw-panel-recessed flex items-center justify-center p-1 transition-transform hover:-translate-y-0.5 active:translate-y-0.5 ${
+          sparking ? "ring-1 ring-[var(--accent-ochre)]" : ""
         }`}
         style={{
           filter: sparking
-            ? "drop-shadow(0 0 8px rgba(52, 213, 255, 0.85))"
+            ? "drop-shadow(0 0 6px rgba(184, 150, 90, 0.55))"
             : undefined,
         }}
       >

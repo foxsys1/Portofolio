@@ -8,7 +8,7 @@ import BossAlertModal from "@/components/BossAlertModal";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#09101A",
+  themeColor: "#0A0B0D",
 };
 
 export const metadata: Metadata = {

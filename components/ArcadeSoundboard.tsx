@@ -16,15 +16,6 @@ const PAD_ORDER: SfxName[] = [
   "boss",
 ];
 
-const PAD_VARIANTS: Record<string, string> = {
-  cream: "rpg-btn-surface",
-  yellow: "rpg-btn-gold",
-  mint: "rpg-btn-emerald",
-  blue: "rpg-btn-cyan",
-  coral: "rpg-btn-crimson",
-  pink: "rpg-btn-violet",
-};
-
 interface SpriteVaultItem {
   src: string;
   frames: number;
@@ -39,21 +30,21 @@ const SPRITE_VAULT: SpriteVaultItem[] = [
     frames: 8,
     name: "SLUG-BYTE (8F)",
     role: "Patrol, wave & shelter huddle",
-    accent: "text-[#34D5FF]",
+    accent: "text-[#6A8496]",
   },
   {
     src: "/assets/sprites/lantern-mote-sheet.png",
     frames: 4,
     name: "LANTERN-MOTE (4F)",
     role: "Shelter tracker spirit wisp",
-    accent: "text-[#E6B83A]",
+    accent: "text-[#B8965A]",
   },
   {
     src: "/assets/sprites/alfred-sentinel-sheet.png",
     frames: 4,
     name: "SENTINEL (4F)",
     role: "Animated CRT automaton",
-    accent: "text-[#3EB489]",
+    accent: "text-[#6F8776]",
   },
 ];
 
@@ -79,21 +70,21 @@ export default function ArcadeSoundboard() {
   return (
     <section
       aria-labelledby="soundboard-heading"
-      className="rpg-frame-shelter overflow-hidden"
+      className="rw-panel-concrete overflow-hidden"
     >
-      {/* Crystal-Violet Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] bg-[#C86DF2] px-4 py-2.5 text-[#120B19]">
+      {/* Uniform Industrial Header */}
+      <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
         <div className="flex items-center gap-2">
           <PixelIcon name="music" size={16} />
-          <span className="text-xs font-bold tracking-wider uppercase">
+          <span className="font-rpg text-xs font-bold tracking-wider uppercase">
             ANIMATED SPRITE VAULT &amp; ZZFX ARCADE SOUNDBOARD
           </span>
         </div>
         <button
           type="button"
           onClick={toggleMuted}
-          className={`rpg-btn px-2.5 py-1 text-[10px] ${
-            muted ? "rpg-btn-crimson" : "rpg-btn-surface"
+          className={`rw-btn px-2.5 py-1 text-[10px] ${
+            muted ? "rw-btn-rust" : "rw-btn-stone"
           }`}
         >
           <PixelIcon name={muted ? "volume-x" : "volume"} size={13} />
@@ -106,11 +97,11 @@ export default function ArcadeSoundboard() {
         <div className="space-y-3 lg:col-span-5">
           <h2
             id="soundboard-heading"
-            className="font-display text-xs leading-relaxed text-[var(--ink)] sm:text-sm"
+            className="font-display text-2xl leading-none text-[var(--text-primary)]"
           >
             ANIMATED SPRITE VAULT
           </h2>
-          <p className="text-xs text-[var(--ink-muted)]">
+          <p className="text-xs text-[var(--text-secondary)]">
             Custom horizontal pixel sprite sheets stepping live with nearest-neighbor scaling.
           </p>
           <div className="grid grid-cols-3 gap-2.5">
@@ -120,7 +111,7 @@ export default function ArcadeSoundboard() {
               return (
                 <div
                   key={item.name}
-                  className="rpg-frame-inset flex flex-col items-center justify-between bg-[#0F1820] p-2.5 text-center"
+                  className="rw-panel-recessed flex flex-col items-center justify-between bg-[#0E1014] p-2.5 text-center"
                 >
                   <span
                     aria-label={item.role}
@@ -141,7 +132,7 @@ export default function ArcadeSoundboard() {
                     >
                       {item.name}
                     </p>
-                    <p className="mt-0.5 text-[9px] leading-tight text-[#9AB0B8]">
+                    <p className="mt-0.5 text-[9px] leading-tight text-[#A9A4B2]">
                       {item.role}
                     </p>
                   </div>
@@ -151,12 +142,19 @@ export default function ArcadeSoundboard() {
           </div>
         </div>
 
-        {/* Right: 8-Pad ZzFX Soundboard */}
+        {/* Right: 8-Pad Uniform Stone ZzFX Soundboard */}
         <div className="space-y-4 lg:col-span-7">
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {PAD_ORDER.map((id) => {
               const preset = SFX_PRESETS[id];
               const isSelected = lastPlayed === id;
+              const padClass =
+                id === "boss"
+                  ? "rw-btn-rust"
+                  : isSelected
+                    ? "rw-btn-active"
+                    : "rw-btn-stone";
+
               return (
                 <button
                   key={id}
@@ -165,13 +163,9 @@ export default function ArcadeSoundboard() {
                     setLastPlayed(id);
                     sfx(id);
                   }}
-                  className={`rpg-btn ${PAD_VARIANTS[preset.color]} flex flex-col items-start gap-1 p-3 text-left ${
-                    isSelected
-                      ? "ring-2 ring-[var(--accent-gold)] ring-offset-2 ring-offset-[var(--surface-sheet)]"
-                      : ""
-                  }`}
+                  className={`rw-btn ${padClass} flex flex-col items-start gap-1 p-3 text-left`}
                 >
-                  <span className="border border-[#09101A] bg-[#0F1820] px-1.5 py-0.5 text-[9px] font-bold text-[#EEF4F6]">
+                  <span className="border border-[#4B4653] bg-[#0E1014] px-1.5 py-0.5 text-[9px] font-bold text-[#EAE6DF]">
                     {preset.tag}
                   </span>
                   <span className="text-xs font-bold leading-tight">
@@ -182,19 +176,19 @@ export default function ArcadeSoundboard() {
             })}
           </div>
 
-          <div className="rpg-frame-inset bg-[#09101A] p-3.5 text-xs text-[#EEF4F6]">
+          <div className="rw-panel-recessed bg-[#0E1014] p-3.5 text-xs text-[#EAE6DF]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-[#3EB489]">
+              <span className="font-bold text-[#6F8776]">
                 LAST TRIGGERED: {activePreset.label}
               </span>
-              <span className="font-bold text-[#E6B83A]">
+              <span className="font-bold text-[#B8965A]">
                 {activePreset.params.length} ZZFX PARAMS
               </span>
             </div>
-            <p className="mt-1.5 text-[11px] text-[#EEF4F6]/90">
+            <p className="mt-1.5 text-[11px] text-[#EAE6DF]/90">
               {activePreset.summary}
             </p>
-            <p className="mt-1 truncate font-mono text-[10px] text-[#C86DF2]">
+            <p className="mt-1 truncate text-[10px] text-[#6A8496]">
               zzfx({activePreset.params.map((v) => v ?? 0).join(", ")})
             </p>
           </div>

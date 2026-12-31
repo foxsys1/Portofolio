@@ -14,7 +14,7 @@ interface SporeMote {
   left: string;
   top: string;
   size: number;
-  tone: "cyan" | "gold";
+  tone: "bone" | "ochre";
   duration: string;
   delay: string;
 }
@@ -37,16 +37,16 @@ const RAIN_DROPS: RainDrop[] = [
 ];
 
 const SPORE_MOTES: SporeMote[] = [
-  { left: "8%", top: "18%", size: 4, tone: "cyan", duration: "5.2s", delay: "-0.8s" },
-  { left: "16%", top: "62%", size: 4, tone: "gold", duration: "6.1s", delay: "-2.1s" },
-  { left: "28%", top: "30%", size: 4, tone: "cyan", duration: "4.8s", delay: "-1.4s" },
-  { left: "39%", top: "76%", size: 4, tone: "gold", duration: "5.8s", delay: "-0.5s" },
-  { left: "52%", top: "22%", size: 4, tone: "cyan", duration: "6.4s", delay: "-3.0s" },
-  { left: "63%", top: "54%", size: 4, tone: "gold", duration: "5.1s", delay: "-1.7s" },
-  { left: "74%", top: "28%", size: 4, tone: "cyan", duration: "5.9s", delay: "-2.5s" },
-  { left: "84%", top: "68%", size: 4, tone: "gold", duration: "4.9s", delay: "-0.9s" },
-  { left: "91%", top: "40%", size: 4, tone: "cyan", duration: "6.2s", delay: "-3.2s" },
-  { left: "46%", top: "86%", size: 4, tone: "cyan", duration: "5.5s", delay: "-1.2s" },
+  { left: "8%", top: "18%", size: 4, tone: "bone", duration: "5.2s", delay: "-0.8s" },
+  { left: "16%", top: "62%", size: 4, tone: "ochre", duration: "6.1s", delay: "-2.1s" },
+  { left: "28%", top: "30%", size: 4, tone: "bone", duration: "4.8s", delay: "-1.4s" },
+  { left: "39%", top: "76%", size: 4, tone: "ochre", duration: "5.8s", delay: "-0.5s" },
+  { left: "52%", top: "22%", size: 4, tone: "bone", duration: "6.4s", delay: "-3.0s" },
+  { left: "63%", top: "54%", size: 4, tone: "ochre", duration: "5.1s", delay: "-1.7s" },
+  { left: "74%", top: "28%", size: 4, tone: "bone", duration: "5.9s", delay: "-2.5s" },
+  { left: "84%", top: "68%", size: 4, tone: "ochre", duration: "4.9s", delay: "-0.9s" },
+  { left: "91%", top: "40%", size: 4, tone: "bone", duration: "6.2s", delay: "-3.2s" },
+  { left: "46%", top: "86%", size: 4, tone: "bone", duration: "5.5s", delay: "-1.2s" },
 ];
 
 export default function RainWorldBackdrop() {
@@ -87,25 +87,25 @@ export default function RainWorldBackdrop() {
 
   const isLight = theme === "light";
   const ruinsUrl = isLight
-    ? "/assets/rpg-ui/parallax-ruins-light.png"
-    : "/assets/rpg-ui/parallax-ruins-dark.png";
+    ? "/assets/rw-ui/parallax-ruins-light.png"
+    : "/assets/rw-ui/parallax-ruins-dark.png";
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Layer 1: Atmospheric Rain Cycle / Sky Islands Gradient */}
+      {/* Layer 1: Shaded Concrete / Sky Islands Overcast Sky */}
       <div
         className="absolute inset-0 transition-colors duration-300"
         style={{
           background: isLight
-            ? "linear-gradient(180deg, #b8ccc7 0%, #dce7e4 46%, #c8d5d2 100%)"
-            : "linear-gradient(180deg, #070d16 0%, #0d1924 45%, #13212d 100%)",
+            ? "linear-gradient(180deg, #CBC5B9 0%, #D7D2C7 46%, #CFC9BD 100%)"
+            : "linear-gradient(180deg, #07080A 0%, #0A0B0D 45%, #111318 100%)",
         }}
       />
 
-      {/* Layer 1b: Subtle Pixel Dither Overlay */}
+      {/* Layer 1b: Subtle Neutral Pixel Dither */}
       <div className="rw-dither-overlay absolute inset-0" />
 
       {/* Layer 2: Distant Ruins Silhouette (Subtle Scroll Parallax) */}
@@ -131,7 +131,7 @@ export default function RainWorldBackdrop() {
           backgroundRepeat: "repeat-x",
           backgroundPosition: "bottom left",
           backgroundSize: "640px 240px",
-          opacity: isLight ? 0.62 : 0.72,
+          opacity: isLight ? 0.58 : 0.72,
           willChange: "transform",
         }}
       />
@@ -141,12 +141,12 @@ export default function RainWorldBackdrop() {
         className="absolute inset-x-0 bottom-0 h-32"
         style={{
           background: isLight
-            ? "linear-gradient(to top, rgba(200,213,210,0.85), transparent)"
-            : "linear-gradient(to top, rgba(9,16,26,0.88), transparent)",
+            ? "linear-gradient(to top, rgba(215, 210, 199, 0.88), transparent)"
+            : "linear-gradient(to top, rgba(10, 11, 13, 0.9), transparent)",
         }}
       />
 
-      {/* Layer 4: Delicate Pixel Rain Streaks */}
+      {/* Layer 4: Muted Ash-Mist Pixel Rain Streaks */}
       {RAIN_DROPS.map((drop, idx) => (
         <span
           key={`rain-${idx}`}
@@ -157,13 +157,13 @@ export default function RainWorldBackdrop() {
             animationDuration: drop.duration,
             animationDelay: drop.delay,
             backgroundColor: isLight
-              ? "rgba(46, 56, 51, 0.24)"
-              : "rgba(52, 213, 255, 0.26)",
+              ? "rgba(92, 87, 81, 0.22)"
+              : "rgba(169, 164, 178, 0.22)",
           }}
         />
       ))}
 
-      {/* Layer 5: Floating Bioluminescent Cyan & Karma-Gold Spore Motes */}
+      {/* Layer 5: Floating Bone-Mist & Aged Ochre Spore Motes */}
       {SPORE_MOTES.map((mote, idx) => (
         <span
           key={`spore-${idx}`}
@@ -176,13 +176,13 @@ export default function RainWorldBackdrop() {
             animationDuration: mote.duration,
             animationDelay: mote.delay,
             backgroundColor:
-              mote.tone === "cyan"
+              mote.tone === "bone"
                 ? isLight
-                  ? "rgba(14, 122, 168, 0.42)"
-                  : "rgba(52, 213, 255, 0.52)"
+                  ? "rgba(92, 87, 81, 0.3)"
+                  : "rgba(234, 230, 223, 0.34)"
                 : isLight
-                  ? "rgba(185, 122, 18, 0.42)"
-                  : "rgba(230, 184, 58, 0.54)",
+                  ? "rgba(125, 93, 34, 0.34)"
+                  : "rgba(184, 150, 90, 0.38)",
           }}
         />
       ))}

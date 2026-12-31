@@ -4,15 +4,7 @@ import { notFound } from "next/navigation";
 import PageTransition from "@/components/PageTransition";
 import PixelIcon from "@/components/PixelIcon";
 import VoxelRelicViewer from "@/components/VoxelRelicViewer";
-import { WORK_PROJECTS, getRelicById } from "@/lib/data";
-
-const BAR_STYLES = {
-  blue: "bg-[#34D5FF] text-[#09101A]",
-  coral: "bg-[#B0441E] text-white",
-  pink: "bg-[#C86DF2] text-[#120B19]",
-  yellow: "bg-[#E6B83A] text-[#16120B]",
-  mint: "bg-[#3EB489] text-[#09101A]",
-} as const;
+import { KARMA_ICONS, WORK_PROJECTS, getRelicById } from "@/lib/data";
 
 export function generateStaticParams() {
   return WORK_PROJECTS.map((project) => ({ slug: project.slug }));
@@ -56,52 +48,53 @@ export default async function ProjectDetailPage({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/projects"
-            className="rpg-btn rpg-btn-cyan px-3.5 py-2 text-xs"
+            className="rw-btn rw-btn-stone px-3.5 py-2 text-xs"
           >
             <PixelIcon name="arrow-left" size={14} />
             <span>BACK TO PROJECTS</span>
           </Link>
 
-          <span className="rpg-chip bg-[#0F1820] px-3 py-1 text-xs font-bold text-[#E6B83A]">
+          <span className="rw-slot px-3 py-1 text-xs font-bold text-[var(--accent-ochre)]">
             $ cat /builds/{project.slug}.md
           </span>
         </div>
 
         {/* Main Shelter Sheet Header + Banner */}
-        <article className="rpg-frame-shelter overflow-hidden">
-          <div
-            className={`flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] px-4 py-2.5 ${BAR_STYLES[project.barColor]}`}
-          >
+        <article className="rw-panel-concrete overflow-hidden">
+          <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="inline-block h-2.5 w-2.5 border-2 border-[#09101A] bg-[#EEF4F6]" />
-                <span className="inline-block h-2.5 w-2.5 border-2 border-[#09101A] bg-[#E6B83A]" />
-                <span className="inline-block h-2.5 w-2.5 border-2 border-[#09101A] bg-[#3EB489]" />
-              </div>
-              <span className="ml-2 text-xs font-bold uppercase">
+              <img
+                src={KARMA_ICONS[project.karmaLevel]}
+                width={18}
+                height={18}
+                alt=""
+                aria-hidden="true"
+                className="pixelated h-[18px] w-[18px] shrink-0"
+              />
+              <span className="font-rpg text-xs font-bold tracking-wider uppercase">
                 {project.category}
               </span>
             </div>
-            <span className="border-2 border-[#09101A] bg-[#0F1820] px-2.5 py-0.5 text-[11px] font-bold text-[#EEF4F6]">
+            <span className="rw-slot px-2.5 py-0.5 text-[11px] font-bold uppercase">
               APP_ID: {project.appId}
             </span>
           </div>
 
           <div className="space-y-6 p-5 sm:p-8">
             <div className="space-y-3">
-              <span className="rpg-chip inline-block border-[#8A6210] bg-[#E6B83A] px-2.5 py-1 text-[11px] font-bold text-[#16120B] uppercase">
+              <span className="rw-slot px-2.5 py-1 font-rpg text-[11px] font-bold text-[var(--accent-ochre)] uppercase">
                 {project.badge}
               </span>
-              <h1 className="font-display text-lg leading-relaxed text-[var(--ink)] sm:text-2xl">
+              <h1 className="font-display text-3xl leading-none text-[var(--text-primary)] sm:text-5xl">
                 {project.title}
               </h1>
-              <p className="max-w-3xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+              <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                 {project.tagline}
               </p>
             </div>
 
-            {/* 640x360 Rain World Pixel Banner */}
-            <div className="overflow-hidden border-[3px] border-[#09101A] bg-[#09101A] shadow-[6px_6px_0_var(--shadow-hard)]">
+            {/* 640x360 Rain World Pixel Diorama */}
+            <div className="overflow-hidden border-2 border-[var(--border-muted)] bg-[#0A0B0D]">
               <img
                 src={project.bannerSrc}
                 width={640}
@@ -113,28 +106,28 @@ export default async function ProjectDetailPage({
 
             {/* Verified Metrics Table */}
             <div>
-              <h2 className="font-display mb-3 text-xs text-[var(--ink)] sm:text-sm">
+              <h2 className="font-rpg mb-3 text-sm font-bold tracking-wider text-[var(--text-primary)] uppercase">
                 VERIFIED METRICS
               </h2>
-              <div className="rpg-frame-inset overflow-x-auto">
+              <div className="rw-panel-recessed overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-b-[3px] border-[var(--border-stone)] bg-[#09101A] text-[#E6B83A] uppercase">
-                      <th className="px-3.5 py-2.5 font-bold">METRIC</th>
-                      <th className="px-3.5 py-2.5 font-bold">VALUE</th>
-                      <th className="px-3.5 py-2.5 font-bold">NOTE</th>
+                    <tr className="rw-header-strip text-[var(--accent-ochre)] uppercase">
+                      <th className="px-3.5 py-2.5 font-rpg font-bold">METRIC</th>
+                      <th className="px-3.5 py-2.5 font-rpg font-bold">VALUE</th>
+                      <th className="px-3.5 py-2.5 font-rpg font-bold">NOTE</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y-2 divide-[var(--border-stone)]/25">
+                  <tbody className="divide-y divide-[var(--border-muted)]/40">
                     {project.metrics.map((row) => (
                       <tr key={row.label}>
-                        <td className="px-3.5 py-2.5 font-bold text-[var(--ink)]">
+                        <td className="px-3.5 py-2.5 font-bold text-[var(--text-primary)]">
                           {row.label}
                         </td>
-                        <td className="whitespace-nowrap px-3.5 py-2.5 font-bold text-[var(--accent-cyan)]">
+                        <td className="whitespace-nowrap px-3.5 py-2.5 font-bold text-[var(--accent-rain)]">
                           {row.value}
                         </td>
-                        <td className="px-3.5 py-2.5 text-[var(--ink-muted)]">
+                        <td className="px-3.5 py-2.5 text-[var(--text-secondary)]">
                           {row.detail}
                         </td>
                       </tr>
@@ -151,7 +144,7 @@ export default async function ProjectDetailPage({
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="rpg-btn rpg-btn-slate px-4 py-2.5 text-xs"
+                  className="rw-btn rw-btn-stone px-4 py-2 text-xs"
                 >
                   <PixelIcon name="github" size={15} />
                   <span>{project.repoLabel ?? "VIEW REPO"}</span>
@@ -161,7 +154,7 @@ export default async function ProjectDetailPage({
               {project.labLink && (
                 <Link
                   href={project.labLink}
-                  className="rpg-btn rpg-btn-emerald px-4 py-2.5 text-xs"
+                  className="rw-btn rw-btn-moss px-4 py-2 text-xs"
                 >
                   <PixelIcon name="zap" size={15} />
                   <span>OPEN INTERACTIVE MESH SIM</span>
@@ -173,7 +166,7 @@ export default async function ProjectDetailPage({
                   href={repo.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="rpg-btn rpg-btn-gold px-4 py-2.5 text-xs"
+                  className="rw-btn rw-btn-stone px-4 py-2 text-xs"
                 >
                   <PixelIcon name="git-branch" size={14} />
                   <span>{repo.label}</span>
@@ -185,13 +178,13 @@ export default async function ProjectDetailPage({
         </article>
 
         {/* Matching 3D Voxel Relic Showcase */}
-        <section className="rpg-frame-karma overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] bg-[#E6B83A] px-4 py-2.5 text-[#16120B]">
-            <span className="flex items-center gap-2 text-xs font-bold uppercase">
+        <section className="rw-panel-karma overflow-hidden">
+          <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+            <span className="flex items-center gap-2 font-rpg text-xs font-bold uppercase">
               <PixelIcon name="cpu" size={15} />
-              <span>3D VOXEL RELIC // {relic.name}</span>
+              <span>3D VOXEL RELIC {"//"} {relic.name}</span>
             </span>
-            <span className="border-2 border-[#09101A] bg-[#0F1820] px-2 py-0.5 text-[10px] font-bold text-[#34D5FF]">
+            <span className="rw-slot px-2 py-0.5 text-[10px] font-bold text-[var(--accent-ochre)]">
               FROXEL + THREE.JS
             </span>
           </div>
@@ -207,20 +200,20 @@ export default async function ProjectDetailPage({
               />
             </div>
             <div className="space-y-3 md:col-span-5">
-              <span className="rpg-chip inline-block bg-[#0F1820] px-2 py-0.5 text-[10px] font-bold text-[#E6B83A] uppercase">
+              <span className="rw-slot px-2 py-0.5 text-[10px] font-bold text-[var(--accent-ochre)] uppercase">
                 {relic.subtitle}
               </span>
-              <h2 className="font-display text-xs leading-relaxed text-[var(--ink)] sm:text-sm">
+              <h2 className="font-display text-2xl leading-none text-[var(--text-primary)]">
                 {relic.name}
               </h2>
-              <p className="text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                 {relic.lore}
               </p>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {relic.specs.map((spec) => (
                   <span
                     key={spec}
-                    className="rpg-chip bg-[var(--surface-sheet)] px-2 py-0.5 text-[10px] font-bold text-[var(--ink)]"
+                    className="rw-slot px-2 py-0.5 text-[10px] font-bold"
                   >
                     {spec}
                   </span>
@@ -229,7 +222,7 @@ export default async function ProjectDetailPage({
               <div className="pt-2">
                 <Link
                   href="/lab"
-                  className="rpg-btn rpg-btn-cyan px-3.5 py-2 text-[11px]"
+                  className="rw-btn rw-btn-stone px-3.5 py-2 text-[11px]"
                 >
                   <PixelIcon name="zap" size={14} />
                   <span>INSPECT ALL 4 IN LAB</span>
@@ -240,15 +233,17 @@ export default async function ProjectDetailPage({
         </section>
 
         {/* Retuned Rain World D2 Architecture Diagram */}
-        <section className="rpg-frame-shelter overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] bg-[#3EB489] px-4 py-2 text-[#09101A]">
-            <span className="flex items-center gap-2 text-xs font-bold uppercase">
+        <section className="rw-panel-concrete overflow-hidden">
+          <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2">
+            <span className="flex items-center gap-2 font-rpg text-xs font-bold uppercase">
               <PixelIcon name="cpu" size={15} />
               <span>ARCHITECTURE DIAGRAM (D2)</span>
             </span>
-            <span className="text-[11px] font-bold">{project.diagramSrc}</span>
+            <span className="text-[11px] font-bold text-[var(--text-secondary)]">
+              {project.diagramSrc}
+            </span>
           </div>
-          <div className="overflow-x-auto bg-[#09101A] p-4">
+          <div className="overflow-x-auto bg-[#0A0B0D] p-4">
             <img
               src={project.diagramSrc}
               alt={project.diagramAlt}
@@ -257,21 +252,22 @@ export default async function ProjectDetailPage({
           </div>
         </section>
 
-        {/* 2x2 Narrative Breakdown */}
+        {/* 2x2 Narrative Breakdown (Uniform Industrial Headers) */}
         <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {[
-            { tag: "01 // PROBLEM", bg: "bg-[#B0441E] text-white", body: project.sections.problem },
-            { tag: "02 // ARCHITECTURE", bg: "bg-[#34D5FF] text-[#09101A]", body: project.sections.architecture },
-            { tag: "03 // VERIFICATION", bg: "bg-[#E6B83A] text-[#16120B]", body: project.sections.verification },
-            { tag: "04 // OUTCOME", bg: "bg-[#3EB489] text-[#09101A]", body: project.sections.outcome },
+            { tag: "01 // PROBLEM", body: project.sections.problem },
+            { tag: "02 // ARCHITECTURE", body: project.sections.architecture },
+            { tag: "03 // VERIFICATION", body: project.sections.verification },
+            { tag: "04 // OUTCOME", body: project.sections.outcome },
           ].map((block) => (
-            <div key={block.tag} className="rpg-frame-shelter flex flex-col overflow-hidden">
-              <div
-                className={`border-b-[3px] border-[#09101A] px-4 py-2 text-xs font-bold uppercase ${block.bg}`}
-              >
+            <div
+              key={block.tag}
+              className="rw-panel-concrete flex flex-col overflow-hidden"
+            >
+              <div className="rw-header-strip px-4 py-2 font-rpg text-xs font-bold text-[var(--accent-ochre)] uppercase">
                 {block.tag}
               </div>
-              <p className="p-4 text-sm leading-relaxed text-[var(--ink)]">
+              <p className="p-4 text-sm leading-relaxed text-[var(--text-primary)]">
                 {block.body}
               </p>
             </div>
@@ -279,20 +275,24 @@ export default async function ProjectDetailPage({
         </section>
 
         {/* Honest Failure & Tradeoff Log */}
-        <section className="rpg-frame-shelter overflow-hidden">
-          <div className="flex items-center gap-2 border-b-[3px] border-[#09101A] bg-[#C9243C] px-4 py-2.5 text-white">
-            <PixelIcon name="warning" size={16} />
-            <h2 className="text-xs font-bold tracking-wider uppercase">
+        <section className="rw-panel-concrete overflow-hidden">
+          <div className="rw-header-strip flex items-center gap-2 px-4 py-2.5">
+            <PixelIcon
+              name="warning"
+              size={16}
+              className="text-[var(--accent-rust-text)]"
+            />
+            <h2 className="font-rpg text-xs font-bold tracking-wider text-[var(--accent-rust-text)] uppercase">
               HONEST FAILURE &amp; TRADEOFF NOTES
             </h2>
           </div>
-          <ul className="divide-y-2 divide-dashed divide-[var(--border-stone)]/35 p-5">
+          <ul className="divide-y divide-dashed divide-[var(--border-muted)]/60 p-5">
             {project.honestTradeoffs.map((note, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-3 py-3 text-sm leading-relaxed text-[var(--ink)] first:pt-0 last:pb-0"
+                className="flex items-start gap-3 py-3 text-sm leading-relaxed text-[var(--text-primary)] first:pt-0 last:pb-0"
               >
-                <span className="mt-0.5 shrink-0 border-2 border-[#09101A] bg-[#E6B83A] px-1.5 py-0.5 text-[10px] font-bold text-[#16120B]">
+                <span className="rw-slot mt-0.5 shrink-0 px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-ochre)]">
                   0{idx + 1}
                 </span>
                 <span>{note}</span>
@@ -304,28 +304,28 @@ export default async function ProjectDetailPage({
         {/* Optional Sub-Modules */}
         {project.subModules && (
           <section className="space-y-4">
-            <h2 className="font-display text-xs text-[var(--ink)] sm:text-sm">
+            <h2 className="font-rpg text-sm font-bold tracking-wider text-[var(--text-primary)] uppercase">
               INCLUDED REPOS &amp; SYSTEMS
             </h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {project.subModules.map((sub) => (
                 <div
                   key={sub.id}
-                  className="rpg-frame-shelter flex flex-col justify-between p-4"
+                  className="rw-panel-concrete flex flex-col justify-between p-4"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-bold text-[var(--ink)]">
+                      <h3 className="font-rpg text-sm font-bold text-[var(--text-primary)]">
                         {sub.title}
                       </h3>
-                      <span className="rpg-chip border-[#8A6210] bg-[#E6B83A] px-2 py-0.5 text-[10px] font-bold text-[#16120B]">
+                      <span className="rw-slot px-2 py-0.5 text-[10px] font-bold text-[var(--accent-ochre)]">
                         {sub.period}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs font-bold text-[var(--accent-cyan)]">
+                    <p className="mt-1 text-xs font-bold text-[var(--accent-rain)]">
                       {sub.role}
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                       {sub.detail}
                     </p>
                   </div>
@@ -335,7 +335,7 @@ export default async function ProjectDetailPage({
                         href={sub.repoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="rpg-btn rpg-btn-slate px-3 py-2 text-[11px]"
+                        className="rw-btn rw-btn-stone px-3 py-2 text-[11px]"
                       >
                         <PixelIcon name="github" size={14} />
                         <span>OPEN REPO</span>
@@ -355,21 +355,21 @@ export default async function ProjectDetailPage({
         >
           <Link
             href={`/work/${prevProject.slug}`}
-            className="rpg-btn rpg-btn-surface flex flex-col items-start gap-1 p-4 text-left"
+            className="rw-btn rw-btn-stone flex flex-col items-start gap-1 p-4 text-left"
           >
-            <span className="flex items-center gap-1.5 text-[10px] font-bold text-[var(--ink-muted)]">
+            <span className="flex items-center gap-1.5 text-[10px] font-bold opacity-80">
               <PixelIcon name="arrow-left" size={13} />
-              PREV // APP_ID: {prevProject.appId}
+              PREV {"//"} APP_ID: {prevProject.appId}
             </span>
             <span className="text-xs font-bold">{prevProject.title}</span>
           </Link>
 
           <Link
             href={`/work/${nextProject.slug}`}
-            className="rpg-btn rpg-btn-gold flex flex-col items-end gap-1 p-4 text-right"
+            className="rw-btn rw-btn-active flex flex-col items-end gap-1 p-4 text-right"
           >
             <span className="flex items-center gap-1.5 text-[10px] font-bold">
-              NEXT // APP_ID: {nextProject.appId}
+              NEXT {"//"} APP_ID: {nextProject.appId}
               <PixelIcon name="arrow-right" size={13} />
             </span>
             <span className="text-xs font-bold">{nextProject.title}</span>

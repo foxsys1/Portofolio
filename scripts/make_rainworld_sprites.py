@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate Rain World x Metroidvania animated horizontal pixel sprite sheets.
+"""PURE RAIN WORLD OVERHAUL — Stage 2 Animated Character Sprite Sheets.
+
+Strict zero-rainbow Rain World palette (bone-white, dark concrete/steel,
+oxidized rust, overcast moss, misty rain-blue, aged Karma ochre).
 
 Outputs to public/assets/sprites/:
   - slug-byte-sheet.png       (768x96 RGBA = 8 frames x 96x96, upscaled 2x from 48x48)
@@ -9,6 +12,7 @@ Outputs to public/assets/sprites/:
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -23,45 +27,46 @@ def hex_rgba(h: str, a: int = 255) -> tuple[int, int, int, int]:
 
 
 T = (0, 0, 0, 0)
-INK = hex_rgba("#050910")
-VOID = hex_rgba("#09101A")
-CONCRETE = hex_rgba("#17242B")
-SLATE = hex_rgba("#1D2D35")
-STEEL_SH = hex_rgba("#2D3B42")
-STEEL = hex_rgba("#4D5E66")
-STEEL_HI = hex_rgba("#6B808A")
-BRONZE_SH = hex_rgba("#3A2D24")
-BRONZE = hex_rgba("#5C493C")
-BRONZE_HI = hex_rgba("#876D59")
+INK = hex_rgba("#0A0B0D")        # Shelter void / deep charcoal outline & Slugcat eyes
+VOID = hex_rgba("#0A0B0D")
+CONCRETE = hex_rgba("#14161A")
+SLATE = hex_rgba("#1B1E24")
+STEEL_SH = hex_rgba("#262A32")
+STEEL = hex_rgba("#373C46")
+STEEL_HI = hex_rgba("#6E6A78")
+RW_MUTED = hex_rgba("#4B4653")
 
-BONE_HI = hex_rgba("#EEF4F6")
-BONE = hex_rgba("#C8D6DA")
-BONE_SH = hex_rgba("#9AB0B8")
+BRONZE_SH = hex_rgba("#544225")
+BRONZE = hex_rgba("#7D6439")
+BRONZE_HI = hex_rgba("#B8965A")
 
-CYAN_DEEP = hex_rgba("#08496B")
-CYAN_SH = hex_rgba("#0E7AA8")
-CYAN = hex_rgba("#34D5FF")
-CYAN_HI = hex_rgba("#9CEEFF")
+BONE_HI = hex_rgba("#EAE6DF")    # Stark Slugcat bone-white
+BONE = hex_rgba("#EAE6DF")
+BONE_SH = hex_rgba("#A9A4B2")    # Exact Rain World light grey shadow
+BONE_DP = hex_rgba("#6E6A78")
 
-GOLD_DEEP = hex_rgba("#734A08")
-GOLD_SH = hex_rgba("#B97A12")
-GOLD = hex_rgba("#E6B83A")
-GOLD_HI = hex_rgba("#FFE28A")
+# Muted Rain Steel-Blue (Overseer / Lumafly mist)
+RAIN_SH = hex_rgba("#485C6B")
+RAIN = hex_rgba("#6A8496")
+RAIN_HI = hex_rgba("#87A0B0")
 
-EMERALD_SH = hex_rgba("#227A54")
-EMERALD = hex_rgba("#3EB489")
-EMERALD_HI = hex_rgba("#83E3BD")
+# Aged Karma Ochre
+OCHRE_DEEP = hex_rgba("#544225")
+OCHRE_SH = hex_rgba("#7D6439")
+OCHRE = hex_rgba("#B8965A")
+OCHRE_HI = hex_rgba("#D1B179")
 
-MOSS = hex_rgba("#B3BF26")
-RUST_SH = hex_rgba("#8F3B1B")
-RUST = hex_rgba("#D16236")
-RUST_HI = hex_rgba("#F0926B")
+# Overcast Moss
+MOSS_SH = hex_rgba("#4B5E51")
+MOSS = hex_rgba("#6F8776")
+MOSS_HI = hex_rgba("#8CA392")
 
-CRIMSON_SH = hex_rgba("#991A2D")
-CRIMSON = hex_rgba("#E6324B")
-CRIMSON_HI = hex_rgba("#FF7D90")
+# Oxidized Rust-Terracotta (Scarf & Bowtie)
+RUST_SH = hex_rgba("#733E32")
+RUST = hex_rgba("#A65D4B")
+RUST_HI = hex_rgba("#BF725F")
 
-SHADOW_ALPHA = (5, 9, 16, 105)
+SHADOW_ALPHA = (10, 11, 13, 105)
 
 
 def pset(img: Image.Image, x: int, y: int, col: tuple[int, int, int, int]) -> None:
@@ -88,19 +93,26 @@ def draw_shadow_oval(frame: Image.Image, cx: int, cy: int, rx: int) -> None:
 
 
 def draw_mini_pearl(frame: Image.Image, px: int, py: int, halo: bool = True) -> None:
+    """Tiny pale-ochre floating Rain World pearl with soft translucent halo."""
     if halo:
-        pset(frame, px - 2, py, (52, 213, 255, 110))
-        pset(frame, px + 2, py, (52, 213, 255, 110))
-        pset(frame, px, py - 2, (230, 184, 58, 125))
-        pset(frame, px, py + 2, (52, 213, 255, 110))
+        pset(frame, px - 2, py, (184, 150, 90, 95))
+        pset(frame, px + 2, py, (184, 150, 90, 95))
+        pset(frame, px, py - 2, (209, 177, 121, 110))
+        pset(frame, px, py + 2, (184, 150, 90, 95))
     d = ImageDraw.Draw(frame)
-    d.rectangle((px - 1, py - 1, px + 1, py + 1), fill=CYAN)
+    d.rectangle((px - 1, py - 1, px + 1, py + 1), fill=OCHRE)
     pset(frame, px, py, BONE_HI)
-    pset(frame, px - 1, py - 1, CYAN_HI)
-    pset(frame, px + 1, py + 1, CYAN_SH)
+    pset(frame, px - 1, py - 1, OCHRE_HI)
+    pset(frame, px + 1, py + 1, OCHRE_SH)
 
 
-def draw_sparkle(frame: Image.Image, cx: int, cy: int, col: tuple[int, int, int, int], core: tuple[int, int, int, int] = BONE_HI) -> None:
+def draw_sparkle(
+    frame: Image.Image,
+    cx: int,
+    cy: int,
+    col: tuple[int, int, int, int],
+    core: tuple[int, int, int, int] = BONE_HI,
+) -> None:
     pset(frame, cx, cy, core)
     pset(frame, cx - 1, cy, col)
     pset(frame, cx + 1, cy, col)
@@ -116,7 +128,6 @@ def _draw_slug_body_frame(idx: int) -> Image.Image:
     f = Image.new("RGBA", (48, 48), T)
     d = ImageDraw.Draw(f)
 
-    # Frame parameters
     if idx == 0:  # Idle stand
         bx, by = 24, 28
         hx, hy = 25, 16
@@ -197,7 +208,7 @@ def _draw_slug_body_frame(idx: int) -> Image.Image:
         scarf_pts = [(19, 25), (15, 26), (12, 28)]
         legs = [(21, 39, 26, 43), (26, 39, 31, 43)]
         arm_l = (19, 29, 17, 34)
-        arm_r = (29, 26, 34, 18)  # Raised waving paw!
+        arm_r = (29, 26, 34, 18)
         pearl_pos = (13, 19)
         ears = [(20, 13, 17, 7), (26, 13, 25, 7)]
         sh_rx = 11
@@ -214,7 +225,6 @@ def _draw_slug_body_frame(idx: int) -> Image.Image:
         ears = [(21, 20, 15, 21), (26, 19, 20, 19)]
         sh_rx = 11
 
-    # Helper to draw a chunky tapered pixel tail
     def draw_tail(pts: list[tuple[int, int]]) -> None:
         n = len(pts)
         for i in range(n - 1):
@@ -226,42 +236,41 @@ def _draw_slug_body_frame(idx: int) -> Image.Image:
                 t = s / steps
                 tx = int(round(x0 + (x1 - x0) * t))
                 ty = int(round(y0 + (y1 - y0) * t))
-                d.ellipse((tx - r, ty - r, tx + r, ty + r), fill=BONE)
-                if r >= 2:
+                # Clamp tail bottom strictly to y<=42 so outline locks at y=43
+                d.ellipse((tx - r, ty - r, tx + r, min(42, ty + r)), fill=BONE)
+                if r >= 2 and ty + r <= 42:
                     pset(f, tx, ty + r, BONE_SH)
                     pset(f, tx - r + 1, ty - r + 1, BONE_HI)
-                else:
-                    pset(f, tx, ty - 1, BONE_HI)
 
-    # 1. Tail behind body (except huddle wrap drawn in front later)
     if idx != 7:
         draw_tail(tail_pts)
 
-    # 2. Legs
+    # 2. Legs — draw strictly so every foot pad touches the SAME locked baseline y=42 (outline -> y=43 -> 2x y_max=87)
     for lx0, ly0, lx1, ly1 in legs:
         fy = min(42, ly1)
-        d.line((lx0, ly0, lx1, fy), fill=BONE, width=4)
-        d.line((lx0 + 1, ly0 + 1, lx1 + 1, fy), fill=BONE_SH, width=1)
-        # Grounded foot pad clamped to y=42 (so 1px outline ends strictly at y=43 -> y=87..91)
-        d.rectangle((lx1 - 1, fy - 1, lx1 + 3, fy), fill=BONE)
-        pset(f, lx1 + 2, fy, BONE_SH)
+        # Keep angled thick lines from bleeding below fy-1
+        d.line((lx0, ly0, lx1, fy - 1), fill=BONE, width=3)
+        d.line((lx0 + 1, ly0 + 1, lx1 + 1, fy - 1), fill=BONE_SH, width=1)
+        if ly1 >= 42:
+            d.rectangle((lx1 - 1, fy - 1, lx1 + 3, fy), fill=BONE)
+            pset(f, lx1 + 2, fy, BONE_SH)
+        else:
+            d.rectangle((lx1 - 1, fy - 1, lx1 + 2, fy), fill=BONE)
+            pset(f, lx1 + 1, fy, BONE_SH)
 
-    # 3. Torso (pear-shaped Slugcat body)
+    # 3. Pear-shaped stark bone-white Slugcat torso (clamped <= y=42)
     if idx == 7:
-        d.ellipse((bx - 9, by - 5, bx + 9, by + 9), fill=BONE)
-        d.arc((bx - 8, by - 4, bx + 8, by + 8), start=180, end=330, fill=BONE_HI)
-        d.ellipse((bx - 5, by + 2, bx + 8, by + 8), fill=BONE_SH)
-        d.ellipse((bx - 7, by + 1, bx + 6, by + 7), fill=BONE)
+        d.ellipse((bx - 9, by - 5, bx + 9, min(42, by + 9)), fill=BONE)
+        d.ellipse((bx - 5, by + 2, bx + 8, min(42, by + 8)), fill=BONE_SH)
+        d.ellipse((bx - 7, by + 1, bx + 6, min(42, by + 7)), fill=BONE)
     elif idx == 6:
-        d.ellipse((bx - 7, by - 7, bx + 7, by + 10), fill=BONE)
-        d.ellipse((bx - 5, by - 5, bx + 2, by + 6), fill=BONE_HI)
-        d.arc((bx - 6, by - 6, bx + 7, by + 10), start=300, end=90, fill=BONE_SH)
+        d.ellipse((bx - 7, by - 7, bx + 7, min(42, by + 10)), fill=BONE)
+        d.arc((bx - 6, by - 6, bx + 7, min(42, by + 10)), start=300, end=90, fill=BONE_SH)
     else:
-        d.ellipse((bx - 6, by - 6, bx + 6, by + 11), fill=BONE)
-        d.ellipse((bx - 4, by - 4, bx + 2, by + 7), fill=BONE_HI)
-        d.arc((bx - 5, by - 5, bx + 6, by + 10), start=295, end=95, fill=BONE_SH)
+        d.ellipse((bx - 6, by - 6, bx + 6, min(42, by + 11)), fill=BONE)
+        d.arc((bx - 5, by - 5, bx + 6, min(42, by + 10)), start=295, end=95, fill=BONE_SH)
 
-    # 4. Left & right paws/arms
+    # Paws / arms
     ax0, ay0, ax1, ay1 = arm_l
     d.line((ax0, ay0, ax1, ay1), fill=BONE, width=3)
     d.ellipse((ax1 - 1, ay1 - 1, ax1 + 1, ay1 + 1), fill=BONE_HI)
@@ -270,43 +279,38 @@ def _draw_slug_body_frame(idx: int) -> Image.Image:
     d.line((rx0, ry0, rx1, ry1), fill=BONE, width=3)
     d.ellipse((rx1 - 1, ry1 - 1, rx1 + 1, ry1 + 1), fill=BONE_HI)
 
-    # 5. Swept-back Slugcat ears (drawn behind head top)
+    # Swept-back Slugcat ears
     for ex0, ey0, ex1, ey1 in ears:
         d.line((ex0, ey0, ex1, ey1), fill=BONE, width=3)
         pset(f, ex1, ey1, BONE_HI)
         pset(f, ex0, ey0 + 1, BONE_SH)
 
-    # 6. Head (roundedSlugcat dome)
+    # Head dome
     d.ellipse((hx - 7, hy - 6, hx + 7, hy + 6), fill=BONE)
-    d.ellipse((hx - 5, hy - 5, hx + 3, hy + 1), fill=BONE_HI)
     d.arc((hx - 6, hy - 5, hx + 7, hy + 6), start=320, end=80, fill=BONE_SH)
 
-    # 7. Glowing #34D5FF cyan eyes
+    # Deep charcoal expressive Slugcat eyes (#0A0B0D — ZERO neon cyan!)
     if eye_mode == "open":
         for ex in (hx - 2, hx + 4):
-            d.rectangle((ex - 1, hy - 2, ex, hy + 1), fill=CYAN)
-            pset(f, ex - 1, hy - 2, BONE_HI)
-            pset(f, ex, hy + 1, CYAN_SH)
+            d.rectangle((ex - 1, hy - 2, ex, hy + 1), fill=INK)
+            pset(f, ex - 1, hy - 2, STEEL_HI)
     elif eye_mode == "blink":
         for ex in (hx - 2, hx + 4):
-            d.line((ex - 1, hy, ex + 1, hy), fill=CYAN_SH)
-            pset(f, ex, hy, CYAN)
+            d.line((ex - 1, hy, ex + 1, hy), fill=INK)
     elif eye_mode == "happy":
-        # ^ ^ smiling cyan eyes
         for ex in (hx - 2, hx + 4):
-            pset(f, ex - 1, hy, CYAN)
-            pset(f, ex, hy - 1, CYAN_HI)
-            pset(f, ex + 1, hy, CYAN)
+            pset(f, ex - 1, hy, INK)
+            pset(f, ex, hy - 1, INK)
+            pset(f, ex + 1, hy, INK)
     elif eye_mode == "peek":
-        # Big glowing eyes peeking out of huddle
         for ex in (hx - 1, hx + 4):
-            d.rectangle((ex - 1, hy - 1, ex, hy + 1), fill=CYAN)
-            pset(f, ex - 1, hy - 1, BONE_HI)
+            d.rectangle((ex - 1, hy - 1, ex, hy + 1), fill=INK)
+            pset(f, ex - 1, hy - 1, STEEL_HI)
 
-    # Tiny soft nose pixel
+    # Soft nose shadow pixel
     pset(f, hx + 2, hy + 2, BONE_SH)
 
-    # 8. #D16236 rust-orange scarf & trailing fluttering tail
+    # Weathered oxidized rust-terracotta scarf (#A65D4B)
     sc_y = hy + 6
     d.rectangle((hx - 6, sc_y - 1, hx + 5, sc_y + 1), fill=RUST)
     d.line((hx - 5, sc_y - 1, hx + 4, sc_y - 1), fill=RUST_HI)
@@ -316,31 +320,30 @@ def _draw_slug_body_frame(idx: int) -> Image.Image:
         pset(f, scarf_pts[i][0], scarf_pts[i][1] - 1, RUST_HI)
     pset(f, scarf_pts[-1][0], scarf_pts[-1][1], RUST_SH)
 
-    # 9. Huddle wrap tail drawn in front of belly for frame 7
     if idx == 7:
         draw_tail(tail_pts)
 
-    # Apply crisp 1px #050910 outline around solid character sprite first
+    # Hard clamp: clear any stray solid pixel below y=42 before applying 1px outline at y=43
+    for cy in range(43, 48):
+        for cx in range(48):
+            pset(f, cx, cy, T)
     outline_alpha(f, INK)
 
-    # Floating glowing mini-pearl + celebratory sparkle (drawn AFTER outline so it stays luminous)
+    # Tiny pale-ochre floating pearl (post-outline for quiet luminescence)
     draw_mini_pearl(f, pearl_pos[0], pearl_pos[1], halo=True)
     if idx == 6:
-        draw_sparkle(f, 38, 13, GOLD, core=GOLD_HI)
-        pset(f, 41, 18, CYAN_HI)
+        draw_sparkle(f, 38, 13, OCHRE, core=BONE_HI)
+        pset(f, 41, 18, OCHRE_HI)
 
-    # Soft translucent ground shadow at baseline y=44
     sh = Image.new("RGBA", (48, 48), T)
     draw_shadow_oval(sh, 24, 44, sh_rx)
-    # Composite shadow UNDER sprite
     return Image.alpha_composite(sh, f)
 
 
 def make_slug_byte_sheet() -> Path:
     sheet = Image.new("RGBA", (48 * 8, 48), T)
     for i in range(8):
-        frame = _draw_slug_body_frame(i)
-        sheet.paste(frame, (i * 48, 0))
+        sheet.paste(_draw_slug_body_frame(i), (i * 48, 0))
     up = sheet.resize((sheet.width * 2, sheet.height * 2), Image.Resampling.NEAREST)
     out = OUT_DIR / "slug-byte-sheet.png"
     up.save(out, format="PNG", optimize=True)
@@ -356,12 +359,10 @@ def _draw_lantern_mote_frame(idx: int) -> Image.Image:
 
     bob = (0, -2, 0, 2)[idx]
     cx, cy = 16, 16 + bob
-
-    # Fluttering pixel wings (4 smooth wing angles)
     wing_dy = (-4, -1, 3, 0)[idx]
     wing_spread = (9, 11, 9, 10)[idx]
 
-    # Left & right translucent-cyan moth/lumafly wings
+    # Pale bone-white & misty rain-blue Lumafly/Overseer wings
     for side in (-1, 1):
         pts_hi = [
             (cx + side * 4, cy - 1),
@@ -369,43 +370,36 @@ def _draw_lantern_mote_frame(idx: int) -> Image.Image:
             (cx + side * (wing_spread + 1), cy + wing_dy + 1),
             (cx + side * 5, cy + 2),
         ]
-        d.polygon(pts_hi, fill=CYAN_HI)
-        # Inner wing vein shading
-        d.line((cx + side * 5, cy, cx + side * (wing_spread - 1), cy + wing_dy - 1), fill=CYAN)
-        d.line((cx + side * 5, cy + 1, cx + side * (wing_spread - 2), cy + wing_dy + 1), fill=CYAN_SH)
-        # Lower tiny winglet
+        d.polygon(pts_hi, fill=RAIN_HI)
+        d.line((cx + side * 5, cy, cx + side * (wing_spread - 1), cy + wing_dy - 1), fill=BONE_SH)
+        d.line((cx + side * 5, cy + 1, cx + side * (wing_spread - 2), cy + wing_dy + 1), fill=RAIN_SH)
         pts_lo = [
             (cx + side * 4, cy + 2),
             (cx + side * (wing_spread - 3), cy + 5 + wing_dy // 2),
             (cx + side * 4, cy + 5),
         ]
-        d.polygon(pts_lo, fill=CYAN)
+        d.polygon(pts_lo, fill=RAIN)
 
-    # Overseer glowing cyan spirit orb core
-    d.ellipse((cx - 5, cy - 5, cx + 5, cy + 5), fill=CYAN)
-    d.ellipse((cx - 4, cy - 4, cx + 4, cy + 4), fill=CYAN_HI)
+    # Pale bone-white & misty rain-blue lantern core
+    d.ellipse((cx - 5, cy - 5, cx + 5, cy + 5), fill=RAIN)
+    d.ellipse((cx - 4, cy - 4, cx + 4, cy + 4), fill=BONE_SH)
     d.ellipse((cx - 2, cy - 2, cx + 2, cy + 2), fill=BONE_HI)
-    # Dark Overseer eye ring motif
-    pset(f, cx - 2, cy, VOID)
-    pset(f, cx + 2, cy, VOID)
-    pset(f, cx, cy - 1, CYAN_HI)
+    pset(f, cx - 2, cy, INK)
+    pset(f, cx + 2, cy, INK)
+    pset(f, cx, cy - 1, RAIN_HI)
 
-    # Crisp 1px #050910 outline around wings & core
     outline_alpha(f, INK)
 
-    # Soft bioluminescent cyan halo + rotating golden Karma halo pips (post-outline!)
+    # Delicate misty rain-blue ring + orbiting aged-ochre Karma halo pips
     halo = Image.new("RGBA", (32, 32), T)
     hd = ImageDraw.Draw(halo)
-    hd.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), outline=(52, 213, 255, 85), width=1)
-    # 4 orbiting Karma gold pips advancing 22.5 deg each frame
-    import math
+    hd.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), outline=(106, 132, 150, 85), width=1)
     for k in range(4):
         ang = (idx * 0.25 + k) * (math.tau / 4.0) + 0.3
         gx = int(round(cx + math.cos(ang) * 9.0))
         gy = int(round(cy + math.sin(ang) * 7.5))
-        pset(halo, gx, gy, GOLD_HI if k % 2 == 0 else GOLD)
-        pset(halo, gx, gy + 1, (230, 184, 58, 120))
-    # Trailing pixel sparkles
+        pset(halo, gx, gy, OCHRE_HI if k % 2 == 0 else OCHRE)
+        pset(halo, gx, gy + 1, (184, 150, 90, 110))
     sp_coords = (
         [(10, 26), (22, 7)],
         [(12, 27), (20, 6)],
@@ -413,7 +407,7 @@ def _draw_lantern_mote_frame(idx: int) -> Image.Image:
         [(11, 25), (19, 7)],
     )[idx]
     for sx, sy in sp_coords:
-        pset(halo, sx, sy, CYAN_HI)
+        pset(halo, sx, sy, RAIN_HI)
     pset(halo, cx + (idx - 1) * 2, cy + 9, BONE_HI)
 
     return Image.alpha_composite(halo, f)
@@ -438,14 +432,13 @@ def _draw_alfred_sentinel_frame(idx: int) -> Image.Image:
 
     dy = (0, -1, 0, 0)[idx]
 
-    # Brass antenna stem
+    # Brass antenna stem & dim aged-ochre spark bulb
     d.rectangle((15, 3 + dy, 16, 5 + dy), fill=BRONZE)
     pset(f, 15, 3 + dy, BRONZE_HI)
-    # Antenna tip bulb (animates cyan/gold spark across frames)
-    d.rectangle((14, 1 + dy, 17, 2 + dy), fill=GOLD if idx != 2 else CYAN)
+    d.rectangle((14, 1 + dy, 17, 2 + dy), fill=OCHRE if idx != 2 else OCHRE_HI)
     pset(f, 15, 1 + dy, BONE_HI)
 
-    # Little oxidized bronze/rust side dials
+    # Oxidized rust / aged brass side dials
     d.rectangle((4, 11 + dy, 5, 14 + dy), fill=RUST)
     pset(f, 4, 11 + dy, RUST_HI)
     pset(f, 4, 14 + dy, RUST_SH)
@@ -453,11 +446,10 @@ def _draw_alfred_sentinel_frame(idx: int) -> Image.Image:
     pset(f, 27, 11 + dy, BRONZE_HI)
     pset(f, 27, 14 + dy, BRONZE_SH)
 
-    # Weathered Rain World / Soul Knight dungeon-stone CRT chassis
+    # Weathered dark-steel CRT chassis
     d.rectangle((6, 6 + dy, 25, 20 + dy), fill=STEEL)
     for cx, cy in ((6, 6 + dy), (25, 6 + dy), (6, 20 + dy), (25, 20 + dy)):
         pset(f, cx, cy, T)
-    # Top/left rain highlight & bottom/right shadow bevel
     d.line((7, 6 + dy, 24, 6 + dy), fill=STEEL_HI)
     d.line((6, 7 + dy, 6, 19 + dy), fill=STEEL_HI)
     d.rectangle((7, 18 + dy, 24, 19 + dy), fill=STEEL_SH)
@@ -465,17 +457,16 @@ def _draw_alfred_sentinel_frame(idx: int) -> Image.Image:
     d.line((7, 20 + dy, 24, 20 + dy), fill=CONCRETE)
     d.line((25, 7 + dy, 25, 19 + dy), fill=CONCRETE)
 
-    # Bronze corner rivets on chassis
+    # Brass rivets & overcast moss speck
     for rx, ry in ((7, 7 + dy), (24, 7 + dy), (7, 19 + dy), (24, 19 + dy)):
         pset(f, rx, ry, BRONZE_HI if rx < 12 else BRONZE)
-    # Moss speck on upper-left casing
     pset(f, 9, 6 + dy, MOSS)
-    pset(f, 10, 6 + dy, EMERALD_SH)
+    pset(f, 10, 6 + dy, MOSS_SH)
     pset(f, 9, 7 + dy, MOSS)
 
-    # Power LEDs on lower bezel
-    pset(f, 22, 18 + dy, EMERALD_HI if idx == 3 else EMERALD)
-    pset(f, 20, 18 + dy, CRIMSON if idx != 1 else GOLD)
+    # Muted power LEDs
+    pset(f, 22, 18 + dy, MOSS_HI if idx == 3 else MOSS)
+    pset(f, 20, 18 + dy, RUST if idx != 1 else OCHRE)
 
     # Recessed dark visor screen
     d.rectangle((8, 8 + dy, 23, 16 + dy), fill=VOID)
@@ -484,28 +475,24 @@ def _draw_alfred_sentinel_frame(idx: int) -> Image.Image:
     d.line((9, 8 + dy, 13, 8 + dy), fill=STEEL_SH)
     d.rectangle((8, 8 + dy, 23, 16 + dy), outline=INK)
 
-    # Animated glowing #34D5FF cyan visor eyes
+    # Soft pale-bone smiling screen eyes & mouth (ZERO neon cyan!)
     if idx == 2:
-        # Friendly horizontal blink
-        d.line((11, 11 + dy, 13, 11 + dy), fill=CYAN)
-        d.line((18, 11 + dy, 20, 11 + dy), fill=CYAN)
-        pset(f, 12, 11 + dy, CYAN_HI)
-        pset(f, 19, 11 + dy, CYAN_HI)
+        d.line((11, 11 + dy, 13, 11 + dy), fill=BONE_SH)
+        d.line((18, 11 + dy, 20, 11 + dy), fill=BONE_SH)
+        pset(f, 12, 11 + dy, BONE_HI)
+        pset(f, 19, 11 + dy, BONE_HI)
     else:
-        eye_col = CYAN_HI if idx == 3 else CYAN
+        eye_col = BONE_HI if idx == 3 else BONE
         d.rectangle((11, 10 + dy, 13, 12 + dy), fill=eye_col)
-        pset(f, 11, 10 + dy, BONE_HI)
-        pset(f, 13, 12 + dy, CYAN_SH)
+        pset(f, 13, 12 + dy, BONE_SH)
         d.rectangle((18, 10 + dy, 20, 12 + dy), fill=eye_col)
-        pset(f, 18, 10 + dy, BONE_HI)
-        pset(f, 20, 12 + dy, CYAN_SH)
+        pset(f, 20, 12 + dy, BONE_SH)
 
-    # Smiling pixel visor mouth
-    d.line((13, 14 + dy, 18, 14 + dy), fill=CYAN)
-    pset(f, 12, 13 + dy, CYAN_HI)
-    pset(f, 19, 13 + dy, CYAN_HI)
+    d.line((13, 14 + dy, 18, 14 + dy), fill=BONE)
+    pset(f, 12, 13 + dy, BONE_SH)
+    pset(f, 19, 13 + dy, BONE_SH)
 
-    # Neck & iron tuxedo shoulders
+    # Neck & dark-steel tuxedo shoulders
     d.rectangle((13, 21 + dy, 18, 22 + dy), fill=STEEL_SH)
     d.rectangle((8, 23 + dy, 23, 29 + dy), fill=SLATE)
     d.rectangle((7, 24 + dy, 24, 29 + dy), fill=SLATE)
@@ -519,45 +506,43 @@ def _draw_alfred_sentinel_frame(idx: int) -> Image.Image:
     d.line((11, 23 + dy, 14, 28 + dy), fill=STEEL_HI)
     d.line((20, 23 + dy, 17, 28 + dy), fill=STEEL_SH)
 
-    # Gold Karma button
-    pset(f, 15, 27 + dy, GOLD_HI)
-    pset(f, 16, 27 + dy, GOLD)
-    pset(f, 15, 28 + dy, GOLD_SH)
-    pset(f, 16, 28 + dy, GOLD_DEEP)
-    # Emerald chest LED pulse (flares on frame 3!)
-    d.line((9, 26 + dy, 10, 26 + dy), fill=EMERALD_HI if idx == 3 else EMERALD)
+    # Aged ochre Karma button & moss chest LED
+    pset(f, 15, 27 + dy, OCHRE_HI)
+    pset(f, 16, 27 + dy, OCHRE)
+    pset(f, 15, 28 + dy, OCHRE_SH)
+    pset(f, 16, 28 + dy, OCHRE_DEEP)
+    d.line((9, 26 + dy, 10, 26 + dy), fill=MOSS_HI if idx == 3 else MOSS)
     if idx == 3:
-        pset(f, 9, 25 + dy, (131, 227, 189, 255))
+        pset(f, 9, 25 + dy, MOSS_HI)
 
-    # Wormgrass crimson butler bowtie
-    d.rectangle((11, 21 + dy, 14, 23 + dy), fill=CRIMSON)
-    pset(f, 11, 21 + dy, CRIMSON_HI)
-    pset(f, 12, 21 + dy, CRIMSON_HI)
-    pset(f, 11, 23 + dy, CRIMSON_SH)
-    d.rectangle((17, 21 + dy, 20, 23 + dy), fill=CRIMSON)
-    pset(f, 18, 21 + dy, CRIMSON_HI)
-    pset(f, 19, 21 + dy, CRIMSON_HI)
-    pset(f, 20, 23 + dy, CRIMSON_SH)
-    d.rectangle((15, 21 + dy, 16, 23 + dy), fill=CRIMSON_SH)
-    pset(f, 15, 21 + dy, CRIMSON)
+    # Oxidized rust butler bowtie
+    d.rectangle((11, 21 + dy, 14, 23 + dy), fill=RUST)
+    pset(f, 11, 21 + dy, RUST_HI)
+    pset(f, 12, 21 + dy, RUST_HI)
+    pset(f, 11, 23 + dy, RUST_SH)
+    d.rectangle((17, 21 + dy, 20, 23 + dy), fill=RUST)
+    pset(f, 18, 21 + dy, RUST_HI)
+    pset(f, 19, 21 + dy, RUST_HI)
+    pset(f, 20, 23 + dy, RUST_SH)
+    d.rectangle((15, 21 + dy, 16, 23 + dy), fill=RUST_SH)
+    pset(f, 15, 21 + dy, RUST)
     pset(f, 14, 22 + dy, INK)
     pset(f, 17, 22 + dy, INK)
 
-    # Thick 1px #050910 outline
     outline_alpha(f, INK)
 
-    # Floating animated antenna sparks (post-outline for crisp glow)
+    # Dim aged-ochre animated antenna sparks
     if idx == 0:
-        pset(f, 19, 1, GOLD)
+        pset(f, 19, 1, OCHRE)
     elif idx == 1:
-        draw_sparkle(f, 20, 2, CYAN, core=BONE_HI)
-        pset(f, 11, 1, GOLD_HI)
+        draw_sparkle(f, 20, 2, OCHRE, core=BONE_HI)
+        pset(f, 11, 1, OCHRE_SH)
     elif idx == 2:
-        pset(f, 12, 2, CYAN_HI)
-        pset(f, 19, 3, GOLD_HI)
+        pset(f, 12, 2, OCHRE_SH)
+        pset(f, 19, 3, OCHRE_HI)
     elif idx == 3:
-        draw_sparkle(f, 12, 1, GOLD, core=GOLD_HI)
-        pset(f, 19, 2, CYAN_HI)
+        draw_sparkle(f, 12, 1, OCHRE, core=OCHRE_HI)
+        pset(f, 19, 2, BONE_SH)
 
     return f
 

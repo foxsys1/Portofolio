@@ -7,124 +7,112 @@ vars: {
 }
 
 style: {
-  fill: "#09101A"
+  fill: "#0A0B0D"
 }
 
 classes: {
-  yellow: {
+  ochre: {
     style: {
-      fill: "#E6B83A"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#B8965A"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#0A0B0D"
+      shadow: false
     }
   }
-  blue: {
+  rain: {
     style: {
-      fill: "#34D5FF"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#6A8496"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#0A0B0D"
+      shadow: false
     }
   }
-  mint: {
+  moss: {
     style: {
-      fill: "#3EB489"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#6F8776"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#0A0B0D"
+      shadow: false
     }
   }
-  coral: {
+  rust: {
     style: {
-      fill: "#A63D24"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#A65D4B"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#EEF4F6"
-      shadow: true
-    }
-  }
-  pink: {
-    style: {
-      fill: "#C86DF2"
-      stroke: "#0B101A"
-      stroke-width: 3
-      border-radius: 0
-      font: mono
-      bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#EAE6DF"
+      shadow: false
     }
   }
   paper: {
     style: {
-      fill: "#1D2D35"
-      stroke: "#34D5FF"
-      stroke-width: 3
+      fill: "#1B1E24"
+      stroke: "#A9A4B2"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#EEF4F6"
-      shadow: true
+      font-color: "#EAE6DF"
+      shadow: false
     }
   }
   group: {
     style: {
-      fill: "#0F1820"
-      stroke: "#34D5FF"
-      stroke-width: 3
+      fill: "#14161A"
+      stroke: "#A9A4B2"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#EEF4F6"
-      shadow: true
+      font-color: "#EAE6DF"
+      shadow: false
     }
   }
   edge: {
     style: {
-      stroke: "#34D5FF"
-      stroke-width: 3
+      stroke: "#A9A4B2"
+      stroke-width: 2
       font: mono
       bold: true
-      font-color: "#E6B83A"
+      font-color: "#B8965A"
     }
   }
 }
 
 pgn: "20 GB Lichess PGN\nApr 2017 Stream" {
   shape: cylinder
-  class: yellow
+  class: ochre
 }
-etl: "python-chess Streaming ETL\nMove-20 Geometry · King Safety" {class: blue}
+etl: "python-chess Streaming ETL\nMove-20 Geometry · King Safety" {class: rain}
 
 split: "CHRONOLOGICAL SPLIT · ZERO LEAKAGE" {
   class: group
   train: "Train Window\n38,148 Earlier Games" {class: paper}
-  holdout: "Locked Timestamp Test\n3,799 Final Games" {class: pink}
+  holdout: "Locked Timestamp Test\n3,799 Final Games" {class: ochre}
 }
 
 bench: "HOLD-OUT EVALUATION BENCHMARK" {
   class: group
-  catboost: "CatBoost (Engineered)\n0.7491 Acc (+11.54%)" {class: mint}
+  catboost: "CatBoost (Engineered)\n0.7491 Acc (+11.54%)" {class: moss}
   ensemble: "Ensemble Variant\n0.7486 Acc" {class: paper}
-  logistic: "Logistic Curve (38k)\n0.6676 Acc" {class: blue}
-  elo: "Elo Rating Rule (0-ML)\n0.6337 Floor" {class: coral}
-  majority: "Majority White (0-ML)\n0.5135 Floor" {class: coral}
+  logistic: "Logistic Curve (38k)\n0.6676 Acc" {class: rain}
+  elo: "Elo Rating Rule (0-ML)\n0.6337 Floor" {class: rust}
+  majority: "Majority White (0-ML)\n0.5135 Floor" {class: rust}
 }
 
 pgn -> etl: "stream chunks" {class: edge}

@@ -9,37 +9,19 @@ import { LanternMoteBadge } from "@/components/WanderingRpgCompanion";
 interface NavItem {
   href: string;
   label: string;
-  btnClass: string;
   matchPrefix?: string[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  {
-    href: "/",
-    label: "PROFILE",
-    btnClass: "rpg-btn-cyan",
-  },
+  { href: "/", label: "PROFILE" },
   {
     href: "/projects",
     label: "PROJECTS",
-    btnClass: "rpg-btn-gold",
     matchPrefix: ["/projects", "/work"],
   },
-  {
-    href: "/lab",
-    label: "LAB",
-    btnClass: "rpg-btn-emerald",
-  },
-  {
-    href: "/journey",
-    label: "JOURNEY",
-    btnClass: "rpg-btn-violet",
-  },
-  {
-    href: "/contact",
-    label: "CONTACT",
-    btnClass: "rpg-btn-surface",
-  },
+  { href: "/lab", label: "LAB" },
+  { href: "/journey", label: "JOURNEY" },
+  { href: "/contact", label: "CONTACT" },
 ];
 
 export default function TopNav() {
@@ -54,8 +36,8 @@ export default function TopNav() {
 
   return (
     <header className="mx-auto w-full max-w-6xl px-4 pt-3.5 sm:px-6">
-      <div className="rpg-frame-shelter flex flex-col gap-3 px-3 py-2.5 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
-        {/* Left / Center Beveled RPG Navigation Tabs */}
+      <div className="rw-panel-concrete flex flex-col gap-3 px-3 py-2.5 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
+        {/* Uniform Weathered Stone Navigation Tabs (Active = Ochre + Double-Ring) */}
         <nav
           aria-label="Primary navigation"
           className="flex flex-wrap items-center gap-2 sm:gap-2.5"
@@ -68,15 +50,13 @@ export default function TopNav() {
                 href={item.href}
                 onClick={() => sfx("nav")}
                 aria-current={active ? "page" : undefined}
-                className={`rpg-btn ${item.btnClass} px-3 py-2 text-[11px] leading-none sm:px-3.5 sm:py-2.5 sm:text-xs ${
-                  active
-                    ? "ring-2 ring-[var(--accent-gold)] ring-offset-2 ring-offset-[var(--surface-sheet)]"
-                    : ""
+                className={`rw-btn px-3 py-1.5 text-[13px] leading-none sm:px-3.5 sm:py-2 sm:text-[14px] ${
+                  active ? "rw-btn-active" : "rw-btn-stone"
                 }`}
               >
                 {active && (
                   <img
-                    src="/assets/pixel-pop/sprite-star.png"
+                    src="/assets/rw-ui/karma-5.png"
                     width={14}
                     height={14}
                     alt=""
@@ -85,22 +65,12 @@ export default function TopNav() {
                   />
                 )}
                 <span>{item.label}</span>
-                {active && (
-                  <img
-                    src="/assets/pixel-pop/sprite-star.png"
-                    width={14}
-                    height={14}
-                    alt=""
-                    aria-hidden="true"
-                    className="pixelated h-3.5 w-3.5 shrink-0"
-                  />
-                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Controls: Lantern-Mote Shelter Tracker + Rain Cycle Toggle + Boss Alert */}
+        {/* Right Controls: Lantern-Mote Tracker + Theme Toggle + Hazard Trigger */}
         <div className="flex flex-wrap items-center justify-end gap-2">
           <LanternMoteBadge />
 
@@ -110,14 +80,14 @@ export default function TopNav() {
             aria-label={
               theme === "dark"
                 ? "Switch to Sky Islands light theme"
-                : "Switch to Shaded Industrial dark theme"
+                : "Switch to Shaded Concrete dark theme"
             }
             title={
               theme === "dark"
                 ? "Cycle: Sky Islands (Light)"
-                : "Cycle: Rain Cycle (Dark)"
+                : "Cycle: Shaded Concrete (Dark)"
             }
-            className="rpg-btn rpg-btn-surface h-10 w-10 shrink-0"
+            className="rw-btn rw-btn-stone h-10 w-10 shrink-0"
           >
             <PixelIcon name={theme === "dark" ? "sun" : "moon"} size={18} />
           </button>
@@ -125,7 +95,7 @@ export default function TopNav() {
           <button
             type="button"
             onClick={openBossModal}
-            className="rpg-btn rpg-btn-crimson h-10 shrink-0 px-3.5 text-[11px] leading-none sm:text-xs"
+            className="rw-btn rw-btn-rust h-10 shrink-0 px-3.5 text-[13px] leading-none"
           >
             <img
               src="/assets/pixel-pop/sprite-skull.png"

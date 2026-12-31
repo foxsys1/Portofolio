@@ -15,17 +15,17 @@ export default function MlBenchmarkBench() {
   return (
     <section
       aria-labelledby="ml-bench-heading"
-      className="rpg-frame-shelter overflow-hidden"
+      className="rw-panel-concrete overflow-hidden"
     >
-      {/* Karma-Gold Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] bg-[#E6B83A] px-4 py-2.5 text-[#16120B]">
+      {/* Uniform Industrial Header */}
+      <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
         <div className="flex items-center gap-2">
           <PixelIcon name="chart" size={16} />
-          <span className="text-xs font-bold tracking-wider uppercase">
-            ML HOLDOUT BENCHMARK BENCH // ZERO-ML FLOORS
+          <span className="font-rpg text-xs font-bold tracking-wider uppercase">
+            ML HOLDOUT BENCHMARK BENCH {"//"} ZERO-ML FLOORS
           </span>
         </div>
-        <span className="border-2 border-[#09101A] bg-[#0F1820] px-2 py-0.5 text-[10px] font-bold text-[#34D5FF]">
+        <span className="rw-slot px-2 py-0.5 text-[10px] font-bold text-[var(--accent-rain)]">
           {exp.validationBadge}
         </span>
       </div>
@@ -35,11 +35,11 @@ export default function MlBenchmarkBench() {
           <div>
             <h2
               id="ml-bench-heading"
-              className="font-display text-sm leading-relaxed text-[var(--ink)] sm:text-base"
+              className="font-display text-2xl leading-none text-[var(--text-primary)] sm:text-3xl"
             >
               {exp.name}
             </h2>
-            <p className="mt-1 text-xs font-bold text-[var(--ink-muted)]">
+            <p className="mt-1 text-xs font-bold text-[var(--text-secondary)]">
               {exp.dataset}
             </p>
           </div>
@@ -56,8 +56,8 @@ export default function MlBenchmarkBench() {
                     sfx("toggle");
                   }}
                   aria-pressed={active}
-                  className={`rpg-btn px-3 py-2 text-[11px] ${
-                    active ? "rpg-btn-cyan" : "rpg-btn-surface"
+                  className={`rw-btn px-3 py-2 text-[11px] ${
+                    active ? "rw-btn-active" : "rw-btn-stone"
                   }`}
                 >
                   {item.shortLabel}
@@ -68,8 +68,8 @@ export default function MlBenchmarkBench() {
         </div>
 
         {/* Summary + Failure Highlight Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-y-2 border-dashed border-[var(--border-stone)]/45 py-3">
-          <p className="max-w-2xl text-xs text-[var(--ink-muted)] sm:text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-dashed border-[var(--border-muted)] py-3">
+          <p className="max-w-2xl text-xs text-[var(--text-secondary)] sm:text-sm">
             {exp.summary}
           </p>
           <button
@@ -79,8 +79,8 @@ export default function MlBenchmarkBench() {
               sfx("click");
             }}
             aria-pressed={highlightFailures}
-            className={`rpg-btn px-3 py-1.5 text-[11px] ${
-              highlightFailures ? "rpg-btn-crimson" : "rpg-btn-gold"
+            className={`rw-btn px-3 py-1.5 text-[11px] ${
+              highlightFailures ? "rw-btn-rust" : "rw-btn-stone"
             }`}
           >
             <PixelIcon name="warning" size={14} />
@@ -90,52 +90,50 @@ export default function MlBenchmarkBench() {
           </button>
         </div>
 
-        {/* Benchmark Bars */}
+        {/* Grooved Kenney Benchmark Bars */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-8">
             {exp.findings.map((row) => {
               const flagFailure = Boolean(row.isFailure && highlightFailures);
               const fillClass = flagFailure
-                ? "bg-[#C9243C]"
+                ? "rw-bar-fill-rust"
                 : row.pct >= 90
-                  ? "bg-[#3EB489]"
-                  : "bg-[#34D5FF]";
+                  ? "rw-bar-fill-moss"
+                  : "rw-bar-fill-rain";
 
               return (
                 <div
                   key={row.label}
-                  className={`rpg-box p-3 ${
-                    flagFailure
-                      ? "border-[#C9243C] bg-[#FCE4E6] text-[#1D1917] dark:bg-[#3A161E] dark:text-[#EEF4F6]"
-                      : "bg-[var(--surface-card)] text-[var(--ink)]"
+                  className={`rw-panel-recessed p-3 ${
+                    flagFailure ? "ring-1 ring-[var(--accent-rust)]" : ""
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                    <span className="flex items-center gap-1.5">
+                    <span
+                      className={`flex items-center gap-1.5 ${
+                        flagFailure
+                          ? "text-[var(--accent-rust-text)]"
+                          : "text-[var(--text-primary)]"
+                      }`}
+                    >
                       <PixelIcon
                         name={row.isFailure ? "warning" : "check"}
                         size={14}
                       />
                       <span>{row.label}</span>
                     </span>
-                    <span className="border-2 border-[#09101A] bg-[#0F1820] px-2 py-0.5 text-[11px] text-[#E6B83A] tabular-nums">
+                    <span className="rw-slot px-2 py-0.5 text-[11px] text-[var(--accent-ochre)] tabular-nums">
                       {row.value}
                     </span>
                   </div>
 
-                  <div className="mt-2 h-4 w-full border-2 border-[#09101A] bg-[#09101A]/85">
+                  <div className="rw-bar-housing mt-2" aria-hidden="true">
                     <div
-                      className={`h-full border-r-2 border-[#09101A] transition-all duration-200 ${fillClass}`}
+                      className={`${fillClass} transition-all duration-200`}
                       style={{ width: `${row.pct}%` }}
                     />
                   </div>
-                  <p
-                    className={`mt-1.5 text-[11px] ${
-                      flagFailure
-                        ? "font-bold text-[#6E101E] dark:text-[#FFD2D8]"
-                        : "text-[var(--ink-muted)]"
-                    }`}
-                  >
+                  <p className="mt-1.5 text-[11px] text-[var(--text-secondary)]">
                     {row.note}
                   </p>
                 </div>
@@ -145,25 +143,29 @@ export default function MlBenchmarkBench() {
 
           <div className="flex flex-col justify-between gap-4 lg:col-span-4">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
-              <div className="rpg-box border-[#09101A] bg-[#3EB489] p-3.5 text-[#09101A]">
-                <p className="text-[10px] font-bold tracking-widest uppercase">
+              <div className="rw-panel-recessed p-3.5">
+                <p className="text-[10px] font-bold tracking-widest text-[var(--text-secondary)] uppercase">
                   {exp.primaryLabel}
                 </p>
-                <p className="font-display mt-2 text-lg">{exp.primaryMetric}</p>
+                <p className="font-display mt-2 text-3xl leading-none text-[var(--accent-moss)]">
+                  {exp.primaryMetric}
+                </p>
               </div>
-              <div className="rpg-box border-[#09101A] bg-[#E6B83A] p-3.5 text-[#16120B]">
-                <p className="text-[10px] font-bold tracking-widest uppercase">
+              <div className="rw-panel-recessed p-3.5">
+                <p className="text-[10px] font-bold tracking-widest text-[var(--text-secondary)] uppercase">
                   {exp.baselineLabel}
                 </p>
-                <p className="font-display mt-2 text-lg">{exp.baselineMetric}</p>
+                <p className="font-display mt-2 text-3xl leading-none text-[var(--accent-ochre)]">
+                  {exp.baselineMetric}
+                </p>
               </div>
             </div>
 
-            <div className="rpg-box border-[#09101A] bg-[#C86DF2] p-3.5 text-[#120B19]">
-              <p className="text-[10px] font-bold tracking-widest uppercase">
+            <div className="rw-panel-recessed p-3.5">
+              <p className="text-[10px] font-bold tracking-widest text-[var(--accent-rain)] uppercase">
                 AUDIT TAKEAWAY
               </p>
-              <p className="mt-1.5 text-xs font-bold leading-relaxed">
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-primary)]">
                 {exp.takeaway}
               </p>
             </div>
@@ -173,7 +175,7 @@ export default function MlBenchmarkBench() {
               target="_blank"
               rel="noreferrer"
               onClick={() => sfx("click")}
-              className="rpg-btn rpg-btn-slate px-3.5 py-2.5 text-xs"
+              className="rw-btn rw-btn-stone px-3.5 py-2.5 text-xs"
             >
               <PixelIcon name="github" size={15} />
               <span>{exp.repoLabel}</span>

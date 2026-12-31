@@ -7,127 +7,115 @@ vars: {
 }
 
 style: {
-  fill: "#09101A"
+  fill: "#0A0B0D"
 }
 
 classes: {
-  yellow: {
+  ochre: {
     style: {
-      fill: "#E6B83A"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#B8965A"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#0A0B0D"
+      shadow: false
     }
   }
-  blue: {
+  rain: {
     style: {
-      fill: "#34D5FF"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#6A8496"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#0A0B0D"
+      shadow: false
     }
   }
-  mint: {
+  moss: {
     style: {
-      fill: "#3EB489"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#6F8776"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#0A0B0D"
+      shadow: false
     }
   }
-  coral: {
+  rust: {
     style: {
-      fill: "#A63D24"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#A65D4B"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#EEF4F6"
-      shadow: true
-    }
-  }
-  pink: {
-    style: {
-      fill: "#C86DF2"
-      stroke: "#0B101A"
-      stroke-width: 3
-      border-radius: 0
-      font: mono
-      bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#EAE6DF"
+      shadow: false
     }
   }
   paper: {
     style: {
-      fill: "#1D2D35"
-      stroke: "#34D5FF"
-      stroke-width: 3
+      fill: "#1B1E24"
+      stroke: "#A9A4B2"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#EEF4F6"
-      shadow: true
+      font-color: "#EAE6DF"
+      shadow: false
     }
   }
   group: {
     style: {
-      fill: "#0F1820"
-      stroke: "#34D5FF"
-      stroke-width: 3
+      fill: "#14161A"
+      stroke: "#A9A4B2"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#EEF4F6"
-      shadow: true
+      font-color: "#EAE6DF"
+      shadow: false
     }
   }
   edge: {
     style: {
-      stroke: "#34D5FF"
-      stroke-width: 3
+      stroke: "#A9A4B2"
+      stroke-width: 2
       font: mono
       bold: true
-      font-color: "#E6B83A"
+      font-color: "#B8965A"
     }
   }
 }
 
-client: "REST / Mobile / Swagger\nAPI Consumers" {class: yellow}
+client: "REST / Mobile / Swagger\nAPI Consumers" {class: ochre}
 
 mw: "GIN MIDDLEWARE PIPELINE" {
   class: group
   cors: "CORS + Logger\n+ Panic Recovery" {class: paper}
-  jwt: "JWT Bearer Auth Guard\nClaims & Role Verify" {class: pink}
+  jwt: "JWT Bearer Auth Guard\nClaims & Role Verify" {class: ochre}
 }
 
 api: "CLEAN-ARCHITECTURE GO / GIN" {
   class: group
-  handlers: "HTTP Handlers\nJSON Binding & Validation" {class: blue}
-  service: "Domain Service Layer\nBusiness Rules & Pagination" {class: mint}
-  repo: "Repository Layer\nGORM Queries & Tx" {class: yellow}
+  handlers: "HTTP Handlers\nJSON Binding & Validation" {class: rain}
+  service: "Domain Service Layer\nBusiness Rules & Pagination" {class: moss}
+  repo: "Repository Layer\nGORM Queries & Tx" {class: ochre}
 }
 
 data: "PERSISTENCE & CONTRACTS" {
   class: group
   db: "PostgreSQL / SQLite\nGORM Migrations" {
     shape: cylinder
-    class: blue
+    class: rain
   }
-  swagger: "Standard JSON Envelope\n+ OpenAPI / Swagger" {class: coral}
+  swagger: "Standard JSON Envelope\n+ OpenAPI / Swagger" {class: rust}
 }
 
 client -> mw.cors: "HTTPS JSON" {class: edge}

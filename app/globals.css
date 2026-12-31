@@ -2,151 +2,154 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* ==========================================================================
-   SELF-HOSTED TYPOGRAPHY (local public/fonts/ - zero external network calls)
+   AUTHENTIC RAIN WORLD & PIXEL RPG SELF-HOSTED FONTS (public/fonts/)
    ========================================================================== */
 @font-face {
-  font-family: "Press Start 2P";
-  src: url("/fonts/press-start-2p/press-start-2p-400-normal-latin-ext.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Press Start 2P";
-  src: url("/fonts/press-start-2p/press-start-2p-400-normal-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Geist Mono";
-  src: url("/fonts/geist-mono/geist-mono-400-normal-latin-ext.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Geist Mono";
-  src: url("/fonts/geist-mono/geist-mono-400-normal-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Space Mono";
-  src: url("/fonts/space-mono/space-mono-400-normal-latin.woff2") format("woff2");
+  font-family: "Rodondo";
+  src: url("/fonts/rodondo/Rodondo.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Space Mono";
-  src: url("/fonts/space-mono/space-mono-700-normal-latin.woff2") format("woff2");
+  font-family: "Jersey 10";
+  src: url("/fonts/jersey-10/jersey-10-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/fonts/pixelify-sans/pixelify-sans-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/fonts/pixelify-sans/pixelify-sans-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/fonts/pixelify-sans/pixelify-sans-600-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/fonts/pixelify-sans/pixelify-sans-700-latin.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/departure-mono/DepartureMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
-  --font-display: "Press Start 2P", ui-monospace, monospace;
-  --font-sans: "Geist Mono", "Space Mono", ui-monospace, Menlo, monospace;
-  --font-mono: "Geist Mono", "Space Mono", ui-monospace, Menlo, monospace;
+  --font-monument: "Rodondo", "Jersey 10", ui-monospace, monospace;
+  --font-display: "Jersey 10", "Pixelify Sans", ui-monospace, monospace;
+  --font-rpg: "Pixelify Sans", ui-monospace, monospace;
+  --font-sans: "Departure Mono", ui-monospace, Menlo, monospace;
+  --font-mono: "Departure Mono", ui-monospace, Menlo, monospace;
 }
 
 /* ==========================================================================
-   RAIN WORLD x METROIDVANIA PIXEL RPG TOKENS (DARK DEFAULT)
+   PURE RAIN WORLD DESIGN TOKENS (ZERO RAINBOW, STRICT MONOLITHIC PALETTE)
    ========================================================================== */
 :root,
 html[data-theme="dark"] {
-  --bg-void: #09101a;
-  --bg-fog: #13212d;
-  --surface-sheet: #17242b;
-  --surface-card: #1d2d35;
-  --surface-inset: #0f1820;
-  --ink: #eef4f6;
-  --ink-muted: #9ab0b8;
-  --border-stone: #4d5e66;
-  --border-bronze: #5c493c;
-  --shadow-hard: #050910;
+  --bg-void: #0A0B0D;
+  --bg-surface: #14161A;
+  --bg-card: #1B1E24;
+  --bg-recessed: #0E1014;
+  --bg-header-a: #1F2229;
+  --bg-header-b: #17191F;
 
-  --accent-cyan: #34d5ff;
-  --accent-gold: #e6b83a;
-  --accent-emerald: #3eb489;
-  --accent-moss: #b3bf26;
-  --accent-rust: #b0441e;
-  --accent-crimson: #d92642;
-  --accent-violet: #c86df2;
+  --border-muted: #4B4653;
+  --border-default: #6E6A78;
+  --border-light: #948F9E;
+  --border-active: #EAE6DF;
 
-  --balloon-bg: #0f1820;
-  --balloon-ink: #eef4f6;
-  --balloon-border: #e6b83a;
+  --text-primary: #EAE6DF;
+  --text-secondary: #A9A4B2;
+  --text-muted: #8E8997;
 
-  /* Compatibility aliases */
-  --bg: var(--bg-void);
-  --paper: var(--surface-sheet);
-  --paper-alt: var(--surface-card);
-  --border: var(--border-stone);
-  --shadow-color: var(--shadow-hard);
+  --accent-rust: #A65D4B;
+  --accent-rust-hover: #BF725F;
+  --accent-rust-text: #CC7F6C;
+  --accent-moss: #6F8776;
+  --accent-rain: #6A8496;
+  --accent-ochre: #B8965A;
+
+  --shadow-hard: #050608;
+  --balloon-bg: #14161A;
+  --balloon-ink: #EAE6DF;
+  --balloon-border: #948F9E;
 }
 
 html[data-theme="light"] {
-  --bg-void: #c8d5d2;
-  --bg-fog: #dce7e4;
-  --surface-sheet: #efece1;
-  --surface-card: #f6f3ea;
-  --surface-inset: #e2ddd0;
-  --ink: #1d1917;
-  --ink-muted: #4e5852;
-  --border-stone: #2e3833;
-  --border-bronze: #5c493c;
-  --shadow-hard: #1a1715;
+  --bg-void: #D7D2C7;
+  --bg-surface: #E7E2D5;
+  --bg-card: #EFEAE0;
+  --bg-recessed: #CEC7B9;
+  --bg-header-a: #D5CFC3;
+  --bg-header-b: #C9C2B5;
 
-  --accent-cyan: #095e82;
-  --accent-gold: #8c5905;
-  --accent-emerald: #176141;
-  --accent-moss: #4d5d0f;
-  --accent-rust: #a33d19;
-  --accent-crimson: #9e182e;
-  --accent-violet: #68278e;
+  --border-muted: #9E988E;
+  --border-default: #5C5751;
+  --border-light: #F6F3EC;
+  --border-active: #1A1918;
 
-  --balloon-bg: #f6f3ea;
-  --balloon-ink: #1d1917;
-  --balloon-border: #5c493c;
+  --text-primary: #1A1918;
+  --text-secondary: #4A4744;
+  --text-muted: #524E48;
 
-  --bg: var(--bg-void);
-  --paper: var(--surface-sheet);
-  --paper-alt: var(--surface-card);
-  --border: var(--border-stone);
-  --shadow-color: var(--shadow-hard);
+  --accent-rust: #7C3627;
+  --accent-rust-hover: #692C1F;
+  --accent-rust-text: #7C3627;
+  --accent-moss: #3E5948;
+  --accent-rain: #3C5366;
+  --accent-ochre: #5E4414;
+
+  --shadow-hard: #3B3732;
+  --balloon-bg: #EFEAE0;
+  --balloon-ink: #1A1918;
+  --balloon-border: #5C5751;
 }
 
 /* ==========================================================================
-   BASE TYPOGRAPHY & CUSTOM 8-BIT PIXEL CURSORS
+   BASE TYPOGRAPHY & CUSTOM 8-BIT BONE CURSORS
    ========================================================================== */
 html,
 body {
   background-color: var(--bg-void);
-  color: var(--ink);
-  font-family: "Geist Mono", "Space Mono", ui-monospace, Menlo, monospace;
-  font-size: 15px;
-  line-height: 1.6;
+  color: var(--text-primary);
+  font-family: "Departure Mono", ui-monospace, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  cursor: url("/assets/rpg-ui/cursor-default.png") 2 2, auto;
+  cursor: url("/assets/rw-ui/cursor-default.png") 1 1, auto;
 }
 
 ::selection {
-  background: var(--accent-gold);
-  color: #09101a;
+  background: var(--accent-ochre);
+  color: #0A0B0D;
 }
 
 a,
@@ -156,21 +159,32 @@ input[type="range"],
 [role="button"],
 summary,
 label[for] {
-  cursor: url("/assets/rpg-ui/cursor-pointer.png") 4 2, pointer;
+  cursor: url("/assets/rw-ui/cursor-pointer.png") 5 1, pointer;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-cyan);
-  outline-offset: 2px;
+  outline: 2px solid var(--border-active);
+  outline-offset: 3px;
+}
+
+.font-monument {
+  font-family: "Rodondo", "Jersey 10", ui-monospace, monospace;
+  font-weight: 400;
 }
 
 .font-display {
-  font-family: "Press Start 2P", ui-monospace, monospace;
+  font-family: "Jersey 10", "Pixelify Sans", ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.font-rpg {
+  font-family: "Pixelify Sans", ui-monospace, monospace;
   letter-spacing: 0.02em;
 }
 
-.font-code {
-  font-family: "Geist Mono", "Space Mono", ui-monospace, Menlo, monospace;
+.font-mono {
+  font-family: "Departure Mono", ui-monospace, Menlo, monospace;
 }
 
 .pixelated {
@@ -178,261 +192,370 @@ label[for] {
   image-rendering: crisp-edges;
 }
 
+.hero-shadow-monument {
+  text-shadow: 4px 4px 0 rgba(5, 6, 8, 0.88);
+}
+
+html[data-theme="light"] .hero-shadow-monument {
+  text-shadow: 3px 3px 0 rgba(59, 55, 50, 0.24);
+}
+
 /* ==========================================================================
-   9-SLICE PIXEL ART FRAMES & CHAIN DIVIDER
+   9-SLICE STRUCTURAL PANELS (48x48 RGBA, 6px opaque rim, 16px corners)
    ========================================================================== */
-.rpg-frame-shelter {
-  background-color: var(--surface-sheet);
+.rw-panel-concrete {
+  background-color: var(--bg-surface);
+  background-image: url("/assets/rw-ui/tile-masonry-dark.png");
+  background-repeat: repeat;
+  background-size: 64px 64px;
   background-clip: padding-box;
-  border-style: solid;
-  border-color: transparent;
-  border-width: 12px;
-  border-image-source: url("/assets/rpg-ui/frame-shelter-dark.png");
+  border: 6px solid transparent;
+  border-image-source: url("/assets/rw-ui/panel-concrete-dark.png");
   border-image-slice: 16;
+  border-image-width: 16px;
+  border-image-repeat: round;
+  box-shadow: 4px 4px 0 rgba(5, 6, 8, 0.72);
+  image-rendering: pixelated;
+}
+
+html[data-theme="light"] .rw-panel-concrete {
+  background-image: url("/assets/rw-ui/tile-masonry-light.png");
+  border-image-source: url("/assets/rw-ui/panel-concrete-light.png");
+  box-shadow: 4px 4px 0 rgba(59, 55, 50, 0.25);
+}
+
+.rw-panel-recessed {
+  background-color: var(--bg-recessed);
+  background-clip: padding-box;
+  border: 6px solid transparent;
+  border-image-source: url("/assets/rw-ui/panel-recessed-dark.png");
+  border-image-slice: 16;
+  border-image-width: 16px;
+  border-image-repeat: round;
+  image-rendering: pixelated;
+}
+
+html[data-theme="light"] .rw-panel-recessed {
+  border-image-source: url("/assets/rw-ui/panel-recessed-light.png");
+}
+
+.rw-panel-karma {
+  background-color: var(--bg-card);
+  background-image: url("/assets/rw-ui/tile-masonry-dark.png");
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  background-clip: padding-box;
+  border: 6px solid transparent;
+  border-image-source: url("/assets/rw-ui/panel-karma-dark.png");
+  border-image-slice: 16;
+  border-image-width: 16px;
+  border-image-repeat: round;
+  box-shadow: 4px 4px 0 rgba(5, 6, 8, 0.78);
+  image-rendering: pixelated;
+}
+
+html[data-theme="light"] .rw-panel-karma {
+  background-image: url("/assets/rw-ui/tile-masonry-light.png");
+  border-image-source: url("/assets/rw-ui/panel-karma-light.png");
+  box-shadow: 4px 4px 0 rgba(59, 55, 50, 0.28);
+}
+
+/* ==========================================================================
+   UNIFORM INDUSTRIAL DIAGONAL HEADER STRIP
+   ========================================================================== */
+.rw-header-strip {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--bg-header-a) 0 4px,
+    var(--bg-header-b) 4px 8px
+  );
+  border-bottom: 2px solid var(--border-muted);
+  color: var(--text-primary);
+}
+
+.rw-hazard-strip {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--accent-ochre) 0 8px,
+    #0E1014 8px 16px
+  );
+  border-bottom: 2px solid var(--border-muted);
+}
+
+/* ==========================================================================
+   REAL 9-SLICE 3-STATE PIXEL BUTTONS (36x36 RGBA, 12 fill / 12px)
+   ========================================================================== */
+@keyframes rwBorderBlink {
+  50% {
+    border-color: var(--border-active);
+  }
+}
+
+.rw-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: transparent;
+  border: 4px solid transparent;
+  border-image-slice: 12 fill;
   border-image-width: 12px;
   border-image-repeat: stretch;
-  box-shadow: 6px 6px 0 var(--shadow-hard);
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  image-rendering: pixelated;
+  transition: transform 80ms steps(2, end), color 150ms ease;
+}
+
+.rw-btn-stone {
+  border-image-source: url("/assets/rw-ui/btn-stone-normal.png");
+  color: #EAE6DF;
+}
+
+.rw-btn-stone:hover {
+  border-image-source: url("/assets/rw-ui/btn-stone-hover.png");
+  color: #FFFFFF;
+}
+
+.rw-btn-stone:active {
+  border-image-source: url("/assets/rw-ui/btn-stone-pressed.png");
+  transform: translateY(1px);
+}
+
+html[data-theme="light"] .rw-btn-stone {
+  border-image-source: url("/assets/rw-ui/btn-stone-light-normal.png");
+  color: #1A1918;
+}
+
+html[data-theme="light"] .rw-btn-stone:hover {
+  border-image-source: url("/assets/rw-ui/btn-stone-light-hover.png");
+  color: #0A0B0D;
+}
+
+html[data-theme="light"] .rw-btn-stone:active {
+  border-image-source: url("/assets/rw-ui/btn-stone-light-pressed.png");
+  transform: translateY(1px);
+}
+
+.rw-btn-active,
+.rw-btn-ochre-active {
+  border-image-source: url("/assets/rw-ui/btn-ochre-active.png");
+  color: #0A0B0D;
+}
+
+.rw-btn-active::after,
+.rw-btn-ochre-active::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--border-active);
+  pointer-events: none;
+  transition: inset 180ms steps(3, end), border-color 180ms ease;
+}
+
+.rw-btn-active:hover::after,
+.rw-btn-ochre-active:hover::after {
+  inset: -6px;
+  animation: rwBorderBlink 0.9s linear infinite;
+}
+
+.rw-btn-active:active,
+.rw-btn-ochre-active:active {
+  transform: translateY(1px);
+}
+
+.rw-btn-active:active::after,
+.rw-btn-ochre-active:active::after {
+  inset: -2px;
+}
+
+.rw-btn-rust {
+  border-image-source: url("/assets/rw-ui/btn-rust-normal.png");
+  color: #FFFFFF;
+  text-shadow: 1px 1px 0 rgba(10, 11, 13, 0.72);
+}
+
+.rw-btn-rust:hover {
+  border-image-source: url("/assets/rw-ui/btn-rust-hover.png");
+  color: #FFFFFF;
+}
+
+.rw-btn-rust:active {
+  transform: translateY(1px);
+}
+
+.rw-btn-moss {
+  border-image-source: url("/assets/rw-ui/btn-moss-normal.png");
+  color: #0A0B0D;
+}
+
+.rw-btn-moss:hover {
+  border-image-source: url("/assets/rw-ui/btn-moss-hover.png");
+  color: #0A0B0D;
+}
+
+.rw-btn-moss:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   REAL 9-SLICE INVENTORY SLOTS, GROOVED BARS & PIPE DIVIDER
+   ========================================================================== */
+.rw-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: transparent;
+  border: 3px solid transparent;
+  border-image-source: url("/assets/rw-ui/slot-inventory-dark.png");
+  border-image-slice: 8 fill;
+  border-image-width: 8px;
+  border-image-repeat: stretch;
+  color: var(--text-primary);
   image-rendering: pixelated;
 }
 
-html[data-theme="light"] .rpg-frame-shelter {
-  border-image-source: url("/assets/rpg-ui/frame-shelter-light.png");
+html[data-theme="light"] .rw-slot {
+  border-image-source: url("/assets/rw-ui/slot-inventory-light.png");
 }
 
-.rpg-frame-karma {
-  background-color: var(--surface-card);
-  background-clip: padding-box;
+.rw-bar-housing {
+  position: relative;
+  height: 20px;
+  width: 100%;
+  background-color: transparent;
   border-style: solid;
   border-color: transparent;
-  border-width: 12px;
-  border-image-source: url("/assets/rpg-ui/frame-karma-gold.png");
-  border-image-slice: 16;
-  border-image-width: 12px;
-  border-image-repeat: stretch;
-  box-shadow: 6px 6px 0 var(--shadow-hard);
-  image-rendering: pixelated;
-}
-
-.rpg-frame-inset {
-  background-color: var(--surface-inset);
-  background-clip: padding-box;
-  border-style: solid;
-  border-color: transparent;
-  border-width: 10px;
-  border-image-source: url("/assets/rpg-ui/frame-inset-slate.png");
-  border-image-slice: 16;
-  border-image-width: 10px;
+  border-width: 5px 8px 4px 8px;
+  border-image-source: url("/assets/rw-ui/bar-housing-dark.png");
+  border-image-slice: 5 8 4 8 fill;
+  border-image-width: 5px 8px 4px 8px;
   border-image-repeat: stretch;
   image-rendering: pixelated;
 }
 
-.rpg-divider-chain {
+html[data-theme="light"] .rw-bar-housing {
+  border-image-source: url("/assets/rw-ui/bar-housing-light.png");
+}
+
+.rw-bar-fill-ochre {
+  height: 100%;
+  background-image: url("/assets/rw-ui/bar-fill-ochre.png");
+  background-repeat: repeat-x;
+  background-size: 16px 100%;
+  image-rendering: pixelated;
+}
+
+.rw-bar-fill-moss {
+  height: 100%;
+  background-image: url("/assets/rw-ui/bar-fill-moss.png");
+  background-repeat: repeat-x;
+  background-size: 16px 100%;
+  image-rendering: pixelated;
+}
+
+.rw-bar-fill-rain {
+  height: 100%;
+  background-image: url("/assets/rw-ui/bar-fill-rain.png");
+  background-repeat: repeat-x;
+  background-size: 16px 100%;
+  image-rendering: pixelated;
+}
+
+.rw-bar-fill-rust {
+  height: 100%;
+  background-color: var(--accent-rust);
+  box-shadow: inset 0 2px 0 rgba(234, 230, 223, 0.25);
+}
+
+.rw-divider-pipe {
   display: block;
   width: 100%;
   height: 16px;
   border: 0;
   margin: 0;
-  background-image: url("/assets/rpg-ui/divider-karma-chain.png");
+  background-image: url("/assets/rw-ui/divider-pipe-chain.png");
   background-repeat: repeat-x;
   background-position: center;
   background-size: 128px 16px;
   image-rendering: pixelated;
 }
 
-/* Crisp recessed panel & chip helpers */
-.rpg-box {
-  border: 3px solid var(--border-stone);
-  box-shadow: 4px 4px 0 var(--shadow-hard);
-}
-
-.rpg-chip {
-  border: 2px solid var(--border-stone);
-  box-shadow: 2px 2px 0 var(--shadow-hard);
-}
-
 /* ==========================================================================
-   BEVELED RPG PIXEL BUTTONS (RPGUI / NES.css INSPIRED)
+   RAIN WORLD DIALOGUE BALLOON
    ========================================================================== */
-.rpg-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  border-width: 3px;
-  border-style: solid;
-  border-color: #4d5e66 #09101a #09101a #4d5e66;
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.28),
-    3px 3px 0 var(--shadow-hard);
-  font-family: "Space Mono", "Geist Mono", monospace;
-  font-weight: 700;
-  text-transform: uppercase;
-  transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end), filter 120ms ease;
-}
-
-.rpg-btn:hover {
-  transform: translate(-1px, -1px);
-  filter: brightness(1.06);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.28),
-    5px 5px 0 var(--shadow-hard);
-}
-
-.rpg-btn:active {
-  transform: translate(3px, 3px);
-  box-shadow:
-    inset 0 2px 0 rgba(0, 0, 0, 0.28),
-    0 0 0 var(--shadow-hard);
-}
-
-.rpg-btn-cyan {
-  background-color: #34d5ff;
-  color: #09101a;
-  border-color: #8ce7ff #117fa3 #117fa3 #8ce7ff;
-}
-
-.rpg-btn-gold {
-  background-color: #e6b83a;
-  color: #16120b;
-  border-color: #f6dc8a #8a6210 #8a6210 #f6dc8a;
-}
-
-.rpg-btn-emerald {
-  background-color: #3eb489;
-  color: #09101a;
-  border-color: #7ee0ba #1d694d #1d694d #7ee0ba;
-}
-
-.rpg-btn-crimson {
-  background-color: #c9243c;
-  color: #ffffff;
-  border-color: #ee6a7c #6e101e #6e101e #ee6a7c;
-}
-
-.rpg-btn-violet {
-  background-color: #c86df2;
-  color: #120b19;
-  border-color: #e4b5fb #6d2a8e #6d2a8e #e4b5fb;
-}
-
-.rpg-btn-slate {
-  background-color: #24353f;
-  color: #eef4f6;
-  border-color: #5c7380 #0d161c #0d161c #5c7380;
-}
-
-html[data-theme="light"] .rpg-btn-slate {
-  background-color: #2e3833;
-  color: #f6f3ea;
-  border-color: #55665d #141916 #141916 #55665d;
-}
-
-.rpg-btn-surface {
-  background-color: var(--surface-card);
-  color: var(--ink);
-  border-color: var(--border-stone) var(--shadow-hard) var(--shadow-hard) var(--border-stone);
-}
-
-/* ==========================================================================
-   NES.css-STYLE STEPPED PIXEL RPG DIALOGUE BALLOON
-   ========================================================================== */
-.rpg-balloon {
+.rw-balloon {
   position: relative;
   background-color: var(--balloon-bg);
   color: var(--balloon-ink);
-  border: 3px solid var(--balloon-border);
+  border: 2px solid var(--balloon-border);
   box-shadow:
     inset 0 0 0 2px var(--shadow-hard),
     4px 4px 0 var(--shadow-hard);
 }
 
-.rpg-balloon-tail-down::after {
+.rw-balloon-tail-down::after {
   content: "";
   position: absolute;
-  bottom: -10px;
+  bottom: -9px;
   left: 22px;
   width: 12px;
   height: 10px;
   background-color: var(--balloon-bg);
-  border-right: 3px solid var(--balloon-border);
-  border-bottom: 3px solid var(--balloon-border);
+  border-right: 2px solid var(--balloon-border);
+  border-bottom: 2px solid var(--balloon-border);
   box-shadow: 3px 3px 0 var(--shadow-hard);
   transform: rotate(45deg);
 }
 
-.rpg-balloon-tail-up::after {
+.rw-balloon-tail-up::after {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -9px;
   right: 22px;
   width: 12px;
   height: 10px;
   background-color: var(--balloon-bg);
-  border-left: 3px solid var(--balloon-border);
-  border-top: 3px solid var(--balloon-border);
+  border-left: 2px solid var(--balloon-border);
+  border-top: 2px solid var(--balloon-border);
   transform: rotate(45deg);
 }
 
-.rpg-balloon-tail-left::after {
+.rw-balloon-tail-left::after {
   content: "";
   position: absolute;
   top: 22px;
-  left: -9px;
+  left: -8px;
   width: 12px;
   height: 12px;
   background-color: var(--balloon-bg);
-  border-left: 3px solid var(--balloon-border);
-  border-bottom: 3px solid var(--balloon-border);
+  border-left: 2px solid var(--balloon-border);
+  border-bottom: 2px solid var(--balloon-border);
   transform: rotate(45deg);
 }
 
-.rpg-balloon-tail-right::after {
+.rw-balloon-tail-right::after {
   content: "";
   position: absolute;
   top: 22px;
-  right: -9px;
+  right: -8px;
   width: 12px;
   height: 12px;
   background-color: var(--balloon-bg);
-  border-right: 3px solid var(--balloon-border);
-  border-top: 3px solid var(--balloon-border);
+  border-right: 2px solid var(--balloon-border);
+  border-top: 2px solid var(--balloon-border);
   transform: rotate(45deg);
 }
 
 /* ==========================================================================
-   TYPOGRAPHIC SHADOWS & ATMOSPHERIC EFFECTS
+   ATMOSPHERIC DITHER & MOTION
    ========================================================================== */
-.hero-shadow-ink {
-  text-shadow: 4px 4px 0 rgba(5, 9, 16, 0.85);
-}
-
-html[data-theme="light"] .hero-shadow-ink {
-  text-shadow: 4px 4px 0 rgba(29, 25, 23, 0.22);
-}
-
-.hero-shadow-cyan {
-  text-shadow: 4px 4px 0 #050910;
-}
-
-html[data-theme="light"] .hero-shadow-cyan {
-  text-shadow: 4px 4px 0 rgba(29, 25, 23, 0.25);
-}
-
-.hazard-stripe {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #e6b83a,
-    #e6b83a 12px,
-    #0f1820 12px,
-    #0f1820 24px
-  );
-}
-
 .rw-dither-overlay {
   background-image: radial-gradient(
-    rgba(52, 213, 255, 0.06) 1px,
+    rgba(169, 164, 178, 0.045) 1px,
     transparent 1px
   );
   background-size: 20px 20px;
@@ -440,7 +563,7 @@ html[data-theme="light"] .hero-shadow-cyan {
 
 html[data-theme="light"] .rw-dither-overlay {
   background-image: radial-gradient(
-    rgba(29, 25, 23, 0.05) 1px,
+    rgba(26, 25, 24, 0.045) 1px,
     transparent 1px
   );
 }
@@ -477,10 +600,10 @@ html[data-theme="light"] .rw-dither-overlay {
     opacity: 0;
   }
   12% {
-    opacity: 0.72;
+    opacity: 0.65;
   }
   85% {
-    opacity: 0.45;
+    opacity: 0.4;
   }
   100% {
     transform: translate3d(-18px, 112vh, 0);
@@ -497,11 +620,11 @@ html[data-theme="light"] .rw-dither-overlay {
 @keyframes sporeDrift {
   0%, 100% {
     transform: translate3d(0, 0, 0);
-    opacity: 0.3;
+    opacity: 0.28;
   }
   50% {
     transform: translate3d(8px, -18px, 0);
-    opacity: 0.9;
+    opacity: 0.78;
   }
 }
 
@@ -525,11 +648,12 @@ html[data-theme="light"] .rw-dither-overlay {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rpg-btn,
-  .rpg-btn:hover,
-  .rpg-btn:active {
+  .rw-btn,
+  .rw-btn-active::after,
+  .rw-btn-ochre-active::after {
     transition: none;
     transform: none;
+    animation: none;
   }
   .eq-bar-active,
   .boss-glitch,

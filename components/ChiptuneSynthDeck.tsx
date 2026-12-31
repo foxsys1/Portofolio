@@ -83,7 +83,6 @@ export default function ChiptuneSynthDeck() {
         )
       : 0;
 
-  // Prime default track metadata on mount without auto-playing
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -98,14 +97,12 @@ export default function ChiptuneSynthDeck() {
     };
   }, []);
 
-  // Keep HTML5 audio muted state synced with ThemeProvider
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.muted = muted;
     }
   }, [muted]);
 
-  // Broadcast live deck playback state to ThemeProvider so Slug-Byte reacts
   useEffect(() => {
     setDeckPlaying(playing && !muted);
     return () => {
@@ -139,7 +136,6 @@ export default function ChiptuneSynthDeck() {
     []
   );
 
-  // ZzFX chiptune sequencer interval (active only for chiptune tracks while playing)
   useEffect(() => {
     if (!playing || track.kind !== "chiptune") return;
 
@@ -403,13 +399,8 @@ export default function ChiptuneSynthDeck() {
   return (
     <section
       aria-label="Interactive audio preview and ZzFX chiptune deck"
-      className="rpg-frame-inset overflow-hidden bg-[#0F1820] text-[#EEF4F6]"
-      style={{
-        backgroundColor: "#0F1820",
-        color: "#EEF4F6",
-      }}
+      className="rw-panel-recessed overflow-hidden"
     >
-      {/* Plain HTML5 audio stream without crossOrigin for Apple preview CDN */}
       <audio
         ref={audioRef}
         preload="metadata"
@@ -433,9 +424,9 @@ export default function ChiptuneSynthDeck() {
         }}
       />
 
-      {/* Outskirts-Emerald Top Hardware Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#09101A] bg-[#3EB489] px-3.5 py-2 text-[#09101A]">
-        <span className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
+      {/* Uniform Industrial Shelter Audio Header */}
+      <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-3.5 py-2">
+        <span className="flex items-center gap-2 font-rpg text-xs font-bold tracking-wider uppercase">
           <PixelIcon name="music" size={14} />
           <span>NOW PLAYING:</span>
         </span>
@@ -449,7 +440,7 @@ export default function ChiptuneSynthDeck() {
               selectTrack(idx, "toggle");
             }
           }}
-          className="max-w-full min-w-0 border-2 border-[#09101A] bg-[#0F1820] px-2.5 py-1 text-xs font-bold text-[#E6B83A] uppercase shadow-[2px_2px_0_#050910]"
+          className="max-w-full min-w-0 border-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-2.5 py-1 text-xs font-bold text-[var(--accent-ochre)] uppercase"
         >
           {DECK_TRACKS.map((t) => (
             <option key={t.id} value={t.id}>
@@ -460,43 +451,42 @@ export default function ChiptuneSynthDeck() {
       </div>
 
       <div className="p-3.5 sm:p-4">
-        {/* Middle Row: Square Cover Portrait + EQ + Metadata + Transport */}
+        {/* Cover Art + Metadata + EQ + Weathered Stone Transport */}
         <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden border-[3px] border-[#E6B83A] bg-[#09101A] shadow-[3px_3px_0_#050910]">
-              <img
-                src={track.coverUrl}
-                width={64}
-                height={64}
-                alt={track.coverAlt}
-                className={`h-full w-full object-cover ${
-                  track.coverPixelated ? "pixelated" : ""
-                }`}
-              />
+            <div className="rw-panel-karma shrink-0 p-0.5">
+              <div className="h-16 w-16 overflow-hidden border border-[var(--border-muted)] bg-[#0A0B0D]">
+                <img
+                  src={track.coverUrl}
+                  width={64}
+                  height={64}
+                  alt={track.coverAlt}
+                  className={`h-full w-full object-cover ${
+                    track.coverPixelated ? "pixelated" : ""
+                  }`}
+                />
+              </div>
             </div>
 
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold tracking-tight text-[#EEF4F6] uppercase">
+              <p className="truncate font-rpg text-sm font-bold tracking-wide text-[var(--text-primary)] uppercase">
                 {track.title}
               </p>
-              <p className="mt-0.5 truncate text-[11px] font-bold text-[#9AB0B8]">
+              <p className="mt-0.5 text-[10px] leading-snug font-bold text-[var(--text-secondary)]">
                 {track.subtitle}
               </p>
 
-              {/* 8 Animated Pixel EQ Bars */}
-              <div
-                aria-hidden="true"
-                className="mt-2 flex h-4 items-end gap-1"
-              >
+              {/* Muted Rain World EQ Bars */}
+              <div aria-hidden="true" className="mt-2 flex h-4 items-end gap-1">
                 {EQ_HEIGHTS.map((base, idx) => (
                   <span
                     key={idx}
-                    className={`eq-bar inline-block w-2 border border-[#09101A] ${
+                    className={`eq-bar inline-block w-2 border border-[var(--border-muted)] ${
                       idx >= 6
-                        ? "bg-[#E6B83A]"
+                        ? "bg-[var(--accent-ochre)]"
                         : idx >= 3
-                          ? "bg-[#34D5FF]"
-                          : "bg-[#3EB489]"
+                          ? "bg-[var(--accent-rain)]"
+                          : "bg-[var(--accent-moss)]"
                     } ${playing && !muted && !audioLoading ? "eq-bar-active" : ""}`}
                     style={{
                       height: `${Math.round(base * 100)}%`,
@@ -504,23 +494,23 @@ export default function ChiptuneSynthDeck() {
                     }}
                   />
                 ))}
-                <span className="ml-2 truncate text-[10px] font-bold text-[#E6B83A] uppercase">
+                <span className="ml-2 truncate text-[10px] font-bold text-[var(--accent-ochre)] uppercase">
                   {eqStatusLabel}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* RPG Beveled Transport Buttons */}
-          <div className="flex shrink-0 items-center gap-1.5">
+          {/* 9-Slice Stone Transport Buttons */}
+          <div className="flex shrink-0 items-center gap-1">
             <button
               type="button"
               onClick={toggleMuted}
               aria-label={muted ? "Unmute audio" : "Mute audio"}
               aria-pressed={muted}
               title={muted ? "Sound: Muted" : "Sound: On"}
-              className={`rpg-btn h-9 w-9 ${
-                muted ? "rpg-btn-crimson" : "rpg-btn-slate"
+              className={`rw-btn h-9 w-9 ${
+                muted ? "rw-btn-rust" : "rw-btn-stone"
               }`}
             >
               <PixelIcon name={muted ? "volume-x" : "volume"} size={15} />
@@ -530,7 +520,7 @@ export default function ChiptuneSynthDeck() {
               type="button"
               onClick={() => selectTrack(trackIndex - 1, "click")}
               aria-label="Previous track"
-              className="rpg-btn rpg-btn-slate h-9 w-9"
+              className="rw-btn rw-btn-stone h-9 w-9"
             >
               <PixelIcon name="prev" size={14} />
             </button>
@@ -540,7 +530,9 @@ export default function ChiptuneSynthDeck() {
               onClick={handleTogglePlay}
               aria-label={playing ? "Pause track" : "Play track"}
               aria-pressed={playing}
-              className="rpg-btn rpg-btn-violet h-11 w-11"
+              className={`rw-btn h-11 w-11 ${
+                playing ? "rw-btn-ochre-active" : "rw-btn-stone"
+              }`}
             >
               <PixelIcon name={playing ? "pause" : "play"} size={18} />
             </button>
@@ -549,7 +541,7 @@ export default function ChiptuneSynthDeck() {
               type="button"
               onClick={() => selectTrack(trackIndex + 1, "click")}
               aria-label="Next track"
-              className="rpg-btn rpg-btn-slate h-9 w-9"
+              className="rw-btn rw-btn-stone h-9 w-9"
             >
               <PixelIcon name="forward" size={14} />
             </button>
@@ -562,8 +554,8 @@ export default function ChiptuneSynthDeck() {
               }}
               aria-label={repeat ? "Disable loop" : "Enable loop"}
               aria-pressed={repeat}
-              className={`rpg-btn h-9 w-9 ${
-                repeat ? "rpg-btn-gold" : "rpg-btn-slate"
+              className={`rw-btn h-9 w-9 ${
+                repeat ? "rw-btn-ochre-active" : "rw-btn-stone"
               }`}
             >
               <PixelIcon name="repeat" size={14} />
@@ -571,8 +563,8 @@ export default function ChiptuneSynthDeck() {
           </div>
         </div>
 
-        {/* Bottom Karma-Gold Seekable Progress Bar */}
-        <div className="mt-3.5">
+        {/* Real Kenney Grooved Progress Trough + Faceted Ochre Gem Thumb */}
+        <div className="mt-4">
           <div className="relative flex h-6 items-center">
             <input
               type="range"
@@ -583,26 +575,37 @@ export default function ChiptuneSynthDeck() {
               onChange={(e) => handleSeek(Number(e.target.value))}
               aria-label={`Seek ${track.title}`}
               aria-valuetext={`${formatClock(elapsedSec)} of ${formatClock(durationSec)}`}
-              className="peer absolute inset-0 z-10 h-full w-full opacity-0"
+              className="peer absolute inset-0 z-20 h-full w-full opacity-0"
             />
             <div
-              className="relative h-3.5 w-full border-2 border-[#4D5E66] bg-[#070D16] transition-colors peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#34D5FF]"
+              className="rw-bar-housing peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--border-active)]"
               aria-hidden="true"
             >
               <div
-                className="h-full bg-[#E6B83A] transition-[width] duration-100"
+                className="rw-bar-fill-ochre transition-[width] duration-100"
                 style={{ width: `${pct}%` }}
               />
-              <span
-                className="absolute top-1/2 h-5 w-2.5 -translate-x-1/2 -translate-y-1/2 border-2 border-[#09101A] bg-[#F6DC8A] shadow-[2px_2px_0_#050910]"
-                style={{ left: `${pct}%` }}
-              />
             </div>
+            <img
+              src="/assets/rw-ui/slider-gem-ochre.png"
+              width={16}
+              height={16}
+              alt=""
+              aria-hidden="true"
+              className="pixelated pointer-events-none absolute top-1/2 z-10 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${pct}%` }}
+            />
           </div>
-          <div className="mt-1 flex items-center justify-between text-[11px] font-bold text-[#9AB0B8] tabular-nums">
-            <span className="text-[#E6B83A]">{formatClock(elapsedSec)}</span>
-            <span className="hidden text-[#3EB489] sm:inline">{footerStatusText}</span>
-            <span className="text-[#EEF4F6]">{formatClock(durationSec)}</span>
+          <div className="mt-1 flex items-center justify-between text-[11px] font-bold text-[var(--text-secondary)] tabular-nums">
+            <span className="text-[var(--accent-ochre)]">
+              {formatClock(elapsedSec)}
+            </span>
+            <span className="hidden text-[var(--accent-moss)] sm:inline">
+              {footerStatusText}
+            </span>
+            <span className="text-[var(--text-primary)]">
+              {formatClock(durationSec)}
+            </span>
           </div>
         </div>
       </div>

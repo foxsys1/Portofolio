@@ -7,122 +7,110 @@ vars: {
 }
 
 style: {
-  fill: "#09101A"
+  fill: "#0A0B0D"
 }
 
 classes: {
-  yellow: {
+  ochre: {
     style: {
-      fill: "#E6B83A"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#B8965A"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#0A0B0D"
+      shadow: false
     }
   }
-  blue: {
+  rain: {
     style: {
-      fill: "#34D5FF"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#6A8496"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#0A0B0D"
+      shadow: false
     }
   }
-  mint: {
+  moss: {
     style: {
-      fill: "#3EB489"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#6F8776"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#0A0B0D"
+      shadow: false
     }
   }
-  coral: {
+  rust: {
     style: {
-      fill: "#A63D24"
-      stroke: "#0B101A"
-      stroke-width: 3
+      fill: "#A65D4B"
+      stroke: "#EAE6DF"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#EEF4F6"
-      shadow: true
-    }
-  }
-  pink: {
-    style: {
-      fill: "#C86DF2"
-      stroke: "#0B101A"
-      stroke-width: 3
-      border-radius: 0
-      font: mono
-      bold: true
-      font-color: "#09101A"
-      shadow: true
+      font-color: "#EAE6DF"
+      shadow: false
     }
   }
   paper: {
     style: {
-      fill: "#1D2D35"
-      stroke: "#34D5FF"
-      stroke-width: 3
+      fill: "#1B1E24"
+      stroke: "#A9A4B2"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#EEF4F6"
-      shadow: true
+      font-color: "#EAE6DF"
+      shadow: false
     }
   }
   group: {
     style: {
-      fill: "#0F1820"
-      stroke: "#34D5FF"
-      stroke-width: 3
+      fill: "#14161A"
+      stroke: "#A9A4B2"
+      stroke-width: 2
       border-radius: 0
       font: mono
       bold: true
-      font-color: "#EEF4F6"
-      shadow: true
+      font-color: "#EAE6DF"
+      shadow: false
     }
   }
   edge: {
     style: {
-      stroke: "#34D5FF"
-      stroke-width: 3
+      stroke: "#A9A4B2"
+      stroke-width: 2
       font: mono
       bold: true
-      font-color: "#E6B83A"
+      font-color: "#B8965A"
     }
   }
 }
 
-ingress: "Telegram Bot & HMAC\nTailscale Ingress" {class: yellow}
+ingress: "Telegram Bot & HMAC\nTailscale Ingress" {class: ochre}
 
 node1: "NODE 1 · laptopold (3.2 GiB RAM)" {
   class: group
-  hermes: "Hermes Agent\nLCM + Reversibility Guard" {class: mint}
-  router: "BGP LLM Mesh :20129\n90 Free Routes · 9 Providers" {class: yellow}
-  tombstone: "EWMA Scoring & 24h Tombstones\n$0 Default Floor" {class: pink}
+  hermes: "Hermes Agent\nLCM + Reversibility Guard" {class: moss}
+  router: "BGP LLM Mesh :20129\n90 Free Routes · 9 Providers" {class: ochre}
+  tombstone: "EWMA Scoring & 24h Tombstones\n$0 Default Floor" {class: paper}
 }
 
 node2: "NODE 2 · oldlaptop (3.3 GiB RAM)" {
   class: group
   pgvector: "PostgreSQL pgvector HNSW\n+ BM25 RRF Knowledge Graph" {
     shape: cylinder
-    class: blue
+    class: rain
   }
   workers: "Redis · n8n · Browserless\nSearXNG Workers" {class: paper}
-  doctor: "4-Tier SRE Doctor\nDrain3 · goss (23) · 7/7 Chaos" {class: coral}
+  doctor: "4-Tier SRE Doctor\nDrain3 · goss (23) · 7/7 Chaos" {class: rust}
 }
 
 ingress -> node1.hermes: "Tailscale Mesh" {class: edge}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { RelicAccent } from "@/lib/data";
 import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
 
@@ -8,22 +9,22 @@ interface VoxelRelicViewerProps {
   glbSrc: string;
   posterSrc: string;
   alt: string;
-  accent?: "cyan" | "crimson" | "violet" | "gold";
+  accent?: RelicAccent;
   heightClass?: string;
 }
 
-const ACCENT_HEX: Record<NonNullable<VoxelRelicViewerProps["accent"]>, number> = {
-  cyan: 0x34d5ff,
-  crimson: 0xd92642,
-  violet: 0xc86df2,
-  gold: 0xe6b83a,
+const ACCENT_HEX: Record<RelicAccent, number> = {
+  rain: 0x6a8496,
+  rust: 0xa65d4b,
+  moss: 0x6f8776,
+  ochre: 0xb8965a,
 };
 
-const ACCENT_CSS: Record<NonNullable<VoxelRelicViewerProps["accent"]>, string> = {
-  cyan: "#34D5FF",
-  crimson: "#D92642",
-  violet: "#C86DF2",
-  gold: "#E6B83A",
+const ACCENT_CSS: Record<RelicAccent, string> = {
+  rain: "#6A8496",
+  rust: "#A65D4B",
+  moss: "#6F8776",
+  ochre: "#B8965A",
 };
 
 type ViewerStatus = "loading" | "ready" | "fallback";
@@ -32,7 +33,7 @@ export default function VoxelRelicViewer({
   glbSrc,
   posterSrc,
   alt,
-  accent = "cyan",
+  accent = "rain",
   heightClass = "h-[300px] sm:h-[360px]",
 }: VoxelRelicViewerProps) {
   const { sfx } = useTheme();
@@ -110,8 +111,8 @@ export default function VoxelRelicViewer({
         renderer.setSize(width, height);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
-        renderer.setClearColor(0x000000, 0);
+        renderer.toneMappingExposure = 1.1;
+        renderer.setClearColor(0x0a0b0d, 0);
 
         canvasEl = renderer.domElement;
         canvasEl.style.width = "100%";
@@ -134,19 +135,19 @@ export default function VoxelRelicViewer({
         camera.position.set(3.8, 3.0, 3.8);
         camera.lookAt(0, 0, 0);
 
-        // Rain World atmospheric lighting rig
-        const hemi = new THREE.HemisphereLight(0xd9f2ff, 0x13212d, 1.35);
+        // Restrained Rain World shelter lighting (cool mist key + warm ochre lantern rim)
+        const hemi = new THREE.HemisphereLight(0xc4cfd6, 0x0a0b0d, 1.3);
         scene.add(hemi);
 
-        const goldKey = new THREE.DirectionalLight(0xf6d27a, 1.65);
-        goldKey.position.set(4.5, 6.2, 3.5);
-        scene.add(goldKey);
+        const mistKey = new THREE.DirectionalLight(0xc4cfd6, 1.55);
+        mistKey.position.set(4.5, 6.2, 3.5);
+        scene.add(mistKey);
 
-        const cyanRim = new THREE.DirectionalLight(0x34d5ff, 1.45);
-        cyanRim.position.set(-4.5, 3.2, -3.5);
-        scene.add(cyanRim);
+        const ochreRim = new THREE.DirectionalLight(0xc9a66b, 1.45);
+        ochreRim.position.set(-4.5, 3.2, -3.5);
+        scene.add(ochreRim);
 
-        const accentFill = new THREE.PointLight(ACCENT_HEX[accent], 2.2, 12);
+        const accentFill = new THREE.PointLight(ACCENT_HEX[accent], 1.6, 12);
         accentFill.position.set(-2.2, 1.8, 3.2);
         scene.add(accentFill);
 
@@ -197,7 +198,6 @@ export default function VoxelRelicViewer({
         modelRoot.position.multiplyScalar(scale);
         pivot.add(modelRoot);
 
-        // Render initial frame before fading poster out
         composer.render();
         setStatus("ready");
 
@@ -226,11 +226,11 @@ export default function VoxelRelicViewer({
 
           if (pulseRef.current > 0) {
             pulseRef.current = Math.max(0, pulseRef.current - dt * 2.2);
-            accentFill.intensity = 2.2 + pulseRef.current * 4.5;
-            cyanRim.intensity = 1.45 + pulseRef.current * 1.4;
+            accentFill.intensity = 1.6 + pulseRef.current * 3.6;
+            ochreRim.intensity = 1.45 + pulseRef.current * 1.1;
           } else {
-            accentFill.intensity = 2.2;
-            cyanRim.intensity = 1.45;
+            accentFill.intensity = 1.6;
+            ochreRim.intensity = 1.45;
           }
 
           controls.update();
@@ -316,12 +316,13 @@ export default function VoxelRelicViewer({
 
   return (
     <div
-      className={`rpg-frame-inset relative w-full overflow-hidden ${heightClass}`}
+      className={`rw-panel-recessed relative w-full overflow-hidden ${heightClass}`}
       style={{
-        background: `radial-gradient(circle at 50% 42%, ${ACCENT_CSS[accent]}26 0%, #0d1924 58%, #070d16 100%)`,
+        background:
+          "radial-gradient(circle at 50% 42%, #181B22 0%, #0E1014 58%, #0A0B0D 100%)",
       }}
     >
-      {/* Froxel Path-Traced Poster Fallback (always crisp on first paint / no-WebGL) */}
+      {/* Froxel Path-Traced Poster Fallback */}
       <img
         src={posterSrc}
         width={512}
@@ -344,7 +345,7 @@ export default function VoxelRelicViewer({
 
       {/* Top Status Chip */}
       <div className="pointer-events-none absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5">
-        <span className="rpg-chip flex items-center gap-1.5 bg-[#09101A] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#EEF4F6] uppercase">
+        <span className="flex items-center gap-1.5 border border-[#4B4653] bg-[#0E1014] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#EAE6DF] uppercase">
           <span
             className="inline-block h-2 w-2"
             style={{ backgroundColor: ACCENT_CSS[accent] }}
@@ -359,7 +360,7 @@ export default function VoxelRelicViewer({
 
       {/* Bottom Controls Bar */}
       <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex flex-wrap items-center justify-between gap-2">
-        <span className="pointer-events-none rpg-chip bg-[#09101A] px-2 py-1 text-[9px] font-bold tracking-wider text-[#9AB0B8] uppercase">
+        <span className="pointer-events-none border border-[#4B4653] bg-[#0E1014] px-2 py-1 text-[9px] font-bold tracking-wider text-[#A9A4B2] uppercase">
           {status === "ready" ? "DRAG TO ORBIT · CLICK TO PULSE" : "FROXEL RENDER"}
         </span>
 
@@ -372,9 +373,11 @@ export default function VoxelRelicViewer({
                 setSpinning((prev) => !prev);
                 sfx("toggle");
               }}
-              aria-label={spinning ? "Pause turntable rotation" : "Resume turntable rotation"}
-              className={`rpg-btn px-2 py-1 text-[10px] leading-none ${
-                spinning ? "rpg-btn-gold" : "rpg-btn-slate"
+              aria-label={
+                spinning ? "Pause turntable rotation" : "Resume turntable rotation"
+              }
+              className={`rw-btn px-2 py-1 text-[10px] leading-none ${
+                spinning ? "rw-btn-active" : "rw-btn-stone"
               }`}
             >
               <PixelIcon name={spinning ? "pause" : "play"} size={11} />
@@ -388,7 +391,7 @@ export default function VoxelRelicViewer({
                 sfx("click");
               }}
               aria-label="Reset 3D camera"
-              className="rpg-btn rpg-btn-slate px-2 py-1 text-[10px] leading-none"
+              className="rw-btn rw-btn-stone px-2 py-1 text-[10px] leading-none"
             >
               RESET
             </button>

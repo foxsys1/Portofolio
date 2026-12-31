@@ -18,25 +18,25 @@ export default function LabPage() {
       <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <div className="rpg-box flex h-12 w-12 items-center justify-center border-[#09101A] bg-[#3EB489] text-[#09101A]">
+            <div className="rw-panel-recessed flex h-12 w-12 items-center justify-center text-[var(--accent-moss)]">
               <PixelIcon name="zap" size={26} />
             </div>
-            <h1 className="font-display flex flex-wrap items-center gap-3 text-xl leading-relaxed text-[var(--ink)] sm:text-3xl">
-              <span>VOXEL &amp; PIXEL</span>{" "}
-              <span className="inline-block -rotate-2 border-4 border-[#09101A] bg-[#3EB489] px-3 py-1.5 text-[#09101A] shadow-[5px_5px_0_var(--shadow-hard)]">
-                LAB
-              </span>
+            <h1 className="font-monument hero-shadow-monument flex flex-wrap items-center gap-3 text-[clamp(2.8rem,5.5vw,4.4rem)] leading-[0.88] tracking-[0.04em] text-[var(--text-primary)]">
+              <span>VOXEL &amp; PIXEL</span>
+              <span className="text-[var(--accent-ochre)]">LAB</span>
             </h1>
           </div>
-          <p className="max-w-2xl text-sm text-[var(--ink-muted)] sm:text-base">
+          <p className="max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
             Orbit Froxel 3D voxel relics rendered through Three.js, stress-test my
             $0 BGP failover mesh, inspect honest ML failures, and audition the animated
             sprites and ZzFX synth powering this site.
           </p>
         </header>
 
+        <hr className="rw-divider-pipe" />
+
         <RelicChamberSection mode="forge" />
-        <hr className="rpg-divider-chain" />
+        <hr className="rw-divider-pipe" />
         <MeshFailoverSim />
         <MlBenchmarkBench />
         <ArcadeSoundboard />

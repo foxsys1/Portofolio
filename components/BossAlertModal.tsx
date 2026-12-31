@@ -30,19 +30,19 @@ export default function BossAlertModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="boss-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050910]/80 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050608]/85 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
     >
       <div
-        className={`rpg-frame-karma w-full max-w-xl overflow-hidden bg-[var(--surface-sheet)] ${
+        className={`rw-panel-karma w-full max-w-xl overflow-hidden ${
           glitching ? "boss-glitch" : ""
         }`}
       >
-        {/* Rain World Hazard Stripe Header */}
-        <div className="hazard-stripe flex items-center justify-between border-b-[3px] border-[#09101A] px-3 py-2">
-          <div className="flex items-center gap-2 border-2 border-[#09101A] bg-[#C9243C] px-2.5 py-1 text-white">
+        {/* Ochre Hazard Strip Header */}
+        <div className="rw-hazard-strip flex items-center justify-between px-3 py-2">
+          <div className="flex items-center gap-2 border-2 border-[#0A0B0D] bg-[#A65D4B] px-2.5 py-1 text-white">
             <img
               src="/assets/pixel-pop/sprite-skull.png"
               width={16}
@@ -51,15 +51,15 @@ export default function BossAlertModal() {
               aria-hidden="true"
               className="pixelated h-4 w-4"
             />
-            <span className="font-display text-[9px] leading-none sm:text-[10px]">
-              RAIN CYCLE IMMINENT // BOSS ALERT 418
+            <span className="font-rpg text-[11px] font-bold leading-none tracking-wider uppercase">
+              RAIN CYCLE IMMINENT {"//"} BOSS ALERT 418
             </span>
           </div>
           <button
             type="button"
             onClick={handleClose}
             aria-label="Close boss alert modal"
-            className="rpg-btn rpg-btn-gold h-8 w-8"
+            className="rw-btn rw-btn-stone h-8 w-8"
           >
             <PixelIcon name="close" size={16} />
           </button>
@@ -71,12 +71,12 @@ export default function BossAlertModal() {
             <div>
               <h2
                 id="boss-modal-title"
-                className="font-display text-sm leading-relaxed text-[var(--ink)] sm:text-base"
+                className="font-display text-2xl leading-none text-[var(--text-primary)] sm:text-3xl"
               >
                 ROOT@LAPTOPOLD: NICE TRY.
               </h2>
-              <p className="mt-2 text-xs text-[var(--ink-muted)] sm:text-sm">
-                You pressed the crimson button labeled DON&apos;T CLICK ME. Here is the
+              <p className="mt-2 text-xs text-[var(--text-secondary)] sm:text-sm">
+                You pressed the rust button labeled DON&apos;T CLICK ME. Here is the
                 secret homelab status readout: completely reversible, zero
                 containers harmed.
               </p>
@@ -84,27 +84,25 @@ export default function BossAlertModal() {
           </div>
 
           {/* Shelter Huddle Notice */}
-          <div className="rpg-chip mt-4 flex items-center gap-2 bg-[#3A161E] px-3 py-2 text-[11px] font-bold text-[#EEF4F6]">
-            <PixelIcon name="shield" size={14} className="text-[#E6B83A]" />
-            <span>
-              SHELTER PROTOCOL ACTIVE: Slug-Byte huddled in cover.
-            </span>
+          <div className="mt-4 flex items-center gap-2 border-2 border-[var(--accent-rust)] bg-[#1C1212] px-3 py-2 text-[11px] font-bold text-[#EAE6DF]">
+            <PixelIcon name="shield" size={14} className="text-[#B8965A]" />
+            <span>SHELTER PROTOCOL ACTIVE: Slug-Byte huddled in cover.</span>
           </div>
 
           {/* Secret Homelab Readout */}
-          <div className="rpg-frame-inset mt-4 bg-[#09101A] p-3.5 text-xs text-[#EEF4F6]">
-            <p className="mb-2 flex items-center gap-2 font-bold text-[#3EB489]">
+          <div className="rw-panel-recessed mt-4 bg-[#0E1014] p-3.5 text-xs text-[#EAE6DF]">
+            <p className="mb-2 flex items-center gap-2 font-bold text-[#6F8776]">
               <PixelIcon name="terminal" size={14} />
               <span>$ cat /etc/alfred/secret-easter-egg.json</span>
             </p>
-            <dl className="space-y-1.5 font-mono text-[11px] sm:text-xs">
+            <dl className="space-y-1.5 text-[11px] sm:text-xs">
               {SECRET_READOUT.map((row) => (
                 <div
                   key={row.key}
-                  className="flex flex-col gap-0.5 border-b border-[#4D5E66]/35 pb-1 last:border-b-0 sm:flex-row sm:justify-between sm:gap-4"
+                  className="flex flex-col gap-0.5 border-b border-[#4B4653]/50 pb-1 last:border-b-0 sm:flex-row sm:justify-between sm:gap-4"
                 >
-                  <dt className="shrink-0 font-bold text-[#E6B83A]">{row.key}:</dt>
-                  <dd className="text-left text-[#EEF4F6] sm:text-right">{row.val}</dd>
+                  <dt className="shrink-0 font-bold text-[#B8965A]">{row.key}:</dt>
+                  <dd className="text-left text-[#EAE6DF] sm:text-right">{row.val}</dd>
                 </div>
               ))}
             </dl>
@@ -117,8 +115,8 @@ export default function BossAlertModal() {
                 setGlitching((prev) => !prev);
                 sfx("glitch");
               }}
-              className={`rpg-btn px-3.5 py-2.5 text-xs ${
-                glitching ? "rpg-btn-violet" : "rpg-btn-gold"
+              className={`rw-btn px-3.5 py-2 text-xs ${
+                glitching ? "rw-btn-active" : "rw-btn-rust"
               }`}
             >
               <PixelIcon name="zap" size={15} />
@@ -128,7 +126,7 @@ export default function BossAlertModal() {
             <button
               type="button"
               onClick={handleClose}
-              className="rpg-btn rpg-btn-emerald px-3.5 py-2.5 text-xs"
+              className="rw-btn rw-btn-moss px-3.5 py-2 text-xs"
             >
               <PixelIcon name="check" size={15} />
               <span>ABORT &amp; RESTORE PEACE</span>

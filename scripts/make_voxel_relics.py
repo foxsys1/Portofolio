@@ -28,42 +28,44 @@ OUT_DIR = ROOT / "public" / "assets" / "models"
 SHEET_PATH = Path("/tmp/stage_b_voxel_sheet.png")
 FROXEL_BIN = Path("/opt/data/.local/bin/froxel")
 
-# Shared Rain World x Soul Knight x Hollow Knight x Terraria palette.
+# Shared strict zero-rainbow Rain World palette.
+# Neutrals, weathered bronze/brass, oxidized rust, overcast moss, soft rain-steel/mist, aged Karma ochre.
 # Note: Froxel emission formula = (emission / 100) * power * 20 * color.
-# Keeping emission 9..16 with power=1 produces crisp jewel-like glow without washing out voxels.
+# Keeping emission 8..11 with power=1 produces quiet atmospheric glow without neon washout.
 PALETTE_ENTRIES: list[dict[str, Any]] = [
-    {"index": 1, "color": "#09101A", "material": "diffuse"},
-    {"index": 2, "color": "#131E26", "material": "diffuse"},
-    {"index": 3, "color": "#17242B", "material": "diffuse"},
-    {"index": 4, "color": "#263740", "material": "diffuse"},
-    {"index": 5, "color": "#3A4D56", "material": "diffuse"},
-    {"index": 6, "color": "#4D5E66", "material": "metal", "metallic": 0.60, "roughness": 0.45},
-    {"index": 7, "color": "#6D7F88", "material": "metal", "metallic": 0.80, "roughness": 0.30},
-    {"index": 8, "color": "#2D241E", "material": "metal", "metallic": 0.60, "roughness": 0.55},
-    {"index": 9, "color": "#5C493C", "material": "metal", "metallic": 0.72, "roughness": 0.40},
-    {"index": 10, "color": "#8C6F52", "material": "metal", "metallic": 0.78, "roughness": 0.32},
-    {"index": 11, "color": "#34D5FF", "material": "emissive", "emission": 10, "power": 1},
-    {"index": 12, "color": "#7CE8FF", "material": "emissive", "emission": 15, "power": 1},
-    {"index": 13, "color": "#0D4C66", "material": "diffuse"},
-    {"index": 14, "color": "#E6B83A", "material": "emissive", "emission": 9, "power": 1},
-    {"index": 15, "color": "#FFDF73", "material": "emissive", "emission": 14, "power": 1},
-    {"index": 16, "color": "#B88622", "material": "metal", "metallic": 0.85, "roughness": 0.25},
-    {"index": 17, "color": "#246E53", "material": "diffuse"},
-    {"index": 18, "color": "#3EB489", "material": "diffuse"},
-    {"index": 19, "color": "#7DA829", "material": "diffuse"},
-    {"index": 20, "color": "#B3BF26", "material": "diffuse"},
-    {"index": 21, "color": "#8F3D1E", "material": "diffuse"},
-    {"index": 22, "color": "#D16236", "material": "diffuse"},
-    {"index": 23, "color": "#E38E54", "material": "diffuse"},
-    {"index": 24, "color": "#C87542", "material": "diffuse"},
-    {"index": 25, "color": "#9A4D2A", "material": "diffuse"},
-    {"index": 26, "color": "#961B2E", "material": "diffuse"},
-    {"index": 27, "color": "#E6324B", "material": "diffuse"},
-    {"index": 28, "color": "#C8CFD4", "material": "diffuse"},
-    {"index": 29, "color": "#EEF4F6", "material": "diffuse"},
-    {"index": 30, "color": "#1A1822", "material": "metal", "metallic": 0.35, "roughness": 0.35},
-    {"index": 31, "color": "#2E3342", "material": "metal", "metallic": 0.40, "roughness": 0.30},
-    {"index": 32, "color": "#10202A", "material": "diffuse"},
+    {"index": 1, "color": "#0A0B0D", "material": "diffuse"},
+    {"index": 2, "color": "#14161A", "material": "diffuse"},
+    {"index": 3, "color": "#1B1E24", "material": "diffuse"},
+    {"index": 4, "color": "#262A32", "material": "diffuse"},
+    {"index": 5, "color": "#373C46", "material": "diffuse"},
+    {"index": 6, "color": "#4B4653", "material": "metal", "metallic": 0.55, "roughness": 0.48},
+    {"index": 7, "color": "#6E6A78", "material": "metal", "metallic": 0.72, "roughness": 0.34},
+    {"index": 8, "color": "#3B3227", "material": "metal", "metallic": 0.58, "roughness": 0.55},
+    {"index": 9, "color": "#544225", "material": "metal", "metallic": 0.68, "roughness": 0.42},
+    {"index": 10, "color": "#7D6439", "material": "metal", "metallic": 0.74, "roughness": 0.34},
+    {"index": 11, "color": "#6A8496", "material": "emissive", "emission": 8, "power": 1},
+    {"index": 12, "color": "#8DB2C2", "material": "emissive", "emission": 11, "power": 1},
+    {"index": 13, "color": "#485C6B", "material": "diffuse"},
+    {"index": 14, "color": "#B8965A", "material": "emissive", "emission": 8, "power": 1},
+    {"index": 15, "color": "#D4B377", "material": "emissive", "emission": 11, "power": 1},
+    {"index": 16, "color": "#9E7E46", "material": "metal", "metallic": 0.80, "roughness": 0.28},
+    {"index": 17, "color": "#2E3B33", "material": "diffuse"},
+    {"index": 18, "color": "#4B5E51", "material": "diffuse"},
+    {"index": 19, "color": "#6F8776", "material": "diffuse"},
+    {"index": 20, "color": "#8CA392", "material": "diffuse"},
+    {"index": 21, "color": "#4E2A22", "material": "diffuse"},
+    {"index": 22, "color": "#733E32", "material": "diffuse"},
+    {"index": 23, "color": "#B8965A", "material": "diffuse"},
+    {"index": 24, "color": "#9E7256", "material": "diffuse"},
+    {"index": 25, "color": "#734A38", "material": "diffuse"},
+    {"index": 26, "color": "#6B3529", "material": "diffuse"},
+    {"index": 27, "color": "#A65D4B", "material": "diffuse"},
+    {"index": 28, "color": "#A9A4B2", "material": "diffuse"},
+    {"index": 29, "color": "#EAE6DF", "material": "diffuse"},
+    {"index": 30, "color": "#14161A", "material": "metal", "metallic": 0.35, "roughness": 0.38},
+    {"index": 31, "color": "#262A32", "material": "metal", "metallic": 0.40, "roughness": 0.32},
+    {"index": 32, "color": "#0E1014", "material": "diffuse"},
+    {"index": 33, "color": "#EAE6DF", "material": "emissive", "emission": 9, "power": 1},
 ]
 
 # Palette index aliases
@@ -99,6 +101,7 @@ BONE = 29
 OBSK = 30
 OBSK_HI = 31
 CRT_WELL = 32
+BONE_EM = 33
 
 
 def op(tool: str, **kwargs: Any) -> dict[str, Any]:
@@ -694,17 +697,17 @@ def build_alfred_sentinel_3d() -> list[dict[str, Any]]:
         op("set_voxels", cells=[[28, 11, 23, EMERALD], [26, 11, 23, GOLD_EM]]),
     ]
 
-    # Glowing #34D5FF smiling pixel eyes & warm pixel smile on CRT screen (y=12)
+    # Soft pale-bone smiling pixel eyes & smile on CRT screen (y=12)
     face_cells = [
-        [16, 12, 30, CYAN], [16, 12, 31, CYAN_BR],
-        [17, 12, 32, CYAN_BR], [18, 12, 32, CYAN_BR],
-        [19, 12, 31, CYAN_BR], [19, 12, 30, CYAN],
-        [23, 12, 30, CYAN], [23, 12, 31, CYAN_BR],
-        [24, 12, 32, CYAN_BR], [25, 12, 32, CYAN_BR],
-        [26, 12, 31, CYAN_BR], [26, 12, 30, CYAN],
-        [17, 12, 28, CYAN], [18, 12, 27, CYAN_BR],
-        [19, 12, 26, CYAN_BR], [20, 12, 26, CYAN_BR], [21, 12, 26, CYAN_BR], [22, 12, 26, CYAN_BR], [23, 12, 26, CYAN_BR],
-        [24, 12, 27, CYAN_BR], [25, 12, 28, CYAN],
+        [16, 12, 30, BONE_SH], [16, 12, 31, BONE_EM],
+        [17, 12, 32, BONE_EM], [18, 12, 32, BONE_EM],
+        [19, 12, 31, BONE_EM], [19, 12, 30, BONE_SH],
+        [23, 12, 30, BONE_SH], [23, 12, 31, BONE_EM],
+        [24, 12, 32, BONE_EM], [25, 12, 32, BONE_EM],
+        [26, 12, 31, BONE_EM], [26, 12, 30, BONE_SH],
+        [17, 12, 28, BONE_SH], [18, 12, 27, BONE_EM],
+        [19, 12, 26, BONE_EM], [20, 12, 26, BONE_EM], [21, 12, 26, BONE_EM], [22, 12, 26, BONE_EM], [23, 12, 26, BONE_EM],
+        [24, 12, 27, BONE_EM], [25, 12, 28, BONE_SH],
         [15, 12, 28, GOLD_EM], [27, 12, 28, GOLD_EM],
     ]
     ops.append(op("set_voxels", cells=face_cells))
@@ -965,8 +968,8 @@ def main() -> None:
                     "yaw": yaw,
                     "pitch": pitch,
                     "margin": 0.08,
-                    "background": {"top": "#09101A", "bottom": "#152531"},
-                    "sunColor": "#E8F1F8",
+                    "background": {"top": "#0A0B0D", "bottom": "#14161A"},
+                    "sunColor": "#EAE6DF",
                     "sunIntensity": 1.9,
                     "sunElevation": 48,
                     "sunAzimuth": 245,
@@ -979,7 +982,7 @@ def main() -> None:
                     "bounces": 4,
                     "bloom": True,
                     "bloomThreshold": 1.8,
-                    "bloomIntensity": 0.14,
+                    "bloomIntensity": 0.10,
                     "bloomRadius": 0.025,
                     "samples": args.samples,
                     "adaptive": True,

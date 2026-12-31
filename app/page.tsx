@@ -9,15 +9,13 @@ import {
   AlfredSentinelBadge,
   SlugBytePatrol,
 } from "@/components/WanderingRpgCompanion";
-import { IDENTITY, ROLE_PILLS, TECH_ARSENAL, WORK_PROJECTS } from "@/lib/data";
-
-const PILL_STYLES: Record<(typeof ROLE_PILLS)[number]["color"], string> = {
-  pink: "bg-[#C86DF2] text-[#120B19] border-[#6D2A8E]",
-  blue: "bg-[#34D5FF] text-[#09101A] border-[#117FA3]",
-  coral: "bg-[#B0441E] text-white border-[#5E210C]",
-  yellow: "bg-[#E6B83A] text-[#16120B] border-[#8A6210]",
-  mint: "bg-[#3EB489] text-[#09101A] border-[#1D694D]",
-};
+import {
+  IDENTITY,
+  KARMA_ICONS,
+  ROLE_PILLS,
+  TECH_ARSENAL,
+  WORK_PROJECTS,
+} from "@/lib/data";
 
 export default function HomePage() {
   const featured = WORK_PROJECTS.filter((p) => p.featured).slice(0, 4);
@@ -28,19 +26,19 @@ export default function HomePage() {
         {/* MAIN FRAMED SHELTER SHEET WITH PATROLLING SLUG-BYTE */}
         <div>
           <SlugBytePatrol variant="hero" />
-          <section className="rpg-frame-shelter p-5 sm:p-7">
+          <section className="rw-panel-concrete p-5 sm:p-7">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-[36%_1fr] lg:gap-8">
-              {/* LEFT COLUMN (~36%): Rain World portrait + banner + cycle gauge + STATS.JSON */}
+              {/* LEFT COLUMN (~36%): Shelter portrait + affiliation + Karma widget + STATS.JSON */}
               <ProfileLeftRail />
 
-              {/* RIGHT COLUMN (~64%): Giant 2-tone name + Alfred Sentinel + pills + Estranged Deck + Terminal */}
+              {/* RIGHT COLUMN (~64%): Monolithic Rodondo wordmark + Sentinel + slots + Estranged Deck + Terminal */}
               <div className="flex min-w-0 flex-col gap-5">
                 <div className="flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
                   <div className="min-w-0">
-                    <h1 className="font-display hero-shadow-ink text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.08] text-[var(--ink)]">
+                    <h1 className="font-monument hero-shadow-monument text-[clamp(3.6rem,7vw,5.5rem)] leading-[0.86] tracking-[0.04em] text-[var(--text-primary)]">
                       {IDENTITY.firstName}
                     </h1>
-                    <h2 className="font-display hero-shadow-cyan mt-1 text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.08] text-[var(--accent-cyan)]">
+                    <h2 className="font-monument hero-shadow-monument mt-1 text-[clamp(3.6rem,7vw,5.5rem)] leading-[0.86] tracking-[0.04em] text-[var(--accent-ochre)]">
                       {IDENTITY.lastName}
                     </h2>
                   </div>
@@ -48,59 +46,59 @@ export default function HomePage() {
                   <AlfredSentinelBadge size={72} />
                 </div>
 
-                {/* Role Sticker Pills */}
-                <div className="flex flex-wrap gap-2.5">
-                  {ROLE_PILLS.map((pill) => (
+                {/* Uniform Recessed Inventory Role Plaques (Zero Rainbow Pills) */}
+                <div className="flex flex-wrap gap-2">
+                  {ROLE_PILLS.map((label) => (
                     <span
-                      key={pill.label}
-                      className={`rpg-chip px-3 py-1.5 text-[11px] font-bold tracking-wide uppercase sm:text-xs ${PILL_STYLES[pill.color]}`}
+                      key={label}
+                      className="rw-slot px-2.5 py-1 font-rpg text-[11px] font-bold tracking-wider uppercase sm:text-xs"
                     >
-                      {pill.label}
+                      {label}
                     </span>
                   ))}
                 </div>
 
-                {/* Rain World Outskirts-Emerald Estranged & ZzFX Audio Deck */}
+                {/* Restyled Rain World Shelter Audio Terminal (Guns N' Roses Estranged + ZzFX) */}
                 <ChiptuneSynthDeck />
 
-                {/* Industrial Karma Chain Divider */}
-                <hr className="rpg-divider-chain" />
+                {/* Industrial Flanged Pipe Divider */}
+                <hr className="rw-divider-pipe" />
 
-                {/* Recessed Slate Terminal Window */}
+                {/* Recessed Concrete Terminal Window */}
                 <section
                   aria-label="About Yazid terminal window"
-                  className="rpg-frame-inset overflow-hidden"
+                  className="rw-panel-recessed overflow-hidden"
                 >
-                  <div className="flex items-center justify-between border-b-[3px] border-[var(--border-stone)] bg-[#09101A] px-4 py-2 text-[#34D5FF]">
-                    <div className="flex items-center gap-2 text-xs font-bold">
+                  <div className="rw-header-strip flex items-center justify-between px-4 py-2">
+                    <div className="flex items-center gap-2 font-rpg text-xs font-bold text-[var(--text-primary)]">
                       <PixelIcon name="terminal" size={15} />
                       <span>root@laptopold:~</span>
                     </div>
                     <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span className="inline-block h-2.5 w-2.5 border border-[#09101A] bg-[#3EB489]" />
-                      <span className="inline-block h-2.5 w-2.5 border border-[#09101A] bg-[#E6B83A]" />
-                      <span className="inline-block h-2.5 w-2.5 border border-[#09101A] bg-[#C9243C]" />
+                      <span className="inline-block h-2.5 w-2.5 border border-[var(--border-muted)] bg-[var(--border-muted)]" />
+                      <span className="inline-block h-2.5 w-2.5 border border-[var(--border-muted)] bg-[var(--accent-ochre)]" />
+                      <span className="inline-block h-2.5 w-2.5 border border-[var(--border-muted)] bg-[var(--accent-moss)]" />
                     </div>
                   </div>
 
                   <div className="space-y-3 p-4">
-                    <div className="rpg-chip inline-flex items-center gap-2 border-[#8A6210] bg-[#E6B83A] px-3 py-1 text-xs font-bold text-[#16120B]">
+                    <div className="rw-slot px-2.5 py-1 text-xs font-bold text-[var(--accent-ochre)]">
                       $ ./yazid --info
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[var(--ink)]">
+                    <p className="text-sm leading-relaxed text-[var(--text-primary)]">
                       {IDENTITY.bio}
                     </p>
 
                     <div>
-                      <p className="mb-2 text-xs font-bold tracking-widest text-[var(--ink-muted)] uppercase">
+                      <p className="mb-2 text-xs font-bold tracking-widest text-[var(--text-secondary)] uppercase">
                         TECH ARSENAL:
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {TECH_ARSENAL.map((skill) => (
                           <span
                             key={skill}
-                            className="rpg-chip bg-[var(--surface-card)] px-2 py-0.5 text-[11px] font-bold text-[var(--ink)]"
+                            className="rw-slot justify-center px-2.5 py-1 text-center text-[11px] font-bold whitespace-nowrap"
                           >
                             {skill}
                           </span>
@@ -114,12 +112,12 @@ export default function HomePage() {
           </section>
         </div>
 
-        <hr className="rpg-divider-chain" />
+        <hr className="rw-divider-pipe" />
 
         {/* INTERACTIVE 3D VOXEL RELIC CHAMBER */}
         <RelicChamberSection mode="home" />
 
-        <hr className="rpg-divider-chain" />
+        <hr className="rw-divider-pipe" />
 
         {/* BELOW THE FOLD: BALANCED 2-COL VERIFIED BUILDS */}
         <section aria-labelledby="ship-log-heading" className="space-y-6">
@@ -127,31 +125,29 @@ export default function HomePage() {
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
                 <img
-                  src="/assets/pixel-pop/sprite-star.png"
+                  src={KARMA_ICONS[5]}
                   width={18}
                   height={18}
                   alt=""
                   aria-hidden="true"
                   className="pixelated h-[18px] w-[18px]"
                 />
-                <span className="text-xs font-bold tracking-widest text-[var(--ink-muted)] uppercase">
+                <span className="text-xs font-bold tracking-widest text-[var(--text-secondary)] uppercase">
                   FEATURED SHIP LOG
                 </span>
               </div>
               <h2
                 id="ship-log-heading"
-                className="font-display flex flex-wrap items-center gap-3 text-lg leading-relaxed text-[var(--ink)] sm:text-2xl"
+                className="font-monument hero-shadow-monument flex flex-wrap items-center gap-3 text-[clamp(2.4rem,4.5vw,3.6rem)] leading-[0.9] tracking-[0.04em] text-[var(--text-primary)]"
               >
                 <span>VERIFIED</span>
-                <span className="inline-block -rotate-2 border-[3px] border-[#09101A] bg-[#E6B83A] px-2.5 py-1 text-[#16120B] shadow-[4px_4px_0_var(--shadow-hard)]">
-                  BUILDS
-                </span>
+                <span className="text-[var(--accent-ochre)]">BUILDS</span>
               </h2>
             </div>
 
             <Link
               href="/projects"
-              className="rpg-btn rpg-btn-cyan shrink-0 px-4 py-2.5 text-xs"
+              className="rw-btn rw-btn-stone shrink-0 px-4 py-2 text-xs"
             >
               <span>ALL {WORK_PROJECTS.length} PROJECTS</span>
               <PixelIcon name="arrow-right" size={15} />
