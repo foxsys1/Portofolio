@@ -322,7 +322,7 @@ export default function VoxelRelicViewer({
           "radial-gradient(circle at 50% 42%, #181B22 0%, #0E1014 58%, #0A0B0D 100%)",
       }}
     >
-      {/* Froxel Path-Traced Poster Fallback */}
+      {/* Static Model Preview Fallback */}
       <img
         src={posterSrc}
         width={512}
@@ -333,11 +333,11 @@ export default function VoxelRelicViewer({
         }`}
       />
 
-      {/* Interactive Three.js WebGL Host */}
+      {/* Interactive 3D WebGL Host */}
       <div
         ref={hostRef}
         onClick={handleStageClick}
-        aria-label={`Interactive 3D voxel model: ${alt}`}
+        aria-label={`Interactive 3D model: ${alt}`}
         className={`absolute inset-0 transition-opacity duration-300 ${
           status === "ready" ? "opacity-100" : "opacity-0"
         }`}
@@ -351,17 +351,17 @@ export default function VoxelRelicViewer({
             style={{ backgroundColor: ACCENT_CSS[accent] }}
           />
           {status === "ready"
-            ? "3D VOXEL // PIXEL PASS"
+            ? "INTERACTIVE 3D"
             : status === "fallback"
-              ? "PATH-TRACED POSTER"
-              : "BOOTING VOXEL..."}
+              ? "STATIC PREVIEW"
+              : "LOADING MODEL..."}
         </span>
       </div>
 
       {/* Bottom Controls Bar */}
       <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex flex-wrap items-center justify-between gap-2">
         <span className="pointer-events-none border border-[#4B4653] bg-[#0E1014] px-2 py-1 text-[9px] font-bold tracking-wider text-[#A9A4B2] uppercase">
-          {status === "ready" ? "DRAG TO ORBIT · CLICK TO PULSE" : "FROXEL RENDER"}
+          {status === "ready" ? "DRAG TO ORBIT · CLICK TO PULSE" : "MODEL PREVIEW"}
         </span>
 
         {status === "ready" && (

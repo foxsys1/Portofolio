@@ -43,7 +43,7 @@ export default async function ProjectDetailPage({
 
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+      <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
         {/* Top Back Row */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -143,7 +143,7 @@ export default async function ProjectDetailPage({
                 <a
                   href={project.repoUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="rw-btn rw-btn-stone px-4 py-2 text-xs"
                 >
                   <PixelIcon name="github" size={15} />
@@ -165,7 +165,7 @@ export default async function ProjectDetailPage({
                   key={repo.url}
                   href={repo.url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="rw-btn rw-btn-stone px-4 py-2 text-xs"
                 >
                   <PixelIcon name="git-branch" size={14} />
@@ -177,15 +177,15 @@ export default async function ProjectDetailPage({
           </div>
         </article>
 
-        {/* Matching 3D Voxel Relic Showcase */}
-        <section className="rw-panel-karma overflow-hidden">
+        {/* Matching Interactive 3D Model Showcase */}
+        <section className="rw-panel-concrete overflow-hidden">
           <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
             <span className="flex items-center gap-2 font-rpg text-xs font-bold uppercase">
               <PixelIcon name="cpu" size={15} />
-              <span>3D VOXEL RELIC {"//"} {relic.name}</span>
+              <span>INTERACTIVE MODEL {"//"} {relic.name}</span>
             </span>
             <span className="rw-slot px-2 py-0.5 text-[10px] font-bold text-[var(--accent-ochre)]">
-              FROXEL + THREE.JS
+              DRAG TO ORBIT
             </span>
           </div>
 
@@ -225,23 +225,28 @@ export default async function ProjectDetailPage({
                   className="rw-btn rw-btn-stone px-3.5 py-2 text-[11px]"
                 >
                   <PixelIcon name="zap" size={14} />
-                  <span>INSPECT ALL 4 IN LAB</span>
+                  <span>OPEN SYSTEMS LAB</span>
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Retuned Rain World D2 Architecture Diagram */}
+        {/* System Architecture Diagram */}
         <section className="rw-panel-concrete overflow-hidden">
           <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2">
             <span className="flex items-center gap-2 font-rpg text-xs font-bold uppercase">
               <PixelIcon name="cpu" size={15} />
-              <span>ARCHITECTURE DIAGRAM (D2)</span>
+              <span>SYSTEM ARCHITECTURE</span>
             </span>
-            <span className="text-[11px] font-bold text-[var(--text-secondary)]">
-              {project.diagramSrc}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase">
+                {project.category}
+              </span>
+              <span className="text-[10px] font-bold tracking-wider text-[var(--accent-ochre)] uppercase sm:hidden">
+                SWIPE TO PAN -&gt;
+              </span>
+            </div>
           </div>
           <div className="overflow-x-auto bg-[#0A0B0D] p-4">
             <img
@@ -334,7 +339,7 @@ export default async function ProjectDetailPage({
                       <a
                         href={sub.repoUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="rw-btn rw-btn-stone px-3 py-2 text-[11px]"
                       >
                         <PixelIcon name="github" size={14} />

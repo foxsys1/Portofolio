@@ -27,11 +27,11 @@ export default function HomePage() {
         <div>
           <SlugBytePatrol variant="hero" />
           <section className="rw-panel-concrete p-5 sm:p-7">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[36%_1fr] lg:gap-8">
-              {/* LEFT COLUMN (~36%): Shelter portrait + affiliation + Karma widget + STATS.JSON */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_1fr] lg:items-stretch lg:gap-8">
+              {/* LEFT COLUMN: Shelter portrait + affiliation + Karma widget + STATS.JSON */}
               <ProfileLeftRail />
 
-              {/* RIGHT COLUMN (~64%): Monolithic Rodondo wordmark + Sentinel + slots + Estranged Deck + Terminal */}
+              {/* RIGHT COLUMN: Monolithic Rodondo wordmark + Sentinel + slots + Estranged Deck + Terminal */}
               <div className="flex min-w-0 flex-col gap-5">
                 <div className="flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
                   <div className="min-w-0">
@@ -43,7 +43,9 @@ export default function HomePage() {
                     </h2>
                   </div>
 
-                  <AlfredSentinelBadge size={72} />
+                  <div className="hidden sm:inline-flex">
+                    <AlfredSentinelBadge size={72} />
+                  </div>
                 </div>
 
                 {/* Uniform Recessed Inventory Role Plaques (Zero Rainbow Pills) */}
@@ -58,7 +60,7 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                {/* Restyled Rain World Shelter Audio Terminal (Guns N' Roses Estranged + ZzFX) */}
+                {/* Shelter Audio Terminal (Guns N' Roses Estranged + Synth) */}
                 <ChiptuneSynthDeck />
 
                 {/* Industrial Flanged Pipe Divider */}
@@ -67,12 +69,12 @@ export default function HomePage() {
                 {/* Recessed Concrete Terminal Window */}
                 <section
                   aria-label="About Yazid terminal window"
-                  className="rw-panel-recessed overflow-hidden"
+                  className="rw-panel-recessed flex flex-1 flex-col overflow-hidden"
                 >
                   <div className="rw-header-strip flex items-center justify-between px-4 py-2">
                     <div className="flex items-center gap-2 font-rpg text-xs font-bold text-[var(--text-primary)]">
                       <PixelIcon name="terminal" size={15} />
-                      <span>root@laptopold:~</span>
+                      <span>yazid@homelab:~</span>
                     </div>
                     <div className="flex items-center gap-1.5" aria-hidden="true">
                       <span className="inline-block h-2.5 w-2.5 border border-[var(--border-muted)] bg-[var(--border-muted)]" />
@@ -81,29 +83,55 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="space-y-3 p-4">
-                    <div className="rw-slot px-2.5 py-1 text-xs font-bold text-[var(--accent-ochre)]">
-                      $ ./yazid --info
+                  <div className="flex flex-1 flex-col justify-between gap-4 p-4 sm:p-5">
+                    <div className="space-y-3">
+                      <div className="rw-slot px-2.5 py-1 text-xs font-bold text-[var(--accent-ochre)]">
+                        $ ./yazid --info
+                      </div>
+
+                      <p className="text-sm leading-relaxed text-[var(--text-primary)]">
+                        {IDENTITY.bio}
+                      </p>
+
+                      <div>
+                        <p className="mb-2 text-xs font-bold tracking-widest text-[var(--text-secondary)] uppercase">
+                          TECH ARSENAL:
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {TECH_ARSENAL.map((skill) => (
+                            <span
+                              key={skill}
+                              className="rw-slot justify-center px-2.5 py-1 text-center text-[11px] font-bold whitespace-nowrap"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[var(--text-primary)]">
-                      {IDENTITY.bio}
-                    </p>
-
-                    <div>
-                      <p className="mb-2 text-xs font-bold tracking-widest text-[var(--text-secondary)] uppercase">
-                        TECH ARSENAL:
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {TECH_ARSENAL.map((skill) => (
-                          <span
-                            key={skill}
-                            className="rw-slot justify-center px-2.5 py-1 text-center text-[11px] font-bold whitespace-nowrap"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-3">
+                      <Link
+                        href="/projects"
+                        className="rw-btn rw-btn-moss h-10 px-3 text-xs"
+                      >
+                        <PixelIcon name="folder" size={14} />
+                        <span>PROJECTS</span>
+                      </Link>
+                      <Link
+                        href="/lab"
+                        className="rw-btn rw-btn-stone h-10 px-3 text-xs"
+                      >
+                        <PixelIcon name="zap" size={14} />
+                        <span>SYSTEMS LAB</span>
+                      </Link>
+                      <Link
+                        href="/contact"
+                        className="rw-btn rw-btn-stone h-10 px-3 text-xs"
+                      >
+                        <PixelIcon name="mail" size={14} />
+                        <span>CONTACT</span>
+                      </Link>
                     </div>
                   </div>
                 </section>

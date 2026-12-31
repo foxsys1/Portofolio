@@ -403,10 +403,10 @@ export const DECK_TRACKS: DeckTrack[] = [
     coverPixelated: false,
   },
   {
-    id: "laptopold-mod",
+    id: "shelter-mod",
     kind: "chiptune",
-    title: "LAPTOPOLD_8BIT.MOD",
-    subtitle: "$0 MESH // 90+ MODELS · 2 NODES",
+    title: "SHELTER_8BIT.MOD",
+    subtitle: "$0 MESH // 90+ ROUTES · 2 NODES",
     coverUrl: "/assets/pixel-pop/mascot-alfred.png",
     coverAlt: "Alfred pixel mascot cover portrait",
     coverPixelated: true,

@@ -17,7 +17,7 @@ export default function MeshFailoverSim() {
   const { sfx } = useTheme();
   const [faults, setFaults] = useState<Record<string, FaultState>>({});
   const [logLines, setLogLines] = useState<string[]>([
-    "[boot] 9Router BGP mesh ready · 9 free providers · paid_gate=LOCKED ($0.00)",
+    "[boot] Multi-provider mesh router ready · 9 free providers · paid_gate=LOCKED ($0.00)",
     "[probe] EWMA latency ranking complete · primary route: GitHub Models (420ms)",
   ]);
 
@@ -199,7 +199,7 @@ export default function MeshFailoverSim() {
         {/* Live Mesh Terminal Log */}
         <div className="rw-panel-recessed bg-[#0E1014] p-3.5 text-xs text-[#EAE6DF]">
           <p className="mb-2 font-bold text-[#6F8776]">
-            root@laptopold:~# tail -n 6 /var/log/9router-mesh.log
+            yazid@homelab:~$ tail -n 6 mesh-router.log
           </p>
           <ul className="space-y-1 text-[11px] sm:text-xs">
             {logLines.map((line, i) => (
@@ -219,14 +219,19 @@ export default function MeshFailoverSim() {
           </ul>
         </div>
 
-        {/* Rain World D2 Architecture Diagram */}
+        {/* System Architecture Diagram */}
         <div className="rw-panel-recessed overflow-x-auto bg-[#0E1014] p-3">
-          <p className="mb-2 text-[11px] font-bold tracking-wider text-[#6A8496] uppercase">
-            ARCHITECTURE: /assets/diagrams/alfred-homelab-mesh.svg
-          </p>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <p className="text-[11px] font-bold tracking-wider text-[#6A8496] uppercase">
+              SYSTEM ARCHITECTURE {"//"} DUAL-NODE MESH
+            </p>
+            <span className="text-[10px] font-bold tracking-wider text-[var(--accent-ochre)] uppercase sm:hidden">
+              SWIPE TO PAN -&gt;
+            </span>
+          </div>
           <img
             src="/assets/diagrams/alfred-homelab-mesh.svg"
-            alt="Alfred dual-node AI homelab architecture diagram"
+            alt="Dual-node Linux homelab architecture diagram"
             className="h-auto w-full min-w-[680px]"
           />
         </div>

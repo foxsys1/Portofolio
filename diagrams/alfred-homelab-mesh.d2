@@ -94,28 +94,28 @@ classes: {
   }
 }
 
-ingress: "Telegram Bot & HMAC\nTailscale Ingress" {class: ochre}
+ingress: "Encrypted Client\nPrivate VPN Ingress" {class: ochre}
 
-node1: "NODE 1 · laptopold (3.2 GiB RAM)" {
+node1: "NODE A · CONTROL PLANE (3.2 GiB RAM)" {
   class: group
-  hermes: "Hermes Agent\nLCM + Reversibility Guard" {class: moss}
-  router: "BGP LLM Mesh :20129\n90 Free Routes · 9 Providers" {class: ochre}
+  runtime: "Agent Runtime\nContext Compaction + Safety Guard" {class: moss}
+  router: "BGP-Style LLM Router\n90+ Free Routes · 9 Providers" {class: ochre}
   tombstone: "EWMA Scoring & 24h Tombstones\n$0 Default Floor" {class: paper}
 }
 
-node2: "NODE 2 · oldlaptop (3.3 GiB RAM)" {
+node2: "NODE B · DATA & WORKER PLANE (3.3 GiB RAM)" {
   class: group
-  pgvector: "PostgreSQL pgvector HNSW\n+ BM25 RRF Knowledge Graph" {
+  pgvector: "PostgreSQL pgvector HNSW\n+ BM25 Hybrid Memory" {
     shape: cylinder
     class: rain
   }
-  workers: "Redis · n8n · Browserless\nSearXNG Workers" {class: paper}
-  doctor: "4-Tier SRE Doctor\nDrain3 · goss (23) · 7/7 Chaos" {class: rust}
+  workers: "Redis Queue · Isolated\nBackground Workers" {class: paper}
+  watchdog: "Self-Healing Watchdog\nHealth Probes · Chaos Suite" {class: rust}
 }
 
-ingress -> node1.hermes: "Tailscale Mesh" {class: edge}
-node1.hermes -> node1.router: "lane select" {class: edge}
+ingress -> node1.runtime: "Private VPN" {class: edge}
+node1.runtime -> node1.router: "lane select" {class: edge}
 node1.router -> node1.tombstone: "429 failover" {class: edge}
-node1.hermes -> node2.pgvector: "hybrid recall" {class: edge}
-node1.hermes -> node2.workers: "offload jobs" {class: edge}
-node2.doctor -> node1.router: "self-heal & goss" {class: edge}
+node1.runtime -> node2.pgvector: "hybrid recall" {class: edge}
+node1.runtime -> node2.workers: "offload jobs" {class: edge}
+node2.watchdog -> node1.router: "health & auto-heal" {class: edge}

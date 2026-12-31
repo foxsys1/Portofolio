@@ -7,18 +7,18 @@ import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
 
 const SLUG_LORE_LINES = [
-  "Cycle 402: laptopold humming at 3.2 GiB RAM, $0.00 spent.",
+  "Cycle 402: Dual-node Linux cluster humming on 3.2 GiB RAM, $0.00 spent.",
   "CatBoost hit 0.7491 on 3,799 dated Lichess games. Zero leakage.",
   "Press Play on Estranged: Slash's solo drops right around 0:11.",
-  "Handwritten Go/Gin in dune-api. Not a single line vibe coded.",
-  "9Router tombstones dead free models for 24h so no 429 stalls.",
-  "Drag any 3D voxel relic below to inspect the Froxel edge pass.",
+  "Layered Go/Gin in dune-api with explicit handlers, services, and JWT auth.",
+  "Dead free endpoints get quarantined for 24h so 429s never stall workflows.",
+  "Drag any 3D model below to orbit and click to trigger a light pulse.",
 ];
 
 const SENTINEL_LINES = [
-  "GOSS 23/23 OK",
+  "PROBES GREEN",
   "$0.00 MESH UP",
-  "NO VIBECODE",
+  "2 NODES ONLINE",
   "CYCLE 402 OK",
 ];
 

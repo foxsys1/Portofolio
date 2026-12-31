@@ -1,19 +1,23 @@
-# Portofolio — Yazid Ata
+# Portfolio — Yazid Ata
 
-Personal engineering portfolio of **Muhammad Arifudin Yazid Ata** (`foxsys1`) — Information Engineering at Universitas Gadjah Mada (UGM), Yogyakarta.
+Personal engineering portfolio of **Muhammad Arifudin Yazid Ata** (`foxsys1`) — Information Engineering student at Universitas Gadjah Mada (UGM), Yogyakarta.
 
 Live: [portofolio-blue-rho-28.vercel.app](https://portofolio-blue-rho-28.vercel.app)
 
-## Highlights
+## Features
 
-- **Tactile Pixel-Studio × Systems Editorial UI:** Warm Obsidian dark default + Warm Editorial Paper light toggle, local hosted studio typography (`Cabinet Grotesk`, `Satoshi`, `JetBrains Mono`).
-- **Bespoke Pixel Art Assets:** Animated 4-frame Yogyakarta homelab desk scene (`160×104`), animated pixel avatar, and 4 pixel project emblems generated deterministically via `pixelart-mcp` (Pillow + nearest-neighbor crisp rendering).
-- **Compiled System Diagrams:** Dark/light dual-node Alfred Homelab architecture and Chronological ML Pipeline SVGs compiled via `d2`.
-- **Interactive Workbenches:** Clickable homelab node hotspots, interactive `$0` BGP LLM 429-failover simulator, and measured ML benchmark switcher (Chess `0.7491` vs Elo `0.6337`, Ames `0.1135` RMSLE + logged failures, Titanic `0.841` ablation).
+- **Atmospheric Pixel RPG Interface:** Shaded Concrete dark default with a Sky Islands Overcast light toggle, paired with self-hosted typography (`Rodondo`, `Jersey 10`, `Pixelify Sans`, `Departure Mono`).
+- **Interactive 3D Models:** Orbitable project models with poster fallbacks and click-to-pulse lighting across the home page, Systems Lab, and case study routes.
+- **Audio & Synth Deck:** Integrated audio preview player alongside procedurally synthesized chiptune tracks.
+- **Systems Lab Workbenches:** Multi-provider `$0` LLM failover simulator (`429`/`503` fault injection with live log stream) and chronological ML hold-out benchmark bench (`Lichess`, `Ames Housing`, `Titanic`).
+- **Responsive Navigation:** Desktop single-row control bar and compact mobile hamburger drawer with route-change auto-close and keyboard escape support.
 
 ## Stack
 
-- Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4
+- Next.js 16 (App Router, static export)
+- React 19
+- TypeScript 5
+- Tailwind CSS 4
 
 ## Local Development
 
@@ -22,3 +26,7 @@ npm install
 npm run dev
 npm run lint && npm run build
 ```
+
+## Static Export
+
+Configured with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }` for clean static hosting with security headers defined in `vercel.json`.

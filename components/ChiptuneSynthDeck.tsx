@@ -388,17 +388,17 @@ export default function ChiptuneSynthDeck() {
 
   const footerStatusText = (() => {
     if (isAudio) {
-      if (audioError) return "AUDIO STREAM UNAVAILABLE // SWITCH TO CHIPTUNE";
-      if (playing && audioLoading) return "LOADING // 30S OFFICIAL PREVIEW";
-      if (playing) return "PLAYING // 30S OFFICIAL PREVIEW";
-      return "AUDIO PREVIEW // CLICK PLAY FOR SOLO";
+      if (audioError) return "AUDIO STREAM UNAVAILABLE // SWITCH TRACK";
+      if (playing && audioLoading) return "LOADING PREVIEW...";
+      if (playing) return "PLAYING // 30S PREVIEW";
+      return "CLICK PLAY FOR SOLO";
     }
-    return "ZZFX 8-BIT // SILENT UNTIL CLICK";
+    return "SYNTH // CLICK PLAY";
   })();
 
   return (
     <section
-      aria-label="Interactive audio preview and ZzFX chiptune deck"
+      aria-label="Music and synth audio player"
       className="rw-panel-recessed overflow-hidden"
     >
       <audio
@@ -440,7 +440,7 @@ export default function ChiptuneSynthDeck() {
               selectTrack(idx, "toggle");
             }
           }}
-          className="max-w-full min-w-0 border-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-2.5 py-1 text-xs font-bold text-[var(--accent-ochre)] uppercase"
+          className="w-full min-w-0 border-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-2.5 py-1 text-xs font-bold text-[var(--accent-ochre)] uppercase sm:w-auto sm:max-w-[260px]"
         >
           {DECK_TRACKS.map((t) => (
             <option key={t.id} value={t.id}>
@@ -502,14 +502,14 @@ export default function ChiptuneSynthDeck() {
           </div>
 
           {/* 9-Slice Stone Transport Buttons */}
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="grid w-full grid-cols-5 gap-1.5 sm:flex sm:w-auto sm:shrink-0 sm:items-center sm:gap-1">
             <button
               type="button"
               onClick={toggleMuted}
               aria-label={muted ? "Unmute audio" : "Mute audio"}
               aria-pressed={muted}
               title={muted ? "Sound: Muted" : "Sound: On"}
-              className={`rw-btn h-9 w-9 ${
+              className={`rw-btn h-10 w-full sm:h-9 sm:w-9 ${
                 muted ? "rw-btn-rust" : "rw-btn-stone"
               }`}
             >
@@ -520,7 +520,7 @@ export default function ChiptuneSynthDeck() {
               type="button"
               onClick={() => selectTrack(trackIndex - 1, "click")}
               aria-label="Previous track"
-              className="rw-btn rw-btn-stone h-9 w-9"
+              className="rw-btn rw-btn-stone h-10 w-full sm:h-9 sm:w-9"
             >
               <PixelIcon name="prev" size={14} />
             </button>
@@ -530,7 +530,7 @@ export default function ChiptuneSynthDeck() {
               onClick={handleTogglePlay}
               aria-label={playing ? "Pause track" : "Play track"}
               aria-pressed={playing}
-              className={`rw-btn h-11 w-11 ${
+              className={`rw-btn h-10 w-full sm:h-11 sm:w-11 ${
                 playing ? "rw-btn-ochre-active" : "rw-btn-stone"
               }`}
             >
@@ -541,7 +541,7 @@ export default function ChiptuneSynthDeck() {
               type="button"
               onClick={() => selectTrack(trackIndex + 1, "click")}
               aria-label="Next track"
-              className="rw-btn rw-btn-stone h-9 w-9"
+              className="rw-btn rw-btn-stone h-10 w-full sm:h-9 sm:w-9"
             >
               <PixelIcon name="forward" size={14} />
             </button>
@@ -554,7 +554,7 @@ export default function ChiptuneSynthDeck() {
               }}
               aria-label={repeat ? "Disable loop" : "Enable loop"}
               aria-pressed={repeat}
-              className={`rw-btn h-9 w-9 ${
+              className={`rw-btn h-10 w-full sm:h-9 sm:w-9 ${
                 repeat ? "rw-btn-ochre-active" : "rw-btn-stone"
               }`}
             >

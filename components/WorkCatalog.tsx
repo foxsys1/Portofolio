@@ -34,14 +34,9 @@ export default function WorkCatalog() {
         </div>
 
         <p className="max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
-          Real shipped systems, handwritten Go/Gin APIs, and leak-free ML benchmarks.
-          Zero empty n8n stubs. Zero vibe coding.
+          Shipped systems, layered Go/Gin APIs, and leak-free ML benchmarks with full
+          validation notes.
         </p>
-
-        <div className="rw-slot px-3 py-1.5 font-rpg text-xs font-bold text-[var(--accent-ochre)] uppercase">
-          <PixelIcon name="zap" size={14} />
-          <span>STATUS: BUILDING {"//"} ZERO VIBECODE</span>
-        </div>
       </header>
 
       <hr className="rw-divider-pipe" />
@@ -107,8 +102,12 @@ export default function WorkCatalog() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {filtered.map((project) => (
-            <ProjectWindowCard key={project.slug} project={project} />
+          {filtered.map((project, idx) => (
+            <ProjectWindowCard
+              key={project.slug}
+              project={project}
+              wide={filtered.length % 2 === 1 && idx === filtered.length - 1}
+            />
           ))}
         </div>
       )}

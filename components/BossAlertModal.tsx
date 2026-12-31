@@ -7,11 +7,11 @@ import { AlfredSentinelBadge } from "@/components/WanderingRpgCompanion";
 
 const SECRET_READOUT = [
   { key: "EVENT", val: "CURIOUS_VISITOR_TRIGGERED_RAIN_CYCLE" },
-  { key: "NODE_01", val: "laptopold (3.2 GiB RAM // 0% VIBECODE)" },
-  { key: "NODE_02", val: "oldlaptop (3.3 GiB RAM // pgvector UP)" },
+  { key: "CONTROL_NODE", val: "Node A (3.2 GiB RAM // Control Plane)" },
+  { key: "WORKER_NODE", val: "Node B (3.3 GiB RAM // Data & Workers)" },
   { key: "CLOUD_BILL", val: "$0.00 / MO (90+ FREE ROUTES // 9 PROVIDERS)" },
   { key: "CHESS_LIFT", val: "+11.54% OVER PURE ELO (3,799 HOLD-OUT)" },
-  { key: "VERDICT", val: "SHELTER SEALED. 23/23 GOSS GREEN." },
+  { key: "VERDICT", val: "SHELTER SEALED. ALL HEALTH PROBES GREEN." },
 ];
 
 export default function BossAlertModal() {
@@ -73,7 +73,7 @@ export default function BossAlertModal() {
                 id="boss-modal-title"
                 className="font-display text-2xl leading-none text-[var(--text-primary)] sm:text-3xl"
               >
-                ROOT@LAPTOPOLD: NICE TRY.
+                SHELTER LOCKDOWN: NICE TRY.
               </h2>
               <p className="mt-2 text-xs text-[var(--text-secondary)] sm:text-sm">
                 You pressed the rust button labeled DON&apos;T CLICK ME. Here is the
@@ -93,7 +93,7 @@ export default function BossAlertModal() {
           <div className="rw-panel-recessed mt-4 bg-[#0E1014] p-3.5 text-xs text-[#EAE6DF]">
             <p className="mb-2 flex items-center gap-2 font-bold text-[#6F8776]">
               <PixelIcon name="terminal" size={14} />
-              <span>$ cat /etc/alfred/secret-easter-egg.json</span>
+              <span>$ ./shelter-status --check</span>
             </p>
             <dl className="space-y-1.5 text-[11px] sm:text-xs">
               {SECRET_READOUT.map((row) => (

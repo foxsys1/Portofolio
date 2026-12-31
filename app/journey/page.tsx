@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function JourneyPage() {
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
+      <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
         {/* Monolithic Header */}
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
@@ -32,7 +32,7 @@ export default function JourneyPage() {
         </header>
 
         {/* UGM Education Feature Card */}
-        <section className="rw-panel-karma overflow-hidden">
+        <section className="rw-panel-concrete overflow-hidden">
           <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
             <span className="flex items-center gap-2 font-rpg text-xs font-bold uppercase">
               <PixelIcon name="trophy" size={16} />
@@ -119,7 +119,7 @@ export default function JourneyPage() {
             CORE TOOLKIT
           </h2>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
             {TOOLKIT_GROUPS.map((group) => (
               <div
                 key={group.id}
@@ -128,11 +128,11 @@ export default function JourneyPage() {
                 <div className="rw-header-strip px-4 py-2 font-rpg text-xs font-bold text-[var(--accent-ochre)] uppercase">
                   {group.title}
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-4">
-                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="flex-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {group.description}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-dashed border-[var(--border-muted)]/60 pt-3">
                     {group.items.map((tool) => (
                       <span
                         key={tool}

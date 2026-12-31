@@ -26,10 +26,12 @@ export default function ContactPanel() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const cleanName = name.trim() || "Visitor";
-    const cleanEmail = senderEmail.trim() || "(no reply address)";
+    const cleanName = name.replace(/[\r\n\t]+/g, " ").trim() || "Visitor";
+    const cleanEmail =
+      senderEmail.replace(/[\r\n\t]+/g, " ").trim() || "(no reply address)";
     const cleanMsg =
-      message.trim() || "Hey Yazid, reaching out from your portfolio.";
+      message.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "").trim() ||
+      "Hey Yazid, reaching out from your portfolio.";
     const payloadText = `From: ${cleanName} <${cleanEmail}>\n\n${cleanMsg}`;
 
     try {
@@ -47,9 +49,9 @@ export default function ContactPanel() {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
       {/* Left Column: Stacked Concrete Contact Cards */}
-      <div className="flex flex-col gap-5 lg:col-span-5">
+      <div className="flex flex-col gap-4 lg:col-span-5">
         {/* Email Card */}
         <div className="rw-panel-concrete flex items-center justify-between gap-3 p-4">
           <div className="flex min-w-0 items-center gap-4">
@@ -84,7 +86,7 @@ export default function ContactPanel() {
         <a
           href={IDENTITY.githubUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           onClick={() => sfx("click")}
           className="rw-panel-concrete flex items-center gap-4 p-4 transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
         >
@@ -116,14 +118,29 @@ export default function ContactPanel() {
           </div>
         </div>
 
+        {/* Availability Card */}
+        <div className="rw-panel-concrete flex items-center gap-4 p-4">
+          <div className="rw-panel-recessed flex h-12 w-12 shrink-0 items-center justify-center text-[var(--accent-rain)]">
+            <PixelIcon name="clock" size={22} />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold tracking-wider text-[var(--text-secondary)] uppercase">
+              AVAILABILITY
+            </p>
+            <p className="text-sm font-bold text-[var(--text-primary)]">
+              {IDENTITY.availability}
+            </p>
+          </div>
+        </div>
+
         {/* Uniform Stone Social Buttons */}
-        <div className="flex flex-wrap gap-3 pt-1">
+        <div className="mt-auto grid grid-cols-3 gap-3 pt-1">
           <a
             href={IDENTITY.githubUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             onClick={() => sfx("click")}
-            className="rw-btn rw-btn-stone h-20 w-24 flex-col gap-1.5 text-[11px]"
+            className="rw-btn rw-btn-stone h-16 w-full flex-col gap-1 text-[11px]"
           >
             <PixelIcon name="code" size={18} />
             <span>GITHUB</span>
@@ -131,9 +148,9 @@ export default function ContactPanel() {
           <a
             href={IDENTITY.linkedinUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             onClick={() => sfx("click")}
-            className="rw-btn rw-btn-stone h-20 w-24 flex-col gap-1.5 text-[11px]"
+            className="rw-btn rw-btn-stone h-16 w-full flex-col gap-1 text-[11px]"
           >
             <PixelIcon name="linkedin" size={18} />
             <span>LINKEDIN</span>
@@ -141,7 +158,7 @@ export default function ContactPanel() {
           <a
             href={`mailto:${IDENTITY.email}`}
             onClick={() => sfx("click")}
-            className="rw-btn rw-btn-stone h-20 w-24 flex-col gap-1.5 text-[11px]"
+            className="rw-btn rw-btn-stone h-16 w-full flex-col gap-1 text-[11px]"
           >
             <PixelIcon name="mail" size={18} />
             <span>EMAIL</span>
@@ -149,10 +166,10 @@ export default function ContactPanel() {
         </div>
       </div>
 
-      {/* Right Column: Karma-Framed SEND PAYLOAD Form */}
+      {/* Right Column: Concrete SEND PAYLOAD Form */}
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="rw-panel-karma flex flex-col justify-between overflow-hidden lg:col-span-7"
+        className="rw-panel-concrete flex flex-col justify-between overflow-hidden lg:col-span-7"
       >
         <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-5 py-2.5">
           <h2 className="font-rpg text-sm font-bold tracking-wider uppercase">
@@ -163,56 +180,61 @@ export default function ContactPanel() {
           </span>
         </div>
 
-        <div className="space-y-4 p-5 sm:p-7">
-          <div>
-            <label
-              htmlFor="payload-name"
-              className="mb-1.5 block text-xs font-bold tracking-wider text-[var(--text-primary)] uppercase"
-            >
-              NAME
-            </label>
-            <input
-              id="payload-name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name"
-              className="w-full border-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
-            />
-          </div>
+        <div className="flex flex-1 flex-col justify-between space-y-4 p-5 sm:p-7">
+          <div className="space-y-4">
+            <div>
+              <label
+                htmlFor="payload-name"
+                className="mb-1.5 block text-xs font-bold tracking-wider text-[var(--text-primary)] uppercase"
+              >
+                NAME
+              </label>
+              <input
+                id="payload-name"
+                type="text"
+                maxLength={100}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                className="w-full border-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              />
+            </div>
 
-          <div>
-            <label
-              htmlFor="payload-email"
-              className="mb-1.5 block text-xs font-bold tracking-wider text-[var(--text-primary)] uppercase"
-            >
-              EMAIL
-            </label>
-            <input
-              id="payload-email"
-              type="email"
-              value={senderEmail}
-              onChange={(e) => setSenderEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full border-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
-            />
-          </div>
+            <div>
+              <label
+                htmlFor="payload-email"
+                className="mb-1.5 block text-xs font-bold tracking-wider text-[var(--text-primary)] uppercase"
+              >
+                EMAIL
+              </label>
+              <input
+                id="payload-email"
+                type="email"
+                maxLength={120}
+                value={senderEmail}
+                onChange={(e) => setSenderEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full border-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              />
+            </div>
 
-          <div>
-            <label
-              htmlFor="payload-message"
-              className="mb-1.5 block text-xs font-bold tracking-wider text-[var(--text-primary)] uppercase"
-            >
-              MESSAGE
-            </label>
-            <textarea
-              id="payload-message"
-              rows={5}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Write your message here..."
-              className="w-full resize-y border-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
-            />
+            <div>
+              <label
+                htmlFor="payload-message"
+                className="mb-1.5 block text-xs font-bold tracking-wider text-[var(--text-primary)] uppercase"
+              >
+                MESSAGE
+              </label>
+              <textarea
+                id="payload-message"
+                rows={5}
+                maxLength={1500}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Write your message here..."
+                className="w-full resize-y border-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              />
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">

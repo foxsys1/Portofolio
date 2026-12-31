@@ -42,9 +42,9 @@ export default function ProfileLeftRail() {
   };
 
   return (
-    <aside className="flex flex-col gap-3.5 lg:gap-4">
+    <aside className="flex flex-col gap-4">
       {/* Karma-Framed Shelter Portrait + Quiet Oxidized Metal Plaque */}
-      <div className="mx-auto w-full max-w-[300px] lg:mx-0 lg:max-w-none">
+      <div className="mx-auto w-full max-w-[260px] lg:mx-0 lg:max-w-none">
         <div className="rw-panel-karma overflow-hidden">
           <div className="flex items-center gap-2 border-b-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-3 py-1.5">
             <span
@@ -83,8 +83,7 @@ export default function ProfileLeftRail() {
       </div>
 
       {/* Authentic Rain World Hibernation Karma & Rain-Timer Widget */}
-      <div className="flex flex-col items-center">
-        <div className="rw-panel-recessed w-full max-w-[280px] px-3.5 py-3 text-center">
+      <div className="rw-panel-recessed w-full px-3.5 py-3 text-center">
           <div className="flex items-center justify-between gap-2 text-[10px] font-bold tracking-widest text-[var(--text-secondary)] uppercase">
             <span className="font-rpg">HIBERNATION {"//"} K-0{karma}</span>
             <span className="text-[var(--accent-ochre)]">CLICK</span>
@@ -156,12 +155,6 @@ export default function ProfileLeftRail() {
           <p className="mt-2 text-[10px] font-bold tracking-wider text-[var(--text-secondary)] tabular-nums uppercase">
             CYCLE 402 {"//"} {wibTime}
           </p>
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="h-3.5 w-0 border-l-2 border-dashed border-[var(--border-muted)]"
-        />
       </div>
 
       {/* Recessed Concrete Tablet STATS.JSON */}

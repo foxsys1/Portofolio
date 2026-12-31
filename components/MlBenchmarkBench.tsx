@@ -141,7 +141,7 @@ export default function MlBenchmarkBench() {
             })}
           </div>
 
-          <div className="flex flex-col justify-between gap-4 lg:col-span-4">
+          <div className="flex flex-col gap-3.5 lg:col-span-4">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
               <div className="rw-panel-recessed p-3.5">
                 <p className="text-[10px] font-bold tracking-widest text-[var(--text-secondary)] uppercase">
@@ -161,7 +161,7 @@ export default function MlBenchmarkBench() {
               </div>
             </div>
 
-            <div className="rw-panel-recessed p-3.5">
+            <div className="rw-panel-recessed flex-1 p-3.5">
               <p className="text-[10px] font-bold tracking-widest text-[var(--accent-rain)] uppercase">
                 AUDIT TAKEAWAY
               </p>
@@ -173,9 +173,9 @@ export default function MlBenchmarkBench() {
             <a
               href={exp.repoUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               onClick={() => sfx("click")}
-              className="rw-btn rw-btn-stone px-3.5 py-2.5 text-xs"
+              className="rw-btn rw-btn-stone mt-auto px-3.5 py-2.5 text-xs"
             >
               <PixelIcon name="github" size={15} />
               <span>{exp.repoLabel}</span>

@@ -42,11 +42,11 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="flex min-h-screen flex-col antialiased">
+      <body className="flex min-h-dvh flex-col antialiased">
         <ThemeProvider>
           <MotionProvider>
             <RainWorldBackdrop />
-            <div className="relative z-10 flex min-h-screen flex-col">
+            <div className="relative z-10 flex min-h-dvh flex-col">
               <TopNav />
               <main className="flex-1">{children}</main>
               <Footer />

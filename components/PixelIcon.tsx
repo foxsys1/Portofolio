@@ -1,8 +1,6 @@
 import React from "react";
 
-// Authentic MIT pixel SVG path data sourced from:
-// - /opt/data/tools/pixelarticons/svg/*.svg (MIT)
-// - /opt/data/tools/hackernoon-pixel-icons/icons/SVG/solid/ (CC BY 4.0)
+// Pixel SVG icon paths (MIT / CC BY 4.0)
 
 const ICON_PATHS = {
   star: (
@@ -75,6 +73,9 @@ const ICON_PATHS = {
   ),
   check: (
     <path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z" />
+  ),
+  menu: (
+    <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
   ),
   close: (
     <path d="M7 19H5V17H7V19ZM19 19H17V17H19V19ZM9 15V17H7V15H9ZM17 17H15V15H17V17ZM11 15H9V13H11V15ZM15 15H13V13H15V15ZM13 13H11V11H13V13ZM11 11H9V9H11V11ZM15 11H13V9H15V11ZM9 9H7V7H9V9ZM17 9H15V7H17V9ZM7 7H5V5H7V7ZM19 7H17V5H19V7Z" />

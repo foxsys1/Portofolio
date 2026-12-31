@@ -73,6 +73,15 @@
    ========================================================================== */
 :root,
 html[data-theme="dark"] {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
   --bg-void: #0A0B0D;
   --bg-surface: #14161A;
   --bg-card: #1B1E24;

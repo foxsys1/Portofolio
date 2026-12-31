@@ -14,7 +14,9 @@ export default function Footer() {
 
   return (
     <footer className="mx-auto mt-12 w-full max-w-6xl px-4 pb-8 sm:px-6">
-      <SlugBytePatrol variant="footer" />
+      <div className="hidden sm:block">
+        <SlugBytePatrol variant="footer" />
+      </div>
       <div className="rw-panel-concrete flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3.5">
           <AlfredSentinelBadge size={44} compact />
@@ -23,16 +25,16 @@ export default function Footer() {
               YAZID ATA {"//"} 2026
             </p>
             <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              Yogyakarta, Indonesia (UTC+7) · Self-hosted Linux · Zero vibe code.
+              Yogyakarta, Indonesia (UTC+7) · Self-hosted Linux · Handcrafted.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 md:w-auto md:shrink-0 md:grid-cols-4">
           <Link
             href="/projects"
             onClick={() => sfx("nav")}
-            className="rw-btn rw-btn-stone px-3 py-1.5 text-[11px]"
+            className="rw-btn rw-btn-stone h-9 whitespace-nowrap px-3 text-[11px]"
           >
             <PixelIcon name="folder" size={14} />
             <span>PROJECTS</span>
@@ -40,7 +42,7 @@ export default function Footer() {
           <Link
             href="/lab"
             onClick={() => sfx("nav")}
-            className="rw-btn rw-btn-stone px-3 py-1.5 text-[11px]"
+            className="rw-btn rw-btn-stone h-9 whitespace-nowrap px-3 text-[11px]"
           >
             <PixelIcon name="zap" size={14} />
             <span>LAB</span>
@@ -48,9 +50,9 @@ export default function Footer() {
           <a
             href={IDENTITY.githubUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             onClick={() => sfx("click")}
-            className="rw-btn rw-btn-stone px-3 py-1.5 text-[11px]"
+            className="rw-btn rw-btn-stone h-9 whitespace-nowrap px-3 text-[11px]"
           >
             <PixelIcon name="github" size={14} />
             <span>GITHUB</span>
@@ -58,9 +60,9 @@ export default function Footer() {
           <a
             href={IDENTITY.linkedinUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             onClick={() => sfx("click")}
-            className="rw-btn rw-btn-stone px-3 py-1.5 text-[11px]"
+            className="rw-btn rw-btn-stone h-9 whitespace-nowrap px-3 text-[11px]"
           >
             <PixelIcon name="linkedin" size={14} />
             <span>LINKEDIN</span>
