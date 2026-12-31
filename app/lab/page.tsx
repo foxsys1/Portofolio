@@ -2,52 +2,40 @@ import type { Metadata } from "next";
 import PageTransition from "@/components/PageTransition";
 import MeshFailoverSim from "@/components/MeshFailoverSim";
 import MlBenchmarkBench from "@/components/MlBenchmarkBench";
+import ArcadeSoundboard from "@/components/ArcadeSoundboard";
+import PixelIcon from "@/components/PixelIcon";
 
 export const metadata: Metadata = {
-  title: "Engineering Lab",
+  title: "Interactive Lab",
   description:
-    "Interactive dual-node BGP LLM failover simulator, CRT architecture diagrams, and leak-free ML benchmark audits.",
+    "Neo-brutalist interactive engineering lab: BGP $0 LLM mesh failover simulator, Lichess/Ames/Titanic hold-out benchmark bench, and pixel-art ZzFX arcade soundboard.",
 };
 
 export default function LabPage() {
   return (
     <PageTransition>
-      <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
-        <header className="pixel-box p-5 sm:p-6">
-          <p className="font-pixel-ui text-xs text-[var(--accent)]">
-            {"// LAB :: ARCHITECTURE & BENCHMARKS"}
-          </p>
-          <h1 className="font-pixel-display mt-3 text-[clamp(1.1rem,2.2vw,1.65rem)] leading-[1.6] text-[var(--ink)]">
-            HOMELAB &amp; ML AUDIT WORKSTATION
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-[var(--ink-muted)]">
-            Simulate 429 rate-limit spikes across my $0 BGP LLM mesh, inspect the leak-free ML
-            pipeline topology, and compare engineered models against zero-ML baselines.
+      <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
+        <header className="space-y-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="nb-box flex h-12 w-12 items-center justify-center bg-[#50E3C2] text-[#101010]">
+              <PixelIcon name="zap" size={26} />
+            </div>
+            <h1 className="font-display flex flex-wrap items-center gap-3 text-xl leading-relaxed text-[var(--ink)] sm:text-3xl">
+              <span>PIXEL</span>{" "}
+              <span className="inline-block -rotate-2 border-4 border-[var(--border)] bg-[#50E3C2] px-3 py-1.5 text-[#101010] shadow-[5px_5px_0_var(--shadow-color)]">
+                LAB
+              </span>
+            </h1>
+          </div>
+          <p className="max-w-2xl text-sm text-[var(--ink-muted)] sm:text-base">
+            Interactive simulations of my real homelab failover mesh, tabular ML
+            benchmarks with honest failures, and the ZzFX 8-bit synth powering this site.
           </p>
         </header>
 
         <MeshFailoverSim />
-
-        {/* ML Pipeline CRT Diagram Frame */}
-        <section className="pixel-box p-4 sm:p-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="font-pixel-ui text-xs text-[var(--accent)]">
-              {"// VERIFICATION TOPOLOGY: ML-PIPELINE-CRT.SVG"}
-            </p>
-            <span className="font-pixel-term text-lg text-[var(--gold)]">
-              CHRONOLOGICAL SPLIT + IN-FOLD ENCODING
-            </span>
-          </div>
-          <div className="pixel-box-dark overflow-x-auto p-3">
-            <img
-              src="/diagrams/ml-pipeline-crt.svg"
-              alt="CRT architecture diagram of the leak-free ML benchmark pipeline from 20 GB Lichess PGN streaming ingest through chronological hold-out split and zero-ML baseline audit"
-              className="h-auto w-full min-w-[640px]"
-            />
-          </div>
-        </section>
-
         <MlBenchmarkBench />
+        <ArcadeSoundboard />
       </div>
     </PageTransition>
   );

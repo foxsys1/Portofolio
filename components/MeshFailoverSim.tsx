@@ -1,147 +1,224 @@
 "use client";
 
 import { useState } from "react";
-import { MESH_STAGES } from "@/lib/data";
-import { useCrt } from "@/components/CrtProvider";
+import { MESH_PROVIDERS } from "@/lib/data";
+import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
 
-export default function MeshFailoverSim() {
-  const [selectedId, setSelectedId] = useState<string>("mesh");
-  const [spikeMode, setSpikeMode] = useState<boolean>(false);
-  const { triggerSfx } = useCrt();
+type FaultState = "OK" | "429" | "503";
 
-  const current = MESH_STAGES.find((s) => s.id === selectedId) ?? MESH_STAGES[2];
+const NEXT_FAULT: Record<FaultState, FaultState> = {
+  OK: "429",
+  "429": "503",
+  "503": "OK",
+};
+
+export default function MeshFailoverSim() {
+  const { sfx } = useTheme();
+  const [faults, setFaults] = useState<Record<string, FaultState>>({});
+  const [logLines, setLogLines] = useState<string[]>([
+    "[boot] 9Router BGP mesh ready · 9 free providers · paid_gate=LOCKED ($0.00)",
+    "[probe] EWMA latency ranking complete · primary route: GitHub Models (420ms)",
+  ]);
+
+  const getStatus = (id: string): FaultState => faults[id] ?? "OK";
+
+  const healthyProviders = MESH_PROVIDERS.filter((p) => getStatus(p.id) === "OK");
+  const activeRoute = healthyProviders[0] ?? null;
+  const healthyModels = healthyProviders.reduce((sum, p) => sum + p.models, 0);
+  const totalModels = MESH_PROVIDERS.reduce((sum, p) => sum + p.models, 0);
+
+  const cycleProvider = (id: string, name: string) => {
+    const prev = getStatus(id);
+    const next = NEXT_FAULT[prev];
+    setFaults((old) => ({ ...old, [id]: next }));
+
+    if (next === "OK") {
+      sfx("recover");
+      setLogLines((old) => [
+        `[200 OK] ${name} tombstone cleared · rejoined free pool`,
+        ...old.slice(0, 5),
+      ]);
+    } else {
+      sfx("failover");
+      const nextHealthy = MESH_PROVIDERS.find(
+        (p) => p.id !== id && (faults[p.id] ?? "OK") === "OK"
+      );
+      setLogLines((old) => [
+        `[${next} FAULT] ${name} quarantined (24h TTL) -> rerouted to ${
+          nextHealthy ? nextHealthy.name : "QUEUE_FALLBACK ($0)"
+        }`,
+        ...old.slice(0, 5),
+      ]);
+    }
+  };
+
+  const injectStorm = () => {
+    const nextFaults: Record<string, FaultState> = {
+      github: "429",
+      nvidia: "503",
+      gemini: "429",
+      groq: "429",
+    };
+    setFaults(nextFaults);
+    sfx("alert");
+    setLogLines((old) => [
+      "[STORM] 4/9 providers hit 429/503 -> traffic failed over to Cerebras (145ms) · $0.00 spent",
+      ...old.slice(0, 5),
+    ]);
+  };
+
+  const restoreAll = () => {
+    setFaults({});
+    sfx("confirm");
+    setLogLines((old) => [
+      `[RESTORE] All 9 free providers healthy (${totalModels}/${totalModels} models online)`,
+      ...old.slice(0, 5),
+    ]);
+  };
 
   return (
-    <section aria-labelledby="mesh-sim-heading" className="pixel-box p-4 sm:p-6">
-      <div className="flex flex-col gap-4 border-b-2 border-[var(--border-strong)] pb-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="font-pixel-ui text-xs text-[var(--accent)]">
-            {"// LIVE ARCHITECTURE TOPOLOGY"}
-          </p>
-          <h2
-            id="mesh-sim-heading"
-            className="font-pixel-display mt-2 text-base leading-relaxed text-[var(--ink)] sm:text-lg"
-          >
-            DUAL-NODE BGP LLM MESH
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-[var(--ink-muted)]">
-            Inspect each stage of Alfred&apos;s $0 homelab control plane or trigger a simulated 429
-            rate-limit spike to watch automatic tombstoning and failover.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            const next = !spikeMode;
-            setSpikeMode(next);
-            triggerSfx(next ? "alert" : "confirm");
-          }}
-          aria-pressed={spikeMode}
-          className={`pixel-btn shrink-0 text-xs ${
-            spikeMode
-              ? "!border-[var(--warm)] !bg-[var(--coral)] !text-[var(--gold-bright)]"
-              : "!border-[var(--gold)] !text-[var(--gold-bright)]"
-          }`}
-        >
-          <PixelIcon name={spikeMode ? "status-error" : "alert"} size={16} />
-          <span>{spikeMode ? "429 SPIKE ACTIVE (RESET)" : "SIMULATE 429 SPIKE"}</span>
-        </button>
-      </div>
-
-      {/* CRT-Framed D2 Architecture Diagram */}
-      <div className="pixel-box-dark mt-5 overflow-x-auto p-3">
-        <div className="mb-2 flex items-center justify-between text-xs">
-          <span className="font-pixel-ui text-[var(--ink-muted)]">
-            DIAGRAM: ALFRED-ARCHITECTURE-CRT.SVG
-          </span>
-          <span
-            className={`font-pixel-ui ${
-              spikeMode ? "text-[var(--warm)]" : "text-[var(--accent)]"
-            }`}
-          >
-            {spikeMode ? "STATE: FAILOVER ROUTING" : "STATE: 90/90 FREE HEALTHY"}
+    <section
+      aria-labelledby="mesh-sim-heading"
+      className="nb-card overflow-hidden bg-[var(--paper)]"
+    >
+      {/* Blue Retro OS Window Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[var(--border)] bg-[#4A90E2] px-4 py-2.5 text-white">
+        <div className="flex items-center gap-2">
+          <PixelIcon name="terminal" size={16} />
+          <span className="text-xs font-bold tracking-wider uppercase">
+            $0.00 // BGP LLM MESH SIMULATOR
           </span>
         </div>
-        <img
-          src="/diagrams/alfred-architecture-crt.svg"
-          alt="CRT architecture diagram of Alfred dual-node homelab connecting Tailscale ingress, laptopold Hermes Agent and BGP LLM Mesh, and oldlaptop Postgres pgvector and SRE Doctor"
-          className="h-auto w-full min-w-[640px]"
-        />
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#50E3C2]" />
+          <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#F8E71C]" />
+          <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#FF554D]" />
+        </div>
       </div>
 
-      {/* 4 Equal-Height Retro Stage Modules */}
-      <div
-        data-equal-row="mesh-stages"
-        className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {MESH_STAGES.map((stage) => {
-          const active = stage.id === current.id;
-          return (
-            <button
-              key={stage.id}
-              type="button"
-              onClick={() => {
-                setSelectedId(stage.id);
-                triggerSfx("select");
-              }}
-              aria-pressed={active}
-              className={`flex h-full flex-col justify-between border-2 p-3.5 text-left transition-colors ${
-                active
-                  ? "border-[var(--accent)] bg-[var(--surface-2)]"
-                  : "border-[var(--border-strong)] bg-[var(--surface)] hover:border-[var(--ink-muted)]"
-              }`}
+      <div className="space-y-5 p-4 sm:p-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2
+              id="mesh-sim-heading"
+              className="font-display text-sm leading-relaxed text-[var(--ink)] sm:text-base"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-pixel-ui text-xs text-[var(--gold-bright)]">
-                    STAGE {stage.step}
-                  </span>
-                  <PixelIcon
-                    name={spikeMode && stage.id === "mesh" ? "status-warn" : "status-online"}
-                    size={16}
-                  />
-                </div>
-                <p className="mt-2 font-pixel-ui text-xs leading-snug text-[var(--ink)]">
-                  {stage.title}
-                </p>
-                <p className="mt-1.5 text-xs text-[var(--ink-muted)]">{stage.node}</p>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {stage.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className="border border-[var(--border-strong)] bg-[var(--bg)] px-1.5 py-0.5 font-pixel-term text-sm leading-none text-[var(--ink-muted)]"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </button>
-          );
-        })}
-      </div>
+              429 / 503 FAULT INJECTION
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-xs text-[var(--ink-muted)] sm:text-sm">
+              Click any free provider pill to cycle HEALTHY → 429 → 503. Paid routes stay
+              fail-closed at $0.00/mo.
+            </p>
+          </div>
 
-      {/* Live VT323 Terminal Stream */}
-      <div className="pixel-box-dark mt-5 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-strong)] pb-2">
-          <span className="font-pixel-ui text-xs text-[var(--accent)]">
-            root@laptopold:~# // {current.node}
-          </span>
-          <span className="font-pixel-ui text-xs text-[var(--ink-muted)]">
-            {current.title}
-          </span>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={injectStorm}
+              className="nb-btn bg-[#FF554D] px-3 py-2 text-xs text-white"
+            >
+              <PixelIcon name="warning" size={14} />
+              <span>INJECT 429 STORM</span>
+            </button>
+            <button
+              type="button"
+              onClick={restoreAll}
+              className="nb-btn bg-[#50E3C2] px-3 py-2 text-xs text-[#101010]"
+            >
+              <PixelIcon name="check" size={14} />
+              <span>RESTORE ALL</span>
+            </button>
+          </div>
         </div>
 
-        <p className="mt-3 text-sm text-[var(--ink)]">{current.detail}</p>
+        {/* Live KPI Strip */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="nb-box bg-[#FFFBE4] p-3 text-[#101010]">
+            <p className="text-[10px] font-bold tracking-widest uppercase">ACTIVE ROUTE</p>
+            <p className="mt-1 font-display text-xs leading-snug">
+              {activeRoute ? activeRoute.name : "QUEUE HOLD"}
+            </p>
+          </div>
+          <div className="nb-box bg-[#50E3C2] p-3 text-[#101010]">
+            <p className="text-[10px] font-bold tracking-widest uppercase">FREE MODELS UP</p>
+            <p className="mt-1 font-display text-xs leading-snug tabular-nums">
+              {healthyModels} / {totalModels}
+            </p>
+          </div>
+          <div className="nb-box bg-[#F8E71C] p-3 text-[#101010]">
+            <p className="text-[10px] font-bold tracking-widest uppercase">INFERENCE BILL</p>
+            <p className="mt-1 font-display text-xs leading-snug">$0.00 / MO</p>
+          </div>
+        </div>
 
-        <div className="mt-3 border-2 border-[var(--border)] bg-[var(--bg)] p-3 font-pixel-term text-lg leading-snug sm:text-xl">
-          <p className="text-[var(--gold-bright)]">{current.command}</p>
-          <p className={`mt-1 ${spikeMode ? "text-[var(--warm)]" : "text-[var(--accent)]"}`}>
-            {spikeMode ? current.failoverLog : current.normalLog}
-            <span className="pixel-cursor ml-1.5" aria-hidden="true" />
+        {/* 9 Interactive Provider Pills */}
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {MESH_PROVIDERS.map((p) => {
+            const st = getStatus(p.id);
+            const isActive = activeRoute?.id === p.id;
+            const bg =
+              st === "OK"
+                ? isActive
+                  ? "bg-[#50E3C2] text-[#101010]"
+                  : "bg-[var(--paper-alt)] text-[var(--ink)]"
+                : st === "429"
+                  ? "bg-[#F8E71C] text-[#101010]"
+                  : "bg-[#FF554D] text-white";
+
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => cycleProvider(p.id, p.name)}
+                aria-pressed={st !== "OK"}
+                className={`nb-btn flex w-full flex-col items-start justify-between gap-1 p-3 text-left ${bg}`}
+              >
+                <div className="flex w-full items-center justify-between gap-2">
+                  <span className="text-xs font-bold">{p.name}</span>
+                  <span className="border-2 border-[#101010] bg-[#FFFEFA] px-1.5 py-0.5 text-[10px] font-bold text-[#101010]">
+                    {st === "OK" ? (isActive ? "PRIMARY" : "OK") : st}
+                  </span>
+                </div>
+                <span className="text-[10px] font-bold opacity-85">
+                  {p.models} models · {p.latencyMs}ms · {p.lane}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Live Mesh Terminal Log */}
+        <div className="nb-box bg-[#101010] p-3.5 text-xs text-[#F4F4F0]">
+          <p className="mb-2 font-bold text-[#50E3C2]">
+            root@laptopold:~# tail -n 6 /var/log/9router-mesh.log
           </p>
+          <ul className="space-y-1 font-mono text-[11px] sm:text-xs">
+            {logLines.map((line, i) => (
+              <li
+                key={`${i}-${line.slice(0, 12)}`}
+                className={
+                  line.startsWith("[429") || line.startsWith("[503") || line.startsWith("[STORM")
+                    ? "text-[#F8E71C]"
+                    : "text-[#F4F4F0]"
+                }
+              >
+                &gt; {line}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Framed Neo-Brutalist D2 Architecture Diagram */}
+        <div className="nb-box overflow-x-auto bg-[#FFFEFA] p-3">
+          <p className="mb-2 text-[11px] font-bold tracking-wider text-[#101010] uppercase">
+            ARCHITECTURE: /assets/diagrams/alfred-homelab-mesh.svg
+          </p>
+          <img
+            src="/assets/diagrams/alfred-homelab-mesh.svg"
+            alt="Alfred dual-node AI homelab architecture diagram"
+            className="h-auto w-full min-w-[680px]"
+          />
         </div>
       </div>
     </section>

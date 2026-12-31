@@ -1,0 +1,129 @@
+direction: right
+
+vars: {
+  d2-config: {
+    pad: 24
+  }
+}
+
+classes: {
+  yellow: {
+    style: {
+      fill: "#F8E71C"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  blue: {
+    style: {
+      fill: "#4A90E2"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  mint: {
+    style: {
+      fill: "#50E3C2"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  coral: {
+    style: {
+      fill: "#FF554D"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  pink: {
+    style: {
+      fill: "#FF79C6"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  paper: {
+    style: {
+      fill: "#FFFEFA"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  group: {
+    style: {
+      fill: "#F4F4F0"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  edge: {
+    style: {
+      stroke: "#101010"
+      stroke-width: 3
+      font: mono
+      bold: true
+      font-color: "#101010"
+    }
+  }
+}
+
+ingress: "Telegram Bot & HMAC\nTailscale Ingress" {class: yellow}
+
+node1: "NODE 1 · laptopold (3.2 GiB RAM)" {
+  class: group
+  hermes: "Hermes Agent\nLCM + Reversibility Guard" {class: mint}
+  router: "BGP LLM Mesh :20129\n90 Free Routes · 9 Providers" {class: yellow}
+  tombstone: "EWMA Scoring & 24h Tombstones\n$0 Default Floor" {class: pink}
+}
+
+node2: "NODE 2 · oldlaptop (3.3 GiB RAM)" {
+  class: group
+  pgvector: "PostgreSQL pgvector HNSW\n+ BM25 RRF Knowledge Graph" {
+    shape: cylinder
+    class: blue
+  }
+  workers: "Redis · n8n · Browserless\nSearXNG Workers" {class: paper}
+  doctor: "4-Tier SRE Doctor\nDrain3 · goss (23) · 7/7 Chaos" {class: coral}
+}
+
+ingress -> node1.hermes: "Tailscale Mesh" {class: edge}
+node1.hermes -> node1.router: "lane select" {class: edge}
+node1.router -> node1.tombstone: "429 failover" {class: edge}
+node1.hermes -> node2.pgvector: "hybrid recall" {class: edge}
+node1.hermes -> node2.workers: "offload jobs" {class: edge}
+node2.doctor -> node1.router: "self-heal & goss" {class: edge}

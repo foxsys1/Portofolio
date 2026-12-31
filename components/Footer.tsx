@@ -2,76 +2,72 @@
 
 import Link from "next/link";
 import { IDENTITY } from "@/lib/data";
-import { useCrt } from "@/components/CrtProvider";
+import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
 
 export default function Footer() {
-  const { setPaletteOpen, triggerSfx } = useCrt();
+  const { sfx } = useTheme();
 
   return (
-    <footer className="mt-16 bg-[var(--surface-2)]">
-      <div className="pixel-divider" aria-hidden="true" />
-      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3">
-          <img
-            src="/pixel/yazid-avatar.png"
-            width={36}
-            height={36}
-            alt="Yazid Ata pixel mark"
-            className="pixelated h-9 w-9 border-2 border-[var(--border-strong)] bg-[var(--bg)]"
-          />
+    <footer className="mx-auto mt-14 w-full max-w-6xl px-4 pb-8 sm:px-6">
+      <div className="nb-card flex flex-col gap-5 bg-[var(--paper)] p-5 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3.5">
+          <div className="nb-box flex h-12 w-12 shrink-0 items-center justify-center bg-[#F8E71C] p-1">
+            <img
+              src="/assets/pixel-pop/mascot-alfred.png"
+              width={40}
+              height={40}
+              alt="Alfred pixel mascot"
+              className="pixelated h-9 w-9"
+            />
+          </div>
           <div>
-            <p className="font-pixel-ui text-xs text-[var(--ink)]">
-              © 2026 YAZID ATA // YOGYAKARTA (UTC+7)
+            <p className="font-display text-[11px] leading-relaxed text-[var(--ink)]">
+              YAZID ATA // 2026
             </p>
-            <p className="font-pixel-term text-lg leading-tight text-[var(--ink-muted)]">
-              BUILT ON SELF-HOSTED LINUX INFRASTRUCTURE · ZERO CLOUD LOCK-IN
+            <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+              Yogyakarta, Indonesia (UTC+7) · Self-hosted Linux · Zero vibe code.
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setPaletteOpen(true)}
-            className="pixel-btn !min-h-[40px] text-xs"
+          <Link
+            href="/projects"
+            onClick={() => sfx("nav")}
+            className="nb-btn bg-[#F8E71C] px-3 py-2 text-[11px] text-[#101010]"
           >
-            <PixelIcon name="terminal" size={16} />
-            <span>[CTRL+K] TERMINAL</span>
-          </button>
-
+            <PixelIcon name="folder" size={14} />
+            <span>PROJECTS</span>
+          </Link>
+          <Link
+            href="/lab"
+            onClick={() => sfx("nav")}
+            className="nb-btn bg-[#50E3C2] px-3 py-2 text-[11px] text-[#101010]"
+          >
+            <PixelIcon name="zap" size={14} />
+            <span>LAB</span>
+          </Link>
           <a
             href={IDENTITY.githubUrl}
             target="_blank"
             rel="noreferrer"
-            onClick={() => triggerSfx("select")}
-            className="pixel-btn !min-h-[40px] text-xs"
-            aria-label="GitHub profile"
+            onClick={() => sfx("click")}
+            className="nb-btn bg-[#334155] px-3 py-2 text-[11px] text-white"
           >
-            <PixelIcon name="github" size={16} />
+            <PixelIcon name="github" size={14} />
             <span>GITHUB</span>
           </a>
-
           <a
             href={IDENTITY.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            onClick={() => triggerSfx("select")}
-            className="pixel-btn !min-h-[40px] text-xs"
-            aria-label="LinkedIn profile"
+            onClick={() => sfx("click")}
+            className="nb-btn bg-[#4A90E2] px-3 py-2 text-[11px] text-white"
           >
-            <PixelIcon name="linkedin" size={16} />
+            <PixelIcon name="linkedin" size={14} />
             <span>LINKEDIN</span>
           </a>
-
-          <Link
-            href="/lab"
-            onClick={() => triggerSfx("select")}
-            className="pixel-btn !min-h-[40px] text-xs"
-          >
-            <PixelIcon name="shield" size={16} />
-            <span>LAB</span>
-          </Link>
         </div>
       </div>
     </footer>

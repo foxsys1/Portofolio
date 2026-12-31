@@ -1,9 +1,13 @@
+export type ComicColor = "blue" | "coral" | "pink" | "yellow" | "mint" | "cream";
+
 export interface Identity {
   fullName: string;
+  firstName: string;
+  lastName: string;
   shortName: string;
-  roleTitle: string;
-  headline: string;
-  lead: string;
+  roleBanner: string;
+  stickerText: string;
+  bio: string;
   affiliation: string;
   institution: string;
   location: string;
@@ -16,63 +20,83 @@ export interface Identity {
   availability: string;
 }
 
-export interface ProofStat {
-  id: string;
-  value: string;
+export interface RolePill {
   label: string;
+  color: Exclude<ComicColor, "cream">;
+}
+
+export interface ProfileStat {
+  key: string;
+  value: string;
+  tone?: "default" | "blue" | "online";
+}
+
+export type WorkCategory =
+  | "ALL"
+  | "HOMELAB & AI"
+  | "ML & DATA"
+  | "BACKEND & GO"
+  | "FRONTEND & UGM";
+
+export interface ExtraRepo {
+  label: string;
+  url: string;
+  note: string;
+}
+
+export interface ProjectMetricRow {
+  label: string;
+  value: string;
   detail: string;
 }
 
-export type WorkCategory = "All" | "AI & Systems" | "ML Benchmarks" | "Backend & Web";
-
-export interface CaseStudySections {
-  problem: string;
-  architecture: string;
-  verification: string;
-  outcome: string;
+export interface SubModule {
+  id: string;
+  title: string;
+  role: string;
+  period: string;
+  detail: string;
+  repoUrl?: string;
 }
 
 export interface WorkProject {
   slug: string;
-  numeral: string;
-  questCode: string;
-  statusBadge: "LIVE" | "VERIFIED" | "SHIPPED" | "ACTIVE";
+  appId: string;
+  barColor: Exclude<ComicColor, "cream">;
+  category: Exclude<WorkCategory, "ALL">;
+  badge: string;
   title: string;
-  category: Exclude<WorkCategory, "All">;
-  spriteSrc: string;
-  spriteAlt: string;
-  featured?: boolean;
   tagline: string;
   summary: string;
-  keyMetric: { label: string; value: string };
-  highlights: { label: string; value: string }[];
-  tags: string[];
+  proofLine: string;
+  bannerSrc: string;
+  bannerAlt: string;
+  diagramSrc: string;
+  diagramAlt: string;
+  techStack: string[];
+  featured?: boolean;
   repoUrl?: string;
   repoLabel?: string;
-  liveUrl?: string;
-  diagramBase?: string;
-  sections: CaseStudySections;
-  chessBars?: { name: string; score: string; pct: number; best?: boolean }[];
-  subItems?: {
-    id: string;
-    title: string;
-    role: string;
-    period?: string;
-    detail: string;
-    repoUrl?: string;
-  }[];
+  labLink?: string;
+  extraRepos?: ExtraRepo[];
+  metrics: ProjectMetricRow[];
+  sections: {
+    problem: string;
+    architecture: string;
+    verification: string;
+    outcome: string;
+  };
+  honestTradeoffs: string[];
+  subModules?: SubModule[];
 }
 
-export interface MeshStage {
+export interface MeshProvider {
   id: string;
-  step: string;
-  node: string;
-  title: string;
-  detail: string;
-  tools: string[];
-  command: string;
-  normalLog: string;
-  failoverLog: string;
+  name: string;
+  models: number;
+  latencyMs: number;
+  lane: string;
+  priority: number;
 }
 
 export interface MlExperiment {
@@ -85,10 +109,10 @@ export interface MlExperiment {
   primaryLabel: string;
   baselineMetric: string;
   baselineLabel: string;
+  validationBadge: string;
   summary: string;
   repoUrl: string;
   repoLabel: string;
-  validationBadge: string;
   findings: {
     label: string;
     value: string;
@@ -106,23 +130,26 @@ export interface ExperienceItem {
   role: string;
   context: string;
   outcome: string;
+  color: Exclude<ComicColor, "cream">;
   current?: boolean;
 }
 
 export interface ToolkitGroup {
-  id: "systems" | "ai-ml" | "backend-web";
+  id: string;
   title: string;
+  color: Exclude<ComicColor, "cream">;
   description: string;
-  items: { name: string; iconSlug?: string }[];
+  items: string[];
 }
 
 export const IDENTITY: Identity = {
   fullName: "Muhammad Arifudin Yazid Ata",
+  firstName: "YAZID",
+  lastName: "ATA",
   shortName: "Yazid Ata",
-  roleTitle: "AI Systems & Backend Engineer",
-  headline: "I build self-hosted AI systems & leak-free ML.",
-  lead:
-    "Information Engineering student at UGM, Yogyakarta. I engineer resilient multi-node agent infrastructure on constrained Linux hardware, Go & TypeScript APIs, and tabular ML pipelines audited against zero-ML baselines.",
+  roleBanner: "INF. ENG. @ UGM",
+  stickerText: "NO VIBECODE · REAL PROOF",
+  bio: "Information Engineering student at UGM, Yogyakarta. I run a dual-node Linux homelab at $0/mo inference cost, hand-write Go/Gin APIs without vibe coding, and benchmark tabular ML pipelines against zero-ML baselines with failures logged openly.",
   affiliation: "Information Engineering @ UGM",
   institution: "Universitas Gadjah Mada (UGM)",
   location: "Yogyakarta, Indonesia",
@@ -131,373 +158,438 @@ export const IDENTITY: Identity = {
   githubUrl: "https://github.com/foxsys1",
   githubHandle: "github.com/foxsys1",
   linkedinUrl: "https://linkedin.com/in/yazid-ata",
-  linkedinHandle: "/in/yazid-ata",
-  availability: "Open for freelance & paid internships",
+  linkedinHandle: "linkedin.com/in/yazid-ata",
+  availability: "Open for freelance & internships",
 };
 
-export const HERO_STATS: ProofStat[] = [
-  {
-    id: "mesh-routes",
-    value: "90+",
-    label: "Free LLM Routes",
-    detail: "9 providers · $0 BGP mesh failover",
-  },
-  {
-    id: "chess-acc",
-    value: "0.7491",
-    label: "Chess Hold-out Acc",
-    detail: "CatBoost vs 0.6337 Elo baseline (+11.5%)",
-  },
-  {
-    id: "lichess-stream",
-    value: "38,148",
-    label: "Lichess Games Parsed",
-    detail: "20 GB PGN stream · 3,799 chronological test",
-  },
-  {
-    id: "ugm-shipped",
-    value: "3",
-    label: "UGM Platforms Led",
-    detail: "FindIT! UGM · KPU KMTETI · GDGOC",
-  },
+export const ROLE_PILLS: RolePill[] = [
+  { label: "HOMELAB ARCHITECT", color: "pink" },
+  { label: "ML ENGINEER", color: "blue" },
+  { label: "GO & NEXT.JS", color: "coral" },
+  { label: "UGM YOGYAKARTA", color: "yellow" },
+];
+
+export const PROFILE_STATS: ProfileStat[] = [
+  { key: "CHESS_HOLDOUT", value: "74.91%", tone: "blue" },
+  { key: "MESH_COST", value: "$0.00/MO", tone: "default" },
+  { key: "FREE_MODELS", value: "90+", tone: "default" },
+  { key: "LOC", value: "YOGYAKARTA // UTC+7", tone: "default" },
+  { key: "STATUS", value: "ONLINE", tone: "online" },
+];
+
+export const TECH_ARSENAL: string[] = [
+  "Go",
+  "Gin",
+  "GORM",
+  "TypeScript",
+  "Next.js",
+  "Python",
+  "CatBoost",
+  "PostgreSQL",
+  "Docker",
+  "Linux",
+  "Tailscale",
+  "Tailwind CSS",
+  "Redis",
+  "Flutter",
+];
+
+export const WORK_CATEGORIES: WorkCategory[] = [
+  "ALL",
+  "HOMELAB & AI",
+  "ML & DATA",
+  "BACKEND & GO",
+  "FRONTEND & UGM",
 ];
 
 export const WORK_PROJECTS: WorkProject[] = [
   {
-    slug: "alfred-ai-homelab",
-    numeral: "01",
-    questCode: "Q-01",
-    statusBadge: "LIVE",
-    title: "Alfred: Dual-Node AI Homelab & BGP LLM Mesh",
-    category: "AI & Systems",
-    spriteSrc: "/pixel/emblem-alfred.png",
-    spriteAlt: "Pixel art server rack emblem for Alfred AI Homelab",
-    featured: true,
+    slug: "alfred-homelab-mesh",
+    appId: "000",
+    barColor: "blue",
+    category: "HOMELAB & AI",
+    badge: "HOMELAB",
+    title: "ALFRED DUAL-NODE AI HOMELAB",
     tagline:
-      "Self-hosted autonomous agent infrastructure running on two 3.2 GiB Linux laptops with a $0 9-provider failover router and self-healing SRE doctor.",
+      "Two constrained Linux laptops running a $0/mo BGP-style LLM router across 90+ free models, hybrid pgvector memory, and a self-healing SRE doctor.",
     summary:
-      "Engineered across two low-RAM Linux servers connected via Tailscale. Combines a custom BGP-style LLM mesh router across 90 free models (9 providers), a Postgres pgvector + BM25 knowledge graph, lossless context compaction, and a 4-tier Drain3/CBR self-healing SRE doctor.",
-    keyMetric: { label: "Routing Floor", value: "$0 default · 90 free models" },
-    highlights: [
-      { label: "Hardware Budget", value: "3.2 GiB + 3.3 GiB RAM (Docker)" },
-      { label: "Memory Layer", value: "Postgres pgvector HNSW + BM25 RRF" },
-      { label: "SRE Verification", value: "goss (23 checks) + 7/7 chaos tests" },
+      "Control and worker planes split across laptopold (3.2 GiB) and oldlaptop (3.3 GiB) over Tailscale, with 9-provider failover, Drain3 CBR SRE healing, 23 goss checks, and chaos tests.",
+    proofLine: "90+ FREE MODELS · $0.00/MO · 23 GOSS CHECKS",
+    bannerSrc: "/assets/pixel-pop/banner-alfred-mesh.png",
+    bannerAlt: "Pixel art illustration of Alfred dual-node Linux homelab mesh",
+    diagramSrc: "/assets/diagrams/alfred-homelab-mesh.svg",
+    diagramAlt: "Neo-brutalist D2 architecture diagram for Alfred dual-node homelab mesh",
+    techStack: ["Linux", "Docker", "Tailscale", "PostgreSQL", "pgvector", "Python"],
+    featured: true,
+    labLink: "/lab",
+    metrics: [
+      { label: "Node 01 (laptopold)", value: "3.2 GiB RAM", detail: "Hermes Agent + 9Router BGP mesh" },
+      { label: "Node 02 (oldlaptop)", value: "3.3 GiB RAM", detail: "pgvector HNSW + BM25 + Redis + SearXNG" },
+      { label: "Inference Cost Floor", value: "$0.00 / mo", detail: "90+ free routes across 9 providers" },
+      { label: "Verification Harness", value: "23 goss checks", detail: "Static infra asserts + 7/7 chaos bench" },
     ],
-    tags: ["Linux", "Docker", "Tailscale", "PostgreSQL", "pgvector", "Python", "n8n"],
-    diagramBase: "alfred-architecture",
     sections: {
       problem:
-        "Autonomous AI agents break quickly on free-tier APIs: single endpoints hit rate limits (429), long sessions blow context windows, and silent service failures cause hallucinated status reports.",
+        "Free-tier LLM APIs drop connections, hit 429 rate limits mid-workflow, and fail silently. On 3.2 GiB Linux hardware, bloated stacks OOM fast and unverified agents hallucinate service health.",
       architecture:
-        "Split control and worker planes across two constrained Linux nodes over Tailscale. Node 1 runs Hermes Agent (lossless context compaction + reversibility guard hook) and a custom 96 MiB BGP-style LLM mesh router scoring 90 free routes across 9 providers with 24h dead-model tombstoning. Node 2 runs PostgreSQL (pgvector HNSW + BM25 hybrid knowledge graph), Redis queues, Browserless Chromium, SearXNG, and n8n.",
+        "Split the stack over Tailscale. laptopold runs Hermes Agent with lossless compaction plus a custom BGP-style LLM router scoring 90+ free routes across 9 providers using EWMA latency and 24h tombstoning. oldlaptop handles PostgreSQL (pgvector HNSW + BM25 hybrid KG), Redis, Browserless Chromium, SearXNG, and n8n.",
       verification:
-        "Enforced a Hypothesis-Zero DevOps harness: 23 static goss infrastructure and negative-auth assertions, a 7-fault chaos benchmark suite, an anti-hallucination output verifier, and a 4-tier autonomous SRE doctor backed by Drain3 log distillation and pgvector case-based reasoning.",
+        "Added 23 static goss assertions (including negative-auth checks), a 7-fault chaos benchmark suite, and a 4-tier Drain3/CBR SRE doctor that rolls back bad edits and quarantines dead upstream models automatically.",
       outcome:
-        "Runs unattended 24/7 in Yogyakarta at $0 default inference spend while orchestrating research, code edits, design assets (including the pixel art and D2 diagrams on this portfolio), and audited deployments.",
+        "Runs unattended 24/7 in Yogyakarta at $0 default inference spend while powering research, code audits, asset generation, and the exact D2 diagrams and pixel art on this portfolio.",
     },
+    honestTradeoffs: [
+      "Strict 3.2 GiB RAM ceiling forced aggressive container trimming, swap tuning, and rejecting heavy observability suites in favor of goss + lightweight health checks.",
+      "Free-tier provider endpoints rotate and throttle constantly; the router enforces 24h dead-model tombstoning and keeps paid routes fail-closed so surprise bills never happen.",
+      "Automated SRE repairs can loop on transient network drops, so the guard hook caps auto-repair attempts and escalates loudly to Telegram instead of masking faults.",
+    ],
   },
   {
-    slug: "chess-move-predictor",
-    numeral: "02",
-    questCode: "Q-02",
-    statusBadge: "VERIFIED",
-    title: "Lichess 20 GB Chess Move Predictor",
-    category: "ML Benchmarks",
-    spriteSrc: "/pixel/emblem-chess.png",
-    spriteAlt: "Pixel art chess knight and evaluation bar emblem",
-    featured: true,
+    slug: "chess-move-prediction",
+    appId: "001",
+    barColor: "coral",
+    category: "ML & DATA",
+    badge: "ML STUDY",
+    title: "LICHESS 20 GB CHESS PREDICTOR",
     tagline:
-      "Chronological hold-out study proving engineered move-20 board geometry beats pure Elo rating math by +11.54% across 20 GB of streamed games.",
+      "Chronological hold-out study proving move-20 board geometry beats pure Elo rating math by +11.54% across 20 GB of streamed games.",
     summary:
-      "Streamed the 20 GB April 2017 Lichess PGN archive with python-chess, extracting move-20 positional features across 38,148 training games and locking the last 3,799 games into a strict timestamped hold-out to prevent future rating leakage.",
-    keyMetric: { label: "CatBoost Hold-out", value: "0.7491 vs 0.6337 Elo" },
-    highlights: [
-      { label: "Corpus Streamed", value: "20 GB Lichess PGN Archive" },
-      { label: "Split Discipline", value: "38,148 train / 3,799 dated test" },
-      { label: "Lift Over Elo", value: "+0.1154 accuracy on hold-out" },
-    ],
-    tags: ["Python", "CatBoost", "python-chess", "Scikit-Learn", "Streaming ETL"],
+      "Streamed the 20 GB Apr 2017 Lichess PGN archive with python-chess. CatBoost hit 0.7491 accuracy on 3,799 timestamp-locked hold-out games versus 0.6337 for the Elo rating rule.",
+    proofLine: "CATBOOST 0.7491 VS ELO 0.6337 (+11.54%)",
+    bannerSrc: "/assets/pixel-pop/banner-chess-ml.png",
+    bannerAlt: "Pixel art illustration of chess board and ML evaluation bar",
+    diagramSrc: "/assets/diagrams/chess-move-prediction.svg",
+    diagramAlt: "Neo-brutalist D2 pipeline diagram for Lichess chess move prediction",
+    techStack: ["Python", "CatBoost", "python-chess", "Scikit-Learn", "Streaming ETL"],
+    featured: true,
     repoUrl: "https://github.com/foxsys1/chess_analysis",
     repoLabel: "foxsys1/chess_analysis",
-    diagramBase: "ml-pipeline",
+    metrics: [
+      { label: "CatBoost Hold-out", value: "0.7491", detail: "Engineered move-20 positional features" },
+      { label: "Ensemble Variant", value: "0.7486", detail: "Within 0.0005 of standalone CatBoost" },
+      { label: "Elo Rule (0-ML Floor)", value: "0.6337", detail: "Pure rating-gap deterministic baseline" },
+      { label: "Corpus Split", value: "38,148 / 3,799", detail: "Chronological lock on 20 GB PGN stream" },
+    ],
     sections: {
       problem:
-        "Random train-test splits on chess archives quietly leak future player Elo trajectories and opening meta backward in time, inflating apparent model performance.",
+        "Random train-test splits on Lichess archives leak future player ratings and opening meta backward in time, inflating headline accuracy numbers with signal a real predictor never gets.",
       architecture:
-        "Built a memory-safe streaming PGN parser using python-chess to extract move-20 board geometry, material balance, king safety, and activity features directly from the 20 GB archive without loading it into RAM.",
+        "Built a streaming PGN parser using python-chess so the 20 GB April 2017 archive never loads into memory at once. Extracted move-20 material balance, king safety, piece activity, and pawn structure.",
       verification:
-        "Locked the final 3,799 games strictly by timestamp and evaluated every model against transparent zero-ML floors: Majority White (0.5135), deterministic Elo Rating Rule (0.6337), and a Logistic learning curve (0.6676).",
+        "Locked the final 3,799 games strictly by timestamp and evaluated against deterministic zero-ML baselines: Majority White (0.5135), Elo Rating Rule (0.6337), and Logistic learning curve (0.6676).",
       outcome:
-        "CatBoost reached 0.7491 accuracy (with an ensemble right beside it at 0.7486), proving +11.54 percentage points of real positional lift over rating math alone.",
+        "CatBoost reached 0.7491 (+0.1154 lift over Elo math alone), confirming engineered board geometry captures real win-probability signal beyond player rating gaps.",
     },
-    chessBars: [
-      { name: "CatBoost (Engineered)", score: "0.7491", pct: 95, best: true },
-      { name: "Ensemble Variant", score: "0.7486", pct: 94.5 },
-      { name: "Logistic Curve (38k)", score: "0.6676", pct: 81 },
-      { name: "Elo Rating Rule (0-ML)", score: "0.6337", pct: 74 },
-      { name: "Majority White (0-ML)", score: "0.5135", pct: 54 },
+    honestTradeoffs: [
+      "An earlier random split inflated validation accuracy by leaking recurring players and future Elo trajectories; switching to a chronological cut dropped the number but made it trustworthy.",
+      "Parsing 20 GB of raw PGN text sequentially takes wall-clock time on laptop CPUs, so feature extraction was narrowed to move-20 snapshots instead of full multi-ply engine search.",
     ],
   },
   {
-    slug: "go-gin-and-campus-apis",
-    numeral: "03",
-    questCode: "Q-03",
-    statusBadge: "SHIPPED",
-    title: "Go/Gin REST Architecture & Full-Stack APIs",
-    category: "Backend & Web",
-    spriteSrc: "/pixel/emblem-api.png",
-    spriteAlt: "Pixel art terminal REST API emblem",
-    featured: true,
+    slug: "dune-api",
+    appId: "002",
+    barColor: "pink",
+    category: "BACKEND & GO",
+    badge: "GO / GIN",
+    title: "DUNE-API (HANDWRITTEN GO REST)",
     tagline:
-      "Clean-architecture Go/Gin CRUD APIs, GDGOC UGM backend services, and Flutter mobile clients built around explicit contracts.",
+      "Handwritten Go, Gin, GORM, PostgreSQL, and JWT authentication REST API, built line by line with zero vibe coding.",
     summary:
-      "Designed layered backend architectures separating handlers, services, repositories, middleware, and Swagger specs in Go/Gin, alongside TypeScript REST APIs and Flutter clients for GDGOC UGM and KosCheck.",
-    keyMetric: { label: "Stack Span", value: "Go / Gin · TypeScript · Flutter" },
-    highlights: [
-      { label: "Go Backend", value: "Gin + GORM + Middleware + Swagger" },
-      { label: "GDGOC UGM", value: "TypeScript API + Hackathon Flutter FE" },
-      { label: "Mobile Client", value: "KosCheck & HRIS Flutter Interfaces" },
+      "Clean layered Go backend separating handlers, services, repositories, bcrypt + JWT auth middleware, and PostgreSQL persistence. Zero generated boilerplate mystery glue.",
+    proofLine: "GO · GIN · GORM · POSTGRES · JWT · NO VIBECODE",
+    bannerSrc: "/assets/pixel-pop/banner-dune-api.png",
+    bannerAlt: "Pixel art illustration of Dune-inspired Go Gin REST API desert server",
+    diagramSrc: "/assets/diagrams/dune-api.svg",
+    diagramAlt: "Neo-brutalist D2 architecture diagram for dune-api Go Gin backend",
+    techStack: ["Go", "Gin", "GORM", "PostgreSQL", "JWT", "REST API"],
+    featured: true,
+    repoUrl: "https://github.com/foxsys1/dune-api",
+    repoLabel: "foxsys1/dune-api",
+    metrics: [
+      { label: "Language & Router", value: "Go + Gin", detail: "Explicit HTTP routing and typed DTOs" },
+      { label: "ORM & Storage", value: "GORM + Postgres", detail: "Relational schema & clean repository boundary" },
+      { label: "Authentication", value: "JWT + bcrypt", detail: "Signed bearer middleware & protected routes" },
+      { label: "Craft Standard", value: "Handwritten", detail: "Zero vibe coding, clear error envelopes" },
     ],
-    tags: ["Go", "Gin", "TypeScript", "Next.js", "Flutter", "REST API"],
-    repoUrl: "https://github.com/foxsys1/go-gin-anime-api-assignment",
-    repoLabel: "foxsys1/go-gin-anime-api-assignment",
     sections: {
       problem:
-        "Student backend projects frequently mix HTTP handlers, database queries, and ad-hoc JSON responses into one brittle file, making frontend/mobile integration painful.",
+        "Most scaffolded CRUD APIs mix SQL queries, password hashing, and HTTP response formatting inside single handlers. When auth bugs or validation errors happen, debugging turns into guesswork.",
       architecture:
-        "Structured clean-layer REST backends (`cmd/`, `internal/handlers`, `service`, `repository`, `middleware`, `pkg/response`) with OpenAPI/Swagger documentation in Go/Gin, and typed TypeScript endpoints for GDGOC UGM web and Flutter mobile consumers.",
+        "Structured explicit Go packages separating transport handlers, business services, GORM repositories, database setup, and JWT auth middleware. Every endpoint enforces typed request structs and consistent JSON error envelopes.",
       verification:
-        "Standardized response envelopes, input validation, Makefile test/build targets, and live Vercel API deployments so client apps consume deterministic contracts.",
+        "Tested protected vs unauthenticated routes, token parsing failures, invalid payloads, and clean PostgreSQL persistence paths manually end-to-end.",
       outcome:
-        "Delivered reusable backend templates for cohort assignments and production API-backed student apps across Flutter and Next.js.",
+        "A readable, maintainable Go REST backend written by hand from first principles, proving backend fundamentals without hiding behind generated templates or AI-slop glue.",
     },
-    subItems: [
+    honestTradeoffs: [
+      "Writing every handler, repository interface, and JWT middleware by hand takes longer upfront than prompting a scaffold generator, but leaves zero mystery code when something fails.",
+      "Intentionally scoped to clean REST + Postgres + JWT essentials rather than bolting on speculative microservices or message brokers a small API does not need.",
+    ],
+  },
+  {
+    slug: "ml-benchmarks",
+    appId: "003",
+    barColor: "yellow",
+    category: "ML & DATA",
+    badge: "BENCHMARKS",
+    title: "AMES HOUSING & TITANIC ML",
+    tagline:
+      "Honest tabular ML benchmarks with 5-fold CV, in-fold target encoding, zero-ML baselines, and logged model failures.",
+    summary:
+      "Ames Housing (CatBoost 0.1135 RMSLE vs Ridge 0.1182, logged Lasso 0.3993 failure) and Titanic (CatBoost 0.841 vs 0.773 rule, rejected Cabin Deck feature ablation).",
+    proofLine: "AMES 0.1135 (LASSO 0.3993 FAIL) · TITANIC 0.841",
+    bannerSrc: "/assets/pixel-pop/banner-ml-benchmarks.png",
+    bannerAlt: "Pixel art illustration of housing charts and tabular ML benchmarks",
+    diagramSrc: "/assets/diagrams/ml-benchmarks.svg",
+    diagramAlt: "Neo-brutalist D2 diagram showing Ames and Titanic CV evaluation pipelines",
+    techStack: ["Python", "CatBoost", "Scikit-Learn", "Pandas", "NumPy", "5-Fold CV"],
+    featured: true,
+    repoUrl: "https://github.com/foxsys1/ames_housing_dataset",
+    repoLabel: "foxsys1/ames_housing_dataset",
+    extraRepos: [
       {
-        id: "go-gin",
-        title: "Go / Gin Anime CRUD API",
+        label: "foxsys1/titanic_dataset",
+        url: "https://github.com/foxsys1/titanic_dataset",
+        note: "6-step in-fold ablation ladder & rejected Deck feature",
+      },
+    ],
+    metrics: [
+      { label: "Ames CatBoost", value: "0.1135 RMSLE", detail: "Best of 8 tuned regressors (5-fold CV)" },
+      { label: "Ames Ridge / Lasso", value: "0.1182 / 0.3993", detail: "Logged Lasso over-regularization collapse" },
+      { label: "Titanic CatBoost", value: "0.841 acc", detail: "Smoothed in-fold ticket survival rates" },
+      { label: "Titanic Deck Ablation", value: "0.835 (REJ.)", detail: "Dropped CV from 0.839; pruned from final" },
+    ],
+    sections: {
+      problem:
+        "Textbook Kaggle notebooks routinely hide target leakage, omit zero-ML baselines, and quietly delete failed models so their charts look neat.",
+      architecture:
+        "For Ames Housing, ran 8 regressors via RandomizedSearchCV on identical engineered features under 5-fold CV. For Titanic, built a 6-step incremental ablation ladder computing ticket-group survival rates strictly inside each fold.",
+      verification:
+        "Kept deterministic zero-ML baselines (Gender + Class 0.773 on Titanic; Ridge 0.1182 linear anchor on Ames) and preserved failed runs directly in the benchmark report.",
+      outcome:
+        "Ames CatBoost reached 0.1135 RMSLE while flagging Lasso/ElasticNet collapsing to 0.3993 mean-prediction. Titanic reached 0.841 CV after pruning the noisy Cabin Deck feature.",
+    },
+    honestTradeoffs: [
+      "Lasso and ElasticNet collapsed to 0.3993 RMSLE under the initial alpha grid, over-shrinking coefficients straight to the mean log price. Keeping that failure visible was more useful than quietly deleting it.",
+      "Cabin Deck looked intuitively helpful on Titanic, but adding it dropped 5-fold CV from 0.839 to 0.835 due to sparse missingness, so it was explicitly rejected.",
+    ],
+  },
+  {
+    slug: "ugm-systems",
+    appId: "004",
+    barColor: "mint",
+    category: "FRONTEND & UGM",
+    badge: "UGM & APIS",
+    title: "UGM APIS & FRONTEND SYSTEMS",
+    tagline:
+      "Production campus platforms, layered Go/Gin starter APIs, GDGOC UGM services, and Flutter mobile clients built with real teams.",
+    summary:
+      "Covers go-gin-anime-api-assignment, gdgoc-ugm-api, and hris-emyx-mobileFE alongside frontend leadership at FindIT! UGM and KPU KMTETI elections.",
+    proofLine: "FINDIT! UGM · KPU KMTETI · GDGOC · FLUTTER",
+    bannerSrc: "/assets/pixel-pop/banner-ugm-systems.png",
+    bannerAlt: "Pixel art illustration of UGM web platforms, Go APIs, and mobile screens",
+    diagramSrc: "/assets/diagrams/ugm-systems.svg",
+    diagramAlt: "Neo-brutalist D2 diagram of UGM APIs, mobile clients, and campus web platforms",
+    techStack: ["Next.js", "TypeScript", "Go", "Gin", "Flutter", "Tailwind CSS"],
+    repoUrl: "https://github.com/foxsys1/go-gin-anime-api-assignment",
+    repoLabel: "foxsys1/go-gin-anime-api-assignment",
+    extraRepos: [
+      {
+        label: "foxsys1/gdgoc-ugm-api",
+        url: "https://github.com/foxsys1/gdgoc-ugm-api",
+        note: "TypeScript backend API for GDGOC UGM",
+      },
+      {
+        label: "foxsys1/hris-emyx-mobileFE",
+        url: "https://github.com/foxsys1/hris-emyx-mobileFE",
+        note: "Flutter HRIS mobile frontend client",
+      },
+    ],
+    metrics: [
+      { label: "FindIT! UGM", value: "Frontend Lead", detail: "2025 - Present · architecture & PR reviews" },
+      { label: "KPU KMTETI", value: "Head of FE", detail: "2024 - 2025 · faculty election web app" },
+      { label: "GDGOC UGM", value: "API + Client", detail: "2025 - 2026 · TS API & hackathon apps" },
+      { label: "DTETI Training", value: "Instructor", detail: "2024 · frontend fundamentals cohort" },
+    ],
+    sections: {
+      problem:
+        "Student engineering projects fail during handoffs and launch spikes: inconsistent API contracts stall mobile clients, and unreviewed PRs break registration or voting pages on day one.",
+      architecture:
+        "Standardized clean-layer Go/Gin assignment templates, typed TypeScript endpoints for GDGOC UGM, structured Flutter client screens (HRIS Emyx), and component-driven Next.js platforms for FindIT! UGM and KPU KMTETI.",
+      verification:
+        "Enforced strict TypeScript boundaries, predictable response envelopes, pre-merge build checks, and mobile-first QA before every election or event release.",
+      outcome:
+        "Shipped calm, reliable launches across student cohorts and competitions while giving junior contributors clear starter repos and review habits.",
+    },
+    honestTradeoffs: [
+      "Campus election and competition portals get zero soft-launch grace period; strict PR review checklists slowed down early merges but kept launch weeks regression-free.",
+      "Coordinating web and Flutter clients across student schedules meant locking API contracts early even when backend features stayed intentionally lean.",
+    ],
+    subModules: [
+      {
+        id: "go-gin-anime",
+        title: "go-gin-anime-api-assignment",
         role: "Backend Architecture & Template",
         period: "2026",
-        detail: "Clean layered Go + Gin + GORM + Swagger starter with auth/CORS/logging middleware and standardized JSON envelopes.",
+        detail: "Layered Go + Gin + GORM CRUD API with middleware, Swagger docs, and clean JSON response envelopes.",
         repoUrl: "https://github.com/foxsys1/go-gin-anime-api-assignment",
       },
       {
-        id: "gdgoc-api",
-        title: "GDGOC UGM API & Hackathon Client",
-        role: "Backend API & Mobile/Web FE",
+        id: "gdgoc-ugm-api",
+        title: "gdgoc-ugm-api",
+        role: "TypeScript Backend API",
         period: "2025 - 2026",
-        detail: "Deployed TypeScript backend endpoints paired with Flutter storefront and hackathon frontend workflows.",
+        detail: "REST backend services built for GDGOC UGM study cases and hackathon web/mobile clients.",
         repoUrl: "https://github.com/foxsys1/gdgoc-ugm-api",
       },
       {
-        id: "koscheck",
-        title: "KosCheck & HRIS Mobile FE",
-        role: "Flutter Client + REST Contract",
+        id: "hris-emyx",
+        title: "hris-emyx-mobileFE",
+        role: "Flutter Mobile Client",
         period: "2025 - 2026",
-        detail: "Structured student boarding-house inspection app and mobile HRIS screens backed by typed REST endpoints.",
+        detail: "Mobile HRIS frontend screens wired against typed REST endpoints for student team workflows.",
         repoUrl: "https://github.com/foxsys1/hris-emyx-mobileFE",
       },
-    ],
-  },
-  {
-    slug: "ugm-campus-platforms",
-    numeral: "04",
-    questCode: "Q-04",
-    statusBadge: "ACTIVE",
-    title: "FindIT! UGM & KPU KMTETI Production Platforms",
-    category: "Backend & Web",
-    spriteSrc: "/pixel/emblem-campus.png",
-    spriteAlt: "Pixel art monitor grid emblem for UGM campus platforms",
-    featured: true,
-    tagline:
-      "Leading frontend engineering, PR standards, and high-traffic launch weeks for UGM faculty elections and annual IT events.",
-    summary:
-      "Owned frontend architecture and code reviews for FindIT! UGM (Frontend & Team Lead) and shipped the KPU KMTETI faculty election platform end-to-end as Head of Frontend under real student traffic spikes.",
-    keyMetric: { label: "Leadership", value: "Frontend Lead & Head of FE" },
-    highlights: [
-      { label: "FindIT! UGM", value: "Frontend & Team Lead (2025 - Present)" },
-      { label: "KPU KMTETI", value: "Head of Frontend (2024 - 2025)" },
-      { label: "DTETI Training", value: "Frontend Instructor (2024)" },
-    ],
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PR Review", "Team Lead"],
-    sections: {
-      problem:
-        "Campus elections and national IT competition portals get zero soft-launch grace period: registration and voting surges hit immediately while multiple student contributors merge PRs in parallel.",
-      architecture:
-        "Established strict TypeScript component boundaries, predictable state management, responsive mobile-first flows, and structured pull-request review checklists across contributors.",
-      verification:
-        "Ran pre-merge typecheck, build verification, and end-to-end voter/registration flow audits ahead of every launch window.",
-      outcome:
-        "Delivered calm, zero-drama launches for UGM student elections and annual IT events, forging the verification discipline I apply to distributed systems and ML today.",
-    },
-    subItems: [
       {
-        id: "findit",
-        title: "FindIT! UGM",
-        role: "Frontend & Team Lead",
-        period: "2025 - Present",
-        detail: "Student services web platform for UGM's annual IT competition. Own component architecture and contributor code reviews.",
-      },
-      {
-        id: "kpu",
-        title: "KPU KMTETI",
-        role: "Head of Frontend",
-        period: "2024 - 2025",
-        detail: "Faculty student election platform built from wireframe through voter verification flows and launch week.",
+        id: "campus-leads",
+        title: "FindIT! UGM & KPU KMTETI",
+        role: "Frontend & Team Lead / Head of FE",
+        period: "2024 - Present",
+        detail: "Led UI architecture, PR standards, and high-traffic launch weeks for UGM annual IT competition and faculty elections.",
       },
     ],
   },
 ];
 
-export const MESH_STAGES: MeshStage[] = [
-  {
-    id: "ingress",
-    step: "01",
-    node: "Tailscale Mesh",
-    title: "Telegram & HMAC Webhooks",
-    detail:
-      "Commands, cron jobs, and Beszel/n8n alerts enter through authenticated Tailscale endpoints with zero raw ports exposed to the public internet.",
-    tools: ["Telegram Bot", "HMAC Webhooks", "Tailscale Funnel"],
-    command: "$ curl -s http://100.92.45.117:20129/health/mesh",
-    normalLog: "200 OK · mesh=healthy · healthy_free=90/90 · paid_gate=LOCKED ($0)",
-    failoverLog: "200 OK · ingress queued · alert dispatched to Telegram (/mesh status)",
-  },
-  {
-    id: "hermes",
-    step: "02",
-    node: "laptopold (3.2 GiB)",
-    title: "Hermes Agent + Lossless Context",
-    detail:
-      "Executes multi-turn tool chains with LCM lossless compaction, AST codebase indexing, and a fail-closed reversibility guard hook.",
-    tools: ["Hermes v1.0.8", "hermes-lcm", "reversibility-guard"],
-    command: "$ alfred-eval --fast && hermes hooks doctor",
-    normalLog: "5/5 PASSED (0.03s) · MEMORY.md=1182/2200B · hooks=healthy",
-    failoverLog: "repair_guard: attempt #1 locked -> preflight verified -> resuming turn",
-  },
-  {
-    id: "mesh",
-    step: "03",
-    node: "laptopold :20129",
-    title: "BGP-Style $0 LLM Mesh Router",
-    detail:
-      "Scores 90 free candidates across 9 providers via EWMA latency and success rate, separating fast chat from deep tool-calling lanes.",
-    tools: ["9Router", "EWMA Scoring", "24h Tombstones"],
-    command: "$ router.select(lane='reason-free', sticky_ttl='30m')",
-    normalLog: "route=gh/gpt-4.1 · ttft=1.42s · finish_reason=stop · cost=$0.00",
-    failoverLog: "429 on gemini -> tombstoned 15m -> rotated to nvidia/nemotron-ultra · 200 OK ($0.00)",
-  },
-  {
-    id: "oldlaptop",
-    step: "04",
-    node: "oldlaptop (3.3 GiB)",
-    title: "Postgres pgvector KG & SRE Doctor",
-    detail:
-      "Hybrid HNSW + BM25 memory recall, Drain3 log clustering, and 4-tier deterministic self-healing with automatic git rollback.",
-    tools: ["pgvector HNSW", "Drain3 CBR", "goss (23 checks)"],
-    command: "$ alfred-tool-bench --smoke && alfred-doctor status",
-    normalLog: "goss=23/23 PASS · pgvector=UP (384d) · chaos=7/7 caught · RAM=1.4GiB free",
-    failoverLog: "doctor Tier-1: quarantined dead provider -> reloaded mesh -> goss 23/23 GREEN",
-  },
+export const MESH_PROVIDERS: MeshProvider[] = [
+  { id: "github", name: "GitHub Models", models: 14, latencyMs: 420, lane: "reason-free", priority: 1 },
+  { id: "nvidia", name: "NVIDIA NIM", models: 18, latencyMs: 560, lane: "tool-free", priority: 2 },
+  { id: "gemini", name: "Gemini Free", models: 6, latencyMs: 390, lane: "fast-free", priority: 3 },
+  { id: "groq", name: "Groq LPU", models: 11, latencyMs: 180, lane: "fast-free", priority: 4 },
+  { id: "cerebras", name: "Cerebras", models: 5, latencyMs: 145, lane: "fast-free", priority: 5 },
+  { id: "openrouter", name: "OpenRouter Free", models: 16, latencyMs: 740, lane: "fallback", priority: 6 },
+  { id: "mistral", name: "Mistral Free", models: 7, latencyMs: 510, lane: "reason-free", priority: 7 },
+  { id: "cloudflare", name: "Workers AI", models: 9, latencyMs: 330, lane: "edge-free", priority: 8 },
+  { id: "sambanova", name: "SambaNova", models: 6, latencyMs: 260, lane: "fast-free", priority: 9 },
 ];
 
 export const ML_EXPERIMENTS: MlExperiment[] = [
   {
     id: "chess",
     numeral: "01",
-    shortLabel: "Chess · 0.7491",
+    shortLabel: "LICHESS · 0.7491",
     name: "Lichess Move-20 Outcome Predictor",
     dataset: "20 GB Apr 2017 PGN stream · 38,148 train / 3,799 chronological test",
     primaryMetric: "0.7491",
     primaryLabel: "CatBoost Hold-out",
     baselineMetric: "0.6337",
-    baselineLabel: "Elo Rating Rule (0-ML)",
+    baselineLabel: "Elo Rule (0-ML)",
+    validationBadge: "CHRONOLOGICAL SPLIT · ZERO LEAKAGE",
     summary:
-      "Streamed 20 GB of raw Lichess games with python-chess and evaluated engineered move-20 board geometry strictly forward in time against deterministic zero-ML baselines.",
+      "Streamed 20 GB of raw Lichess games with python-chess and evaluated move-20 positional geometry strictly forward in time.",
     repoUrl: "https://github.com/foxsys1/chess_analysis",
     repoLabel: "foxsys1/chess_analysis",
-    validationBadge: "Chronological Split · Zero Leakage",
     findings: [
-      { label: "CatBoost (Engineered)", value: "0.7491 acc", pct: 95, note: "+0.1154 lift over pure Elo math on dated hold-out" },
+      { label: "CatBoost (Engineered)", value: "0.7491 acc", pct: 95, note: "+11.54% lift over pure Elo math on dated hold-out" },
       { label: "Ensemble Variant", value: "0.7486 acc", pct: 94, note: "Within 0.0005 of standalone CatBoost" },
       { label: "Logistic Curve (38k)", value: "0.6676 acc", pct: 80, note: "Linear baseline on identical chronological split" },
       { label: "Elo Rating Rule (0-ML)", value: "0.6337 acc", pct: 72, note: "Deterministic rating-gap floor" },
-      { label: "Majority White (0-ML)", value: "0.5135 acc", pct: 54, note: "Class-balance floor" },
+      { label: "Majority White (0-ML)", value: "0.5135 acc", pct: 54, note: "Class-balance sanity floor" },
     ],
     takeaway:
-      "Timestamped splitting prevented future player-rating leakage and proved positional geometry adds genuine signal beyond Elo.",
+      "Timestamped splitting prevented future Elo leakage and proved positional geometry adds real predictive power beyond rating gaps.",
   },
   {
     id: "ames",
     numeral: "02",
-    shortLabel: "Ames · 0.1135",
+    shortLabel: "AMES · 0.1135",
     name: "Ames Housing Regression (8 Regressors)",
-    dataset: "8 tuned models · identical engineered features · 5-fold CV · 1,459 test rows",
+    dataset: "8 tuned models · identical engineered features · 5-fold CV",
     primaryMetric: "0.1135",
     primaryLabel: "CatBoost RMSLE",
     baselineMetric: "0.1182",
     baselineLabel: "Ridge Baseline",
+    validationBadge: "5-FOLD CV · FAILURE LOGGED",
     summary:
-      "Benchmarked eight regressors via RandomizedSearchCV on identical features under 5-fold CV, logging failure modes openly alongside winning models.",
+      "Benchmarked eight regressors on identical features with RandomizedSearchCV, keeping the broken Lasso run visible.",
     repoUrl: "https://github.com/foxsys1/ames_housing_dataset",
     repoLabel: "foxsys1/ames_housing_dataset",
-    validationBadge: "5-Fold CV · Failure Logged",
     findings: [
       { label: "CatBoost Regressor", value: "0.1135 RMSLE", pct: 94, note: "Lowest 5-fold CV error across all 8 regressors" },
-      { label: "Ridge (L2 Linear)", value: "0.1182 RMSLE", pct: 88, note: "Clean regularized linear benchmark" },
-      { label: "Lasso & ElasticNet (Failure)", value: "0.3993 RMSLE", pct: 32, note: "Over-regularized to predicting the mean log price", isFailure: true },
+      { label: "Ridge (L2 Linear)", value: "0.1182 RMSLE", pct: 88, note: "Strong regularized linear anchor" },
+      {
+        label: "Lasso & ElasticNet (FAIL)",
+        value: "0.3993 RMSLE",
+        pct: 32,
+        note: "Over-regularized to predicting the mean log price under initial alpha grid",
+        isFailure: true,
+      },
     ],
     takeaway:
-      "Keeping failed runs visible caught total coefficient shrinkage at 0.3993 RMSLE under the initial alpha grid instead of cherry-picking.",
+      "Logging the 0.3993 collapse openly caught total coefficient shrinkage instead of cherry-picking only green bars.",
   },
   {
     id: "titanic",
     numeral: "03",
-    shortLabel: "Titanic · 0.841",
+    shortLabel: "TITANIC · 0.841",
     name: "Titanic In-Fold Ablation Ladder",
     dataset: "891 rows · 5-fold CV · 6-step incremental feature ablation",
     primaryMetric: "0.841",
     primaryLabel: "CatBoost 5-Fold CV",
     baselineMetric: "0.773",
     baselineLabel: "Gender + Class Rule",
+    validationBadge: "IN-FOLD ENCODING · ABLATED",
     summary:
-      "Built a 6-step ablation ladder computing target-derived ticket survival rates strictly inside each CV fold and pruning features that hurt generalization.",
+      "Computed target-derived ticket survival rates strictly inside each CV fold and pruned features that hurt generalization.",
     repoUrl: "https://github.com/foxsys1/titanic_dataset",
     repoLabel: "foxsys1/titanic_dataset",
-    validationBadge: "In-Fold Encoding · Ablated",
     findings: [
       { label: "Full Pipeline (CatBoost)", value: "0.841 acc", pct: 92, note: "Smoothed in-fold ticket survival rates, zero leakage" },
-      { label: "Cabin Deck Feature (Rejected)", value: "0.835 acc", pct: 82, note: "Dropped CV from 0.839; pruned from final model", isFailure: true },
-      { label: "Gender + Class Rule (0-ML)", value: "0.773 acc", pct: 74, note: "Deterministic domain floor kept on every experiment" },
+      {
+        label: "Cabin Deck Feature (REJECTED)",
+        value: "0.835 acc",
+        pct: 80,
+        note: "Dropped CV from 0.839 to 0.835; pruned from final model",
+        isFailure: true,
+      },
+      { label: "Gender + Class Rule (0-ML)", value: "0.773 acc", pct: 72, note: "Deterministic domain floor kept on every run" },
     ],
     takeaway:
-      "Computing target encodings strictly inside folds eliminated optimistic CV bias and caught noisy features before shipping.",
+      "In-fold encoding wiped out optimistic CV bias and caught sparse noisy features before shipping.",
   },
 ];
 
 export const EXPERIENCE_LIST: ExperienceItem[] = [
   {
     index: "01",
-    period: "2025 – Present",
+    period: "2025 - PRESENT",
     org: "FindIT! UGM",
     role: "Frontend & Team Lead",
     context: "Yogyakarta",
-    outcome: "Lead student services web architecture, typed component standards, and contributor PR reviews.",
+    outcome:
+      "Lead student services web architecture, typed component standards, and contributor PR reviews for UGM's annual IT competition.",
+    color: "blue",
     current: true,
   },
   {
     index: "02",
-    period: "2025 – 2026",
+    period: "2025 - 2026",
     org: "GDGOC UGM",
     role: "Backend API & Study Case Contributor",
     context: "Community",
-    outcome: "Built deployed TypeScript APIs, storefront checkout flows, and Flutter hackathon/KosCheck clients.",
+    outcome:
+      "Built TypeScript backend endpoints (gdgoc-ugm-api), checkout flows, and Flutter hackathon/HRIS clients.",
+    color: "mint",
   },
   {
     index: "03",
-    period: "2024 – 2025",
+    period: "2024 - 2025",
     org: "KPU KMTETI",
     role: "Head of Frontend",
     context: "Faculty",
-    outcome: "Owned the faculty student election web app from layout spec through voter flows and launch week.",
+    outcome:
+      "Owned the faculty student election web app from layout spec through voter verification flows and launch week.",
+    color: "coral",
   },
   {
     index: "04",
@@ -505,63 +597,45 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     org: "DTETI Training",
     role: "Frontend Instructor",
     context: "Teaching",
-    outcome: "Taught web engineering fundamentals to a UGM student cohort and handed off the production starter repo.",
+    outcome:
+      "Taught web engineering fundamentals to a UGM student cohort and handed off the production starter repository.",
+    color: "yellow",
   },
   {
     index: "05",
     period: "2023",
     org: "Pentas Tunggal",
     role: "Web & Visual Systems",
-    context: "Project",
-    outcome: "Shipped the production website and visual identity for a campus stage production.",
+    context: "Campus Production",
+    outcome:
+      "Shipped the production website and visual identity for a campus stage production.",
+    color: "pink",
   },
 ];
 
 export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   {
-    id: "systems",
-    title: "AI Systems & Infrastructure",
-    description: "Self-hosted Linux servers, multi-provider LLM failover, vector/KG memory, and zero-downtime ops.",
-    items: [
-      { name: "Linux", iconSlug: "linux" },
-      { name: "Docker", iconSlug: "docker" },
-      { name: "Tailscale", iconSlug: "tailscale" },
-      { name: "PostgreSQL", iconSlug: "postgresql" },
-      { name: "n8n", iconSlug: "n8n" },
-      { name: "FastAPI", iconSlug: "fastapi" },
-      { name: "Git", iconSlug: "git" },
-      { name: "GitHub", iconSlug: "github" },
-      { name: "Vercel", iconSlug: "vercel" },
-      { name: "pgvector / Redis" },
-    ],
+    id: "infra",
+    title: "HOMELAB & INFRA",
+    color: "blue",
+    description:
+      "Constrained Linux servers, multi-provider $0 LLM routing, vector/KG storage, and automated verification.",
+    items: ["Linux", "Docker", "Tailscale", "PostgreSQL", "pgvector", "Redis", "goss", "Git", "GitHub"],
   },
   {
-    id: "ai-ml",
-    title: "Measured Machine Learning",
-    description: "Chronological splits, in-fold target encoding, gradient boosting, and honest failure logging.",
-    items: [
-      { name: "Python", iconSlug: "python" },
-      { name: "PyTorch", iconSlug: "pytorch" },
-      { name: "Scikit-Learn", iconSlug: "scikitlearn" },
-      { name: "Pandas", iconSlug: "pandas" },
-      { name: "NumPy", iconSlug: "numpy" },
-      { name: "Jupyter", iconSlug: "jupyter" },
-      { name: "Kaggle", iconSlug: "kaggle" },
-      { name: "CatBoost" },
-      { name: "python-chess" },
-    ],
+    id: "backend",
+    title: "BACKEND & WEB",
+    color: "pink",
+    description:
+      "Handwritten layered Go/Gin APIs, TypeScript services, responsive Next.js frontends, and Flutter clients.",
+    items: ["Go", "Gin", "GORM", "JWT", "TypeScript", "Next.js", "Tailwind CSS", "Flutter", "REST APIs"],
   },
   {
-    id: "backend-web",
-    title: "Backend APIs & Interfaces",
-    description: "Layered Go & TypeScript APIs paired with sharp, responsive web and Flutter clients.",
-    items: [
-      { name: "Go / Gin" },
-      { name: "TypeScript", iconSlug: "typescript" },
-      { name: "Next.js", iconSlug: "nextdotjs" },
-      { name: "Tailwind CSS", iconSlug: "tailwindcss" },
-      { name: "Flutter", iconSlug: "flutter" },
-      { name: "Swagger / OpenAPI" },
-    ],
+    id: "ml",
+    title: "MEASURED ML & DATA",
+    color: "yellow",
+    description:
+      "Chronological hold-outs, in-fold target encoding, gradient boosting, and honest failure reporting.",
+    items: ["Python", "CatBoost", "Scikit-Learn", "Pandas", "NumPy", "python-chess", "PyTorch", "Jupyter"],
   },
 ];

@@ -1,0 +1,136 @@
+direction: right
+
+vars: {
+  d2-config: {
+    pad: 24
+  }
+}
+
+classes: {
+  yellow: {
+    style: {
+      fill: "#F8E71C"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  blue: {
+    style: {
+      fill: "#4A90E2"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  mint: {
+    style: {
+      fill: "#50E3C2"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  coral: {
+    style: {
+      fill: "#FF554D"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  pink: {
+    style: {
+      fill: "#FF79C6"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  paper: {
+    style: {
+      fill: "#FFFEFA"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  group: {
+    style: {
+      fill: "#F4F4F0"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  edge: {
+    style: {
+      stroke: "#101010"
+      stroke-width: 3
+      font: mono
+      bold: true
+      font-color: "#101010"
+    }
+  }
+}
+
+client: "REST / Mobile / Swagger\nAPI Consumers" {class: yellow}
+
+mw: "GIN MIDDLEWARE PIPELINE" {
+  class: group
+  cors: "CORS + Logger\n+ Panic Recovery" {class: paper}
+  jwt: "JWT Bearer Auth Guard\nClaims & Role Verify" {class: pink}
+}
+
+api: "CLEAN-ARCHITECTURE GO / GIN" {
+  class: group
+  handlers: "HTTP Handlers\nJSON Binding & Validation" {class: blue}
+  service: "Domain Service Layer\nBusiness Rules & Pagination" {class: mint}
+  repo: "Repository Layer\nGORM Queries & Tx" {class: yellow}
+}
+
+data: "PERSISTENCE & CONTRACTS" {
+  class: group
+  db: "PostgreSQL / SQLite\nGORM Migrations" {
+    shape: cylinder
+    class: blue
+  }
+  swagger: "Standard JSON Envelope\n+ OpenAPI / Swagger" {class: coral}
+}
+
+client -> mw.cors: "HTTPS JSON" {class: edge}
+mw.cors -> mw.jwt {class: edge}
+mw.jwt -> api.handlers: "authed ctx" {class: edge}
+api.handlers -> api.service {class: edge}
+api.service -> api.repo {class: edge}
+api.repo -> data.db: "SQL / GORM" {class: edge}
+api.handlers -> data.swagger: "typed response" {class: edge}
+data.swagger -> client: "200 OK / Err" {class: edge}

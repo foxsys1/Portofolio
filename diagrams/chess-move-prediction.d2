@@ -1,0 +1,134 @@
+direction: right
+
+vars: {
+  d2-config: {
+    pad: 24
+  }
+}
+
+classes: {
+  yellow: {
+    style: {
+      fill: "#F8E71C"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  blue: {
+    style: {
+      fill: "#4A90E2"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  mint: {
+    style: {
+      fill: "#50E3C2"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  coral: {
+    style: {
+      fill: "#FF554D"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  pink: {
+    style: {
+      fill: "#FF79C6"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  paper: {
+    style: {
+      fill: "#FFFEFA"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  group: {
+    style: {
+      fill: "#F4F4F0"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  edge: {
+    style: {
+      stroke: "#101010"
+      stroke-width: 3
+      font: mono
+      bold: true
+      font-color: "#101010"
+    }
+  }
+}
+
+pgn: "20 GB Lichess PGN\nApr 2017 Stream" {
+  shape: cylinder
+  class: yellow
+}
+etl: "python-chess Streaming ETL\nMove-20 Geometry · King Safety" {class: blue}
+
+split: "CHRONOLOGICAL SPLIT · ZERO LEAKAGE" {
+  class: group
+  train: "Train Window\n38,148 Earlier Games" {class: paper}
+  holdout: "Locked Timestamp Test\n3,799 Final Games" {class: pink}
+}
+
+bench: "HOLD-OUT EVALUATION BENCHMARK" {
+  class: group
+  catboost: "CatBoost (Engineered)\n0.7491 Acc (+11.54%)" {class: mint}
+  ensemble: "Ensemble Variant\n0.7486 Acc" {class: paper}
+  logistic: "Logistic Curve (38k)\n0.6676 Acc" {class: blue}
+  elo: "Elo Rating Rule (0-ML)\n0.6337 Floor" {class: coral}
+  majority: "Majority White (0-ML)\n0.5135 Floor" {class: coral}
+}
+
+pgn -> etl: "stream chunks" {class: edge}
+etl -> split.train: "past" {class: edge}
+etl -> split.holdout: "future lock" {class: edge}
+split.train -> bench.catboost: "fit" {class: edge}
+split.train -> bench.ensemble: "fit" {class: edge}
+split.train -> bench.logistic: "fit" {class: edge}
+split.holdout -> bench.catboost: "score" {class: edge}
+split.holdout -> bench.elo: "0-ML floor" {class: edge}
+split.holdout -> bench.majority: "0-ML floor" {class: edge}

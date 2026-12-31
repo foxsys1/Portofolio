@@ -4,155 +4,158 @@ import PixelIcon from "@/components/PixelIcon";
 import { EXPERIENCE_LIST, IDENTITY, TOOLKIT_GROUPS } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Journey & Stack",
+  title: "Journey & UGM",
   description:
-    "Character sheet, UGM leadership timeline, and technical inventory of Muhammad Arifudin Yazid Ata.",
+    "Yazid Ata's engineering timeline at Universitas Gadjah Mada (UGM): FindIT! UGM, GDGOC UGM, KPU KMTETI, DTETI Training, and Pentas Tunggal.",
 };
+
+const COLOR_BAR = {
+  blue: "bg-[#4A90E2] text-white",
+  mint: "bg-[#50E3C2] text-[#101010]",
+  coral: "bg-[#FF554D] text-white",
+  yellow: "bg-[#F8E71C] text-[#101010]",
+  pink: "bg-[#FF79C6] text-[#101010]",
+} as const;
 
 export default function JourneyPage() {
   return (
     <PageTransition>
-      <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
-        {/* RPG Character Status Card */}
-        <header className="pixel-box p-5 sm:p-6">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center">
-            <div className="pixel-box-dark flex h-36 w-28 shrink-0 items-center justify-center p-2">
-              <img
-                src="/pixel/yazid-mascot.gif"
-                width={96}
-                height={128}
-                alt="Yazid Ata animated pixel character sprite"
-                className="pixelated h-32 w-24"
-              />
+      <div className="mx-auto w-full max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
+        {/* Header */}
+        <header className="space-y-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="nb-box flex h-12 w-12 items-center justify-center bg-[#FF79C6] text-[#101010]">
+              <PixelIcon name="calendar" size={26} />
             </div>
-
-            <div className="flex-1 space-y-3">
-              <p className="font-pixel-ui text-xs text-[var(--accent)]">
-                {"// CHARACTER SHEET :: PLAYER 01"}
-              </p>
-              <h1 className="font-pixel-display text-[clamp(1.05rem,2.1vw,1.55rem)] leading-[1.6] text-[var(--ink)]">
-                {IDENTITY.fullName.toUpperCase()}
-              </h1>
-              <p className="max-w-2xl text-sm text-[var(--ink-muted)]">
-                Information Engineering undergraduate at {IDENTITY.institution}: bridging low-RAM
-                Linux homelab infrastructure, Go/TypeScript backend contracts, and leak-free ML
-                experimentation.
-              </p>
-
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <span className="inline-flex items-center gap-1.5 border-2 border-[var(--accent)] bg-[var(--surface-2)] px-2.5 py-1 font-pixel-ui text-xs text-[var(--accent)]">
-                  <PixelIcon name="grad" size={16} />
-                  LVL: UGM INFO ENG
-                </span>
-                <span className="inline-flex items-center gap-1.5 border-2 border-[var(--border-strong)] bg-[var(--surface-2)] px-2.5 py-1 font-pixel-ui text-xs text-[var(--ink)]">
-                  <PixelIcon name="pin" size={16} />
-                  LOC: YOGYAKARTA
-                </span>
-                <span className="inline-flex items-center gap-1.5 border-2 border-[var(--border-strong)] bg-[var(--surface-2)] px-2.5 py-1 font-pixel-ui text-xs text-[var(--gold-bright)]">
-                  <PixelIcon name="clock" size={16} />
-                  TZ: UTC+7 (WIB)
-                </span>
-              </div>
-            </div>
+            <h1 className="font-display flex flex-wrap items-center gap-3 text-xl leading-relaxed text-[var(--ink)] sm:text-3xl">
+              <span>MY</span>{" "}
+              <span className="inline-block -rotate-2 border-4 border-[var(--border)] bg-[#FF79C6] px-3 py-1.5 text-[#101010] shadow-[5px_5px_0_var(--shadow-color)]">
+                JOURNEY
+              </span>
+            </h1>
           </div>
+          <p className="max-w-2xl text-sm text-[var(--ink-muted)] sm:text-base">
+            Building production campus software, teaching student cohorts, and running
+            constrained Linux systems out of Yogyakarta.
+          </p>
         </header>
 
-        {/* Stepped RPG Quest Chronicle */}
-        <section aria-labelledby="chronicle-heading" className="space-y-4">
-          <div>
-            <p className="font-pixel-ui text-xs text-[var(--accent)]">
-              {"// EXPERIENCE & LEADERSHIP LOG"}
-            </p>
-            <h2
-              id="chronicle-heading"
-              className="font-pixel-display mt-2 text-base leading-relaxed text-[var(--ink)] sm:text-lg"
-            >
-              QUEST CHRONICLE (2023 - PRESENT)
-            </h2>
+        {/* UGM Education Feature Card */}
+        <section className="nb-sheet overflow-hidden bg-[var(--paper)]">
+          <div className="flex items-center justify-between border-b-4 border-[var(--border)] bg-[#F8E71C] px-4 py-2.5 text-[#101010]">
+            <span className="flex items-center gap-2 text-xs font-bold uppercase">
+              <PixelIcon name="trophy" size={16} />
+              <span>EDUCATION // {IDENTITY.institution}</span>
+            </span>
+            <span className="border-2 border-[#101010] bg-[#FFFEFA] px-2 py-0.5 text-[10px] font-bold">
+              {IDENTITY.timezone}
+            </span>
           </div>
+          <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
+            <div>
+              <h2 className="font-display text-sm leading-relaxed text-[var(--ink)] sm:text-base">
+                {IDENTITY.affiliation}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+                Department of Electrical Engineering and Information Technology (DTETI),
+                Universitas Gadjah Mada, {IDENTITY.location}. Focused on backend APIs,
+                self-hosted Linux infrastructure, and disciplined machine learning.
+              </p>
+            </div>
+            <div className="nb-box flex h-20 w-20 items-center justify-center bg-[#50E3C2] p-2">
+              <img
+                src="/assets/pixel-pop/mascot-alfred.png"
+                width={56}
+                height={56}
+                alt="Alfred mascot"
+                className="pixelated h-14 w-14"
+              />
+            </div>
+          </div>
+        </section>
 
-          <div className="space-y-3">
+        {/* Timeline Cards */}
+        <section aria-labelledby="timeline-heading" className="space-y-5">
+          <h2
+            id="timeline-heading"
+            className="font-display text-sm text-[var(--ink)] sm:text-base"
+          >
+            EXPERIENCE &amp; CAMPUS LEADERSHIP
+          </h2>
+
+          <div className="space-y-5 border-l-4 border-[var(--border)] pl-5 sm:pl-7">
             {EXPERIENCE_LIST.map((item) => (
               <article
                 key={item.index}
-                className={`pixel-box p-4 sm:p-5 ${
-                  item.current ? "!border-[var(--accent)]" : ""
-                }`}
+                className="nb-card relative overflow-hidden bg-[var(--paper)]"
               >
-                <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="border border-[var(--gold)] bg-[var(--surface-2)] px-2 py-0.5 font-pixel-ui text-xs text-[var(--gold-bright)]">
-                      #{item.index}
-                    </span>
-                    <h3 className="font-pixel-ui text-sm text-[var(--ink)]">
-                      {item.org} <span className="text-[var(--accent)]">{"//"} {item.role}</span>
-                    </h3>
-                  </div>
+                <div
+                  className={`flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[var(--border)] px-4 py-2 ${COLOR_BAR[item.color]}`}
+                >
+                  <span className="text-xs font-bold uppercase">
+                    [{item.index}] {item.org}
+                  </span>
                   <div className="flex items-center gap-2">
-                    <span className="font-pixel-term text-lg text-[var(--gold)]">
+                    {item.current && (
+                      <span className="border-2 border-[#101010] bg-[#F8E71C] px-2 py-0.5 text-[10px] font-bold text-[#101010]">
+                        CURRENT
+                      </span>
+                    )}
+                    <span className="border-2 border-[#101010] bg-[#FFFEFA] px-2 py-0.5 text-[10px] font-bold text-[#101010]">
                       {item.period}
-                    </span>
-                    <span className="border border-[var(--border-strong)] bg-[var(--surface-2)] px-2 py-0.5 font-pixel-ui text-[12px] text-[var(--ink-muted)]">
-                      {item.context}
                     </span>
                   </div>
                 </div>
-                <p className="mt-2.5 text-sm text-[var(--ink-muted)]">{item.outcome}</p>
+
+                <div className="p-4 sm:p-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-xs leading-relaxed text-[var(--ink)] sm:text-[13px]">
+                      {item.role}
+                    </h3>
+                    <span className="text-xs font-bold text-[var(--ink-muted)] uppercase">
+                      {item.context}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                    {item.outcome}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
         </section>
 
-        <div className="pixel-divider" aria-hidden="true" />
-
-        {/* 3 Equal-Height Inventory / Equipment Panels */}
-        <section aria-labelledby="inventory-heading" className="space-y-4">
-          <div>
-            <p className="font-pixel-ui text-xs text-[var(--accent)]">
-              {"// EQUIPMENT & TOOLKIT"}
-            </p>
-            <h2
-              id="inventory-heading"
-              className="font-pixel-display mt-2 text-base leading-relaxed text-[var(--ink)] sm:text-lg"
-            >
-              TECHNICAL INVENTORY
-            </h2>
-          </div>
-
-          <div
-            data-equal-row="stack-grid"
-            className="grid grid-cols-1 gap-5 lg:grid-cols-3"
+        {/* Tech Stack Groups */}
+        <section aria-labelledby="stack-heading" className="space-y-5">
+          <h2
+            id="stack-heading"
+            className="font-display text-sm text-[var(--ink)] sm:text-base"
           >
+            CORE TOOLKIT
+          </h2>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {TOOLKIT_GROUPS.map((group) => (
               <div
                 key={group.id}
-                className="pixel-box flex h-full flex-col justify-between p-5"
+                className="nb-card flex flex-col overflow-hidden bg-[var(--paper)]"
               >
-                <div>
-                  <h3 className="font-pixel-ui text-sm text-[var(--gold-bright)]">
-                    {group.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+                <div
+                  className={`border-b-[3px] border-[var(--border)] px-4 py-2 text-xs font-bold uppercase ${COLOR_BAR[group.color]}`}
+                >
+                  {group.title}
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-4">
+                  <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
                     {group.description}
                   </p>
-
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-1.5">
                     {group.items.map((tool) => (
                       <span
-                        key={tool.name}
-                        className="inline-flex items-center gap-2 border-2 border-[var(--border-strong)] bg-[var(--surface-2)] px-2.5 py-1.5 font-pixel-term text-base leading-none text-[var(--ink)]"
+                        key={tool}
+                        className="border-2 border-[#101010] bg-[#FFFBE4] px-2 py-0.5 text-[11px] font-bold text-[#101010]"
                       >
-                        {tool.iconSlug && (
-                          <img
-                            src={`/icons/${tool.iconSlug}.svg`}
-                            width={14}
-                            height={14}
-                            alt=""
-                            aria-hidden="true"
-                            className="h-3.5 w-3.5 brightness-0 invert opacity-90"
-                          />
-                        )}
-                        <span>{tool.name}</span>
+                        {tool}
                       </span>
                     ))}
                   </div>

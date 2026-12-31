@@ -1,0 +1,132 @@
+direction: right
+
+vars: {
+  d2-config: {
+    pad: 24
+  }
+}
+
+classes: {
+  yellow: {
+    style: {
+      fill: "#F8E71C"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  blue: {
+    style: {
+      fill: "#4A90E2"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  mint: {
+    style: {
+      fill: "#50E3C2"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  coral: {
+    style: {
+      fill: "#FF554D"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  pink: {
+    style: {
+      fill: "#FF79C6"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  paper: {
+    style: {
+      fill: "#FFFEFA"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  group: {
+    style: {
+      fill: "#F4F4F0"
+      stroke: "#101010"
+      stroke-width: 3
+      border-radius: 0
+      font: mono
+      bold: true
+      font-color: "#101010"
+      shadow: true
+    }
+  }
+  edge: {
+    style: {
+      stroke: "#101010"
+      stroke-width: 3
+      font: mono
+      bold: true
+      font-color: "#101010"
+    }
+  }
+}
+
+ames: "AMES HOUSING · 8 REGRESSORS (5-FOLD CV)" {
+  class: group
+  features: "Engineered Features\nRandomizedSearchCV · 1,459 Test" {class: paper}
+  cat: "CatBoost Regressor\n0.1135 RMSLE (Best)" {class: mint}
+  ridge: "Ridge L2 Linear\n0.1182 RMSLE" {class: blue}
+  lasso: "Lasso & ElasticNet (FAIL)\n0.3993 RMSLE · Over-Shrunk" {class: coral}
+}
+
+titanic: "TITANIC · 6-STEP IN-FOLD ABLATION (891 ROWS)" {
+  class: group
+  fold: "In-Fold Target Encoding\nSmoothed Ticket Survival" {class: paper}
+  cat: "CatBoost Full Pipeline\n0.841 5-Fold CV" {class: mint}
+  cabin: "Cabin Deck Feature (PRUNED)\n0.835 CV · Dropped Noise" {class: coral}
+  rule: "Gender + Class Rule (0-ML)\n0.773 Domain Floor" {class: yellow}
+}
+
+audit: "Leak-Free Audit Discipline\nLog Failures · Beat 0-ML Floors" {class: pink}
+
+ames.features -> ames.cat {class: edge}
+ames.features -> ames.ridge {class: edge}
+ames.features -> ames.lasso {class: edge}
+titanic.fold -> titanic.cat {class: edge}
+titanic.fold -> titanic.cabin {class: edge}
+titanic.fold -> titanic.rule {class: edge}
+ames.cat -> audit {class: edge}
+ames.lasso -> audit {class: edge}
+titanic.cat -> audit {class: edge}
+titanic.cabin -> audit {class: edge}

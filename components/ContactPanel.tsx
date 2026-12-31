@@ -1,147 +1,234 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { IDENTITY } from "@/lib/data";
-import { useCrt } from "@/components/CrtProvider";
+import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
 
 export default function ContactPanel() {
-  const [copied, setCopied] = useState(false);
-  const { triggerSfx } = useCrt();
+  const { sfx } = useTheme();
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [name, setName] = useState("");
+  const [senderEmail, setSenderEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [toast, setToast] = useState<string | null>(null);
 
-  const handleCopy = async () => {
+  const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(IDENTITY.email);
-      setCopied(true);
-      triggerSfx("confirm");
-      setTimeout(() => setCopied(false), 2600);
+      setCopiedEmail(true);
+      sfx("confirm");
+      window.setTimeout(() => setCopiedEmail(false), 2400);
     } catch {
-      triggerSfx("alert");
+      sfx("alert");
     }
   };
 
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const cleanName = name.trim() || "Visitor";
+    const cleanEmail = senderEmail.trim() || "(no reply address)";
+    const cleanMsg = message.trim() || "Hey Yazid, reaching out from your portfolio.";
+    const payloadText = `From: ${cleanName} <${cleanEmail}>\n\n${cleanMsg}`;
+
+    try {
+      await navigator.clipboard.writeText(payloadText);
+      setToast("Payload copied to clipboard & mail client opened.");
+    } catch {
+      setToast("Opening mail client with your prefilled payload.");
+    }
+
+    sfx("confirm");
+    const subject = encodeURIComponent(`Portfolio Signal from ${cleanName}`);
+    const body = encodeURIComponent(payloadText);
+    window.location.href = `mailto:${IDENTITY.email}?subject=${subject}&body=${body}`;
+    window.setTimeout(() => setToast(null), 4500);
+  };
+
   return (
-    <div
-      data-equal-row="contact-panel"
-      className="grid grid-cols-1 gap-5 lg:grid-cols-12"
-    >
-      {/* Left BBS Transmission Panel */}
-      <section className="pixel-box flex h-full flex-col justify-between p-5 sm:p-6 lg:col-span-7">
-        <div>
-          <div className="inline-flex items-center gap-2 border-2 border-[var(--accent)] bg-[var(--surface-2)] px-3 py-1">
-            <PixelIcon name="status-online" size={16} />
-            <span className="font-pixel-ui text-xs text-[var(--accent)]">
-              STATUS: {IDENTITY.availability}
-            </span>
-          </div>
-
-          <h2 className="font-pixel-display mt-4 text-base leading-relaxed text-[var(--ink)] sm:text-lg">
-            OPEN DIRECT COMMS CHANNEL
-          </h2>
-
-          <p className="mt-3 text-sm text-[var(--ink-muted)]">
-            Looking for an engineer who can build self-hosted AI workflows, clean Go/TypeScript
-            APIs, or rigorously verified ML pipelines? Send a direct email or open a GitHub thread.
-          </p>
-
-          <div className="pixel-box-dark mt-5 p-4 font-pixel-term text-xl">
-            <p className="text-[var(--ink-muted)]">DIRECT_MAILBOX:</p>
-            <p className="mt-1 break-all text-[var(--gold-bright)]">{IDENTITY.email}</p>
-            {copied && (
-              <p role="status" className="mt-2 text-[var(--accent)]">
-                &gt; TRANSMISSION COPIED TO CLIPBOARD [OK]
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      {/* Left Column: Stacked Contact Cards + Square Social Buttons */}
+      <div className="flex flex-col gap-5 lg:col-span-5">
+        {/* Email Card */}
+        <div className="nb-card flex items-center justify-between gap-3 bg-[var(--paper)] p-4">
+          <div className="flex min-w-0 items-center gap-4">
+            <div className="nb-box flex h-12 w-12 shrink-0 items-center justify-center bg-[#F8E71C] text-[#101010]">
+              <PixelIcon name="mail" size={22} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+                EMAIL
               </p>
-            )}
+              <a
+                href={`mailto:${IDENTITY.email}`}
+                className="block truncate text-sm font-bold text-[var(--ink)] hover:underline"
+              >
+                {IDENTITY.email}
+              </a>
+            </div>
           </div>
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={`mailto:${IDENTITY.email}`}
-            onClick={() => triggerSfx("confirm")}
-            className="pixel-btn pixel-btn-primary text-xs"
-          >
-            <PixelIcon name="mail" size={16} />
-            <span>SEND EMAIL</span>
-          </a>
-
           <button
             type="button"
-            onClick={() => void handleCopy()}
-            className="pixel-btn text-xs"
+            onClick={() => void handleCopyEmail()}
+            aria-label="Copy email address"
+            className={`nb-btn h-10 w-10 shrink-0 ${
+              copiedEmail ? "bg-[#50E3C2] text-[#101010]" : "bg-[#FFFBE4] text-[#101010]"
+            }`}
           >
-            <PixelIcon name={copied ? "check" : "copy"} size={16} />
-            <span>{copied ? "COPIED!" : "COPY EMAIL"}</span>
+            <PixelIcon name={copiedEmail ? "check" : "copy"} size={16} />
           </button>
         </div>
-      </section>
 
-      {/* Right Node Metadata Panel */}
-      <section className="pixel-box flex h-full flex-col justify-between p-5 sm:p-6 lg:col-span-5">
-        <div>
-          <p className="font-pixel-ui text-xs text-[var(--gold-bright)]">
-            {"// NODE METADATA & RELAYS"}
-          </p>
+        {/* GitHub Card */}
+        <a
+          href={IDENTITY.githubUrl}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => sfx("click")}
+          className="nb-card flex items-center gap-4 bg-[var(--paper)] p-4 transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+        >
+          <div className="nb-box flex h-12 w-12 shrink-0 items-center justify-center bg-[#FF79C6] text-[#101010]">
+            <PixelIcon name="github" size={22} />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+              GITHUB
+            </p>
+            <p className="truncate text-sm font-bold text-[var(--ink)]">
+              {IDENTITY.githubHandle}
+            </p>
+          </div>
+        </a>
 
-          <dl className="mt-4 space-y-3">
-            <div className="pixel-box-dark flex items-center gap-3 p-3">
-              <PixelIcon name="pin" size={20} />
-              <div>
-                <dt className="font-pixel-ui text-[12px] text-[var(--ink-muted)]">LOCATION</dt>
-                <dd className="font-pixel-term text-lg text-[var(--ink)]">{IDENTITY.location}</dd>
-              </div>
-            </div>
-
-            <div className="pixel-box-dark flex items-center gap-3 p-3">
-              <PixelIcon name="clock" size={20} />
-              <div>
-                <dt className="font-pixel-ui text-[12px] text-[var(--ink-muted)]">TIMEZONE</dt>
-                <dd className="font-pixel-term text-lg text-[var(--ink)]">{IDENTITY.timezone}</dd>
-              </div>
-            </div>
-
-            <div className="pixel-box-dark flex items-center gap-3 p-3">
-              <PixelIcon name="grad" size={20} />
-              <div>
-                <dt className="font-pixel-ui text-[12px] text-[var(--ink-muted)]">AFFILIATION</dt>
-                <dd className="font-pixel-term text-lg text-[var(--ink)]">
-                  {IDENTITY.affiliation}
-                </dd>
-              </div>
-            </div>
-          </dl>
+        {/* Location Card */}
+        <div className="nb-card flex items-center gap-4 bg-[var(--paper)] p-4">
+          <div className="nb-box flex h-12 w-12 shrink-0 items-center justify-center bg-[#50E3C2] text-[#101010]">
+            <PixelIcon name="map-pin" size={22} />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold tracking-wider text-[var(--ink-muted)] uppercase">
+              LOCATION
+            </p>
+            <p className="text-sm font-bold text-[var(--ink)]">
+              {IDENTITY.location} ({IDENTITY.timezone})
+            </p>
+          </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+        {/* Square Social Buttons */}
+        <div className="flex flex-wrap gap-3 pt-1">
           <a
             href={IDENTITY.githubUrl}
             target="_blank"
             rel="noreferrer"
-            onClick={() => triggerSfx("select")}
-            className="pixel-btn justify-between text-xs"
+            onClick={() => sfx("click")}
+            className="nb-btn h-20 w-24 flex-col gap-1.5 bg-[var(--paper)] text-[11px] text-[var(--ink)]"
           >
-            <span className="flex items-center gap-2">
-              <PixelIcon name="github" size={16} />
-              <span>{IDENTITY.githubHandle}</span>
-            </span>
-            <PixelIcon name="arrow-up-right" size={16} />
+            <PixelIcon name="code" size={18} />
+            <span>GITHUB</span>
           </a>
-
           <a
             href={IDENTITY.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            onClick={() => triggerSfx("select")}
-            className="pixel-btn justify-between text-xs"
+            onClick={() => sfx("click")}
+            className="nb-btn h-20 w-24 flex-col gap-1.5 bg-[var(--paper)] text-[11px] text-[var(--ink)]"
           >
-            <span className="flex items-center gap-2">
-              <PixelIcon name="linkedin" size={16} />
-              <span>{IDENTITY.linkedinHandle}</span>
-            </span>
-            <PixelIcon name="arrow-up-right" size={16} />
+            <PixelIcon name="linkedin" size={18} />
+            <span>LINKEDIN</span>
+          </a>
+          <a
+            href={`mailto:${IDENTITY.email}`}
+            onClick={() => sfx("click")}
+            className="nb-btn h-20 w-24 flex-col gap-1.5 bg-[var(--paper)] text-[11px] text-[var(--ink)]"
+          >
+            <PixelIcon name="mail" size={18} />
+            <span>EMAIL</span>
           </a>
         </div>
-      </section>
+      </div>
+
+      {/* Right Column: SEND PAYLOAD Form */}
+      <form
+        onSubmit={(e) => void handleSubmit(e)}
+        className="nb-card flex flex-col justify-between bg-[var(--paper)] p-5 sm:p-7 lg:col-span-7"
+      >
+        <div className="space-y-4">
+          <h2 className="font-display text-sm leading-relaxed text-[var(--ink)] sm:text-base">
+            SEND PAYLOAD
+          </h2>
+
+          <div>
+            <label
+              htmlFor="payload-name"
+              className="mb-1.5 block text-xs font-bold tracking-wider text-[var(--ink)] uppercase"
+            >
+              NAME
+            </label>
+            <input
+              id="payload-name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your name"
+              className="w-full border-[3px] border-[var(--border)] bg-[var(--paper-alt)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="payload-email"
+              className="mb-1.5 block text-xs font-bold tracking-wider text-[var(--ink)] uppercase"
+            >
+              EMAIL
+            </label>
+            <input
+              id="payload-email"
+              type="email"
+              value={senderEmail}
+              onChange={(e) => setSenderEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full border-[3px] border-[var(--border)] bg-[var(--paper-alt)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="payload-message"
+              className="mb-1.5 block text-xs font-bold tracking-wider text-[var(--ink)] uppercase"
+            >
+              MESSAGE
+            </label>
+            <textarea
+              id="payload-message"
+              rows={5}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Write your message here..."
+              className="w-full resize-y border-[3px] border-[var(--border)] bg-[var(--paper-alt)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+            />
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="submit"
+            className="nb-btn bg-[#FF554D] px-5 py-3 text-xs text-white"
+          >
+            <PixelIcon name="send" size={15} />
+            <span>SEND PAYLOAD</span>
+          </button>
+
+          {toast && (
+            <p
+              role="status"
+              className="border-2 border-[#101010] bg-[#50E3C2] px-3 py-1.5 text-xs font-bold text-[#101010] shadow-[3px_3px_0_#101010]"
+            >
+              {toast}
+            </p>
+          )}
+        </div>
+      </form>
     </div>
   );
 }

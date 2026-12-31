@@ -1,289 +1,161 @@
 import Link from "next/link";
 import PageTransition from "@/components/PageTransition";
-import PixelHomelabStage from "@/components/PixelHomelabStage";
-import MeshFailoverSim from "@/components/MeshFailoverSim";
-import MlBenchmarkBench from "@/components/MlBenchmarkBench";
+import ProfileLeftRail from "@/components/ProfileLeftRail";
+import ChiptuneSynthDeck from "@/components/ChiptuneSynthDeck";
+import ProjectWindowCard from "@/components/ProjectWindowCard";
 import PixelIcon from "@/components/PixelIcon";
-import { EXPERIENCE_LIST, HERO_STATS, IDENTITY, WORK_PROJECTS } from "@/lib/data";
+import { IDENTITY, ROLE_PILLS, TECH_ARSENAL, WORK_PROJECTS } from "@/lib/data";
+
+const PILL_STYLES: Record<(typeof ROLE_PILLS)[number]["color"], string> = {
+  pink: "bg-[#FF79C6] text-[#101010]",
+  blue: "bg-[#4A90E2] text-white",
+  coral: "bg-[#FF554D] text-white",
+  yellow: "bg-[#F8E71C] text-[#101010]",
+  mint: "bg-[#50E3C2] text-[#101010]",
+};
 
 export default function HomePage() {
-  const featured = WORK_PROJECTS.filter((p) => p.featured);
+  const featured = WORK_PROJECTS.filter((p) => p.featured).slice(0, 4);
 
   return (
     <PageTransition>
-      <div className="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 sm:py-12">
-        {/* Asymmetric 12-Col CRT Hero */}
-        <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          {/* Left Identity & Boot Column */}
-          <div className="space-y-6 lg:col-span-5">
-            <div className="inline-flex items-center gap-2 border-2 border-[var(--accent)] bg-[var(--surface)] px-3 py-1.5">
-              <PixelIcon name="status-online" size={16} />
-              <span className="font-pixel-ui text-[12px] text-[var(--accent)]">
-                &gt; BOOT YAZID.SYS // UGM INFO ENG
-              </span>
-            </div>
+      <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-4 sm:px-6 sm:py-6">
+        {/* MAIN FRAMED PAPER SHEET (inspired by oqexip_desktop_top.png) */}
+        <section className="nb-sheet p-5 sm:p-7">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[35%_1fr] lg:gap-8">
+            {/* LEFT COLUMN (~35%): Halftone portrait + banner + ASCII loader + STATS.JSON */}
+            <ProfileLeftRail />
 
-            <h1 className="font-pixel-display text-[clamp(1.15rem,2.2vw,1.75rem)] leading-[1.6] text-[var(--ink)]">
-              SELF-HOSTED AI SYSTEMS &amp;{" "}
-              <span className="crt-glow-text text-[var(--accent)]">LEAK-FREE ML</span>.
-            </h1>
+            {/* RIGHT COLUMN (~65%): Giant 2-tone name + pills + Mint ZzFX deck + Terminal */}
+            <div className="flex min-w-0 flex-col gap-5">
+              {/* Hero Name + Pixel Mascot */}
+              <div className="flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <div className="min-w-0">
+                  <h1 className="font-display hero-shadow-dark text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.08] text-[var(--ink)]">
+                    {IDENTITY.firstName}
+                  </h1>
+                  <h2 className="font-display hero-shadow-blue mt-1 text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.08] text-[#4A90E2]">
+                    {IDENTITY.lastName}
+                  </h2>
+                </div>
 
-            <p className="text-sm leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
-              {IDENTITY.lead}
-            </p>
-
-            {/* Primary Stepped Pixel CTAs */}
-            <div className="flex flex-wrap gap-3">
-              <Link href="/work" className="pixel-btn pixel-btn-primary text-xs">
-                <span>EXPLORE QUESTS</span>
-                <PixelIcon name="arrow-right" size={16} />
-              </Link>
-              <Link href="/lab" className="pixel-btn text-xs">
-                <PixelIcon name="terminal" size={16} />
-                <span>OPEN LAB</span>
-              </Link>
-            </div>
-
-            {/* Companion Mascot + Social Links Card */}
-            <div className="pixel-box flex items-center gap-4 p-3.5">
-              <div className="pixel-box-dark flex h-20 w-16 shrink-0 items-center justify-center p-1">
-                <img
-                  src="/pixel/yazid-mascot.gif"
-                  width={48}
-                  height={64}
-                  alt="Yazid Ata animated pixel mascot"
-                  className="pixelated h-16 w-12"
-                />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="font-pixel-ui text-xs text-[var(--gold-bright)]">
-                  {IDENTITY.shortName.toUpperCase()} {"//"} {IDENTITY.timezone}
-                </p>
-                <p className="mt-1 font-pixel-term text-lg leading-tight text-[var(--ink)]">
-                  {IDENTITY.availability}
-                </p>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  <a
-                    href={IDENTITY.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--surface-2)] px-2 py-1 font-pixel-ui text-[12px] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  >
-                    <PixelIcon name="github" size={16} />
-                    <span>GITHUB</span>
-                  </a>
-                  <a
-                    href={IDENTITY.linkedinUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--surface-2)] px-2 py-1 font-pixel-ui text-[12px] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  >
-                    <PixelIcon name="linkedin" size={16} />
-                    <span>LINKEDIN</span>
-                  </a>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--surface-2)] px-2 py-1 font-pixel-ui text-[12px] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  >
-                    <PixelIcon name="mail" size={16} />
-                    <span>MAIL</span>
-                  </Link>
+                <div className="nb-box flex h-20 w-20 shrink-0 items-center justify-center bg-[#F8E71C] p-2 sm:h-24 sm:w-24">
+                  <img
+                    src="/assets/pixel-pop/mascot-alfred.png"
+                    width={72}
+                    height={72}
+                    alt="Alfred pixel mascot emblem"
+                    className="pixelated h-16 w-16 sm:h-[72px] sm:w-[72px]"
+                  />
                 </div>
               </div>
+
+              {/* Role Sticker Pills */}
+              <div className="flex flex-wrap gap-2.5">
+                {ROLE_PILLS.map((pill) => (
+                  <span
+                    key={pill.label}
+                    className={`nb-chip px-3 py-1.5 text-[11px] font-bold tracking-wide uppercase sm:text-xs ${PILL_STYLES[pill.color]}`}
+                  >
+                    {pill.label}
+                  </span>
+                ))}
+              </div>
+
+              {/* Mint-Green Interactive ZzFX Chiptune & Homelab Deck */}
+              <ChiptuneSynthDeck />
+
+              {/* Dashed Divider */}
+              <hr className="border-t-[3px] border-dashed border-[var(--border)]/35" />
+
+              {/* Blue-Header Terminal Window */}
+              <section
+                aria-label="About Yazid terminal window"
+                className="nb-card overflow-hidden bg-[var(--paper)]"
+              >
+                <div className="flex items-center justify-between border-b-[3px] border-[var(--border)] bg-[#4A90E2] px-4 py-2 text-white">
+                  <div className="flex items-center gap-2 text-xs font-bold">
+                    <PixelIcon name="terminal" size={15} />
+                    <span>root@laptopold:~</span>
+                  </div>
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#50E3C2]" />
+                    <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#F8E71C]" />
+                    <span className="inline-block h-3 w-3 rounded-full border-2 border-[#101010] bg-[#FF554D]" />
+                  </div>
+                </div>
+
+                <div className="space-y-3 p-4 sm:p-4">
+                  <div className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#F8E71C] px-3 py-1 text-xs font-bold text-[#101010] shadow-[3px_3px_0_#101010]">
+                    $ ./yazid --info
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-[var(--ink)]">
+                    {IDENTITY.bio}
+                  </p>
+
+                  <div>
+                    <p className="mb-2 text-xs font-bold tracking-widest text-[var(--ink-muted)] uppercase">
+                      TECH ARSENAL:
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {TECH_ARSENAL.map((skill) => (
+                        <span
+                          key={skill}
+                          className="nb-chip bg-[var(--paper-alt)] px-2 py-0.5 text-[11px] font-bold text-[var(--ink)]"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
           </div>
-
-          {/* Right CRT Homelab Workbench Monitor */}
-          <div className="lg:col-span-7">
-            <PixelHomelabStage />
-          </div>
         </section>
 
-        {/* 4-Bay CRT Telemetry Proof Strip */}
-        <section aria-label="Key verified metrics">
-          <div
-            data-equal-row="proof-stats"
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {HERO_STATS.map((stat) => (
-              <div
-                key={stat.id}
-                className="pixel-box flex h-full flex-col justify-between p-4"
-              >
-                <p className="font-pixel-ui text-[12px] text-[var(--ink-muted)]">
-                  {stat.label}
-                </p>
-                <p className="font-pixel-display crt-glow-text mt-2 text-lg text-[var(--accent)] sm:text-xl">
-                  {stat.value}
-                </p>
-                <p className="mt-2 font-pixel-term text-lg leading-tight text-[var(--ink)]">
-                  {stat.detail}
-                </p>
+        {/* BELOW THE FOLD: COMPACT FEATURED SHIP LOG */}
+        <section aria-labelledby="ship-log-heading" className="space-y-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/assets/pixel-pop/sprite-star.png"
+                  width={18}
+                  height={18}
+                  alt=""
+                  aria-hidden="true"
+                  className="pixelated h-[18px] w-[18px]"
+                />
+                <span className="text-xs font-bold tracking-widest text-[var(--ink-muted)] uppercase">
+                  FEATURED SHIP LOG
+                </span>
               </div>
-            ))}
-          </div>
-        </section>
-
-        <div className="pixel-divider" aria-hidden="true" />
-
-        {/* 2x2 Quest-Log Featured Work Grid */}
-        <section aria-labelledby="featured-work-heading" className="space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-pixel-ui text-xs text-[var(--accent)]">
-                {"// QUEST LOG 01-04"}
-              </p>
               <h2
-                id="featured-work-heading"
-                className="font-pixel-display mt-2 text-base leading-relaxed text-[var(--ink)] sm:text-lg"
+                id="ship-log-heading"
+                className="font-display flex flex-wrap items-center gap-3 text-lg leading-relaxed text-[var(--ink)] sm:text-2xl"
               >
-                SHIPPED SYSTEMS &amp; BENCHMARKS
+                <span>VERIFIED</span>
+                <span className="inline-block -rotate-2 border-[3px] border-[var(--border)] bg-[#F8E71C] px-2.5 py-1 text-[#101010] shadow-[4px_4px_0_var(--shadow-color)]">
+                  BUILDS
+                </span>
               </h2>
             </div>
-            <Link href="/work" className="pixel-btn text-xs">
-              <span>VIEW ALL QUESTS</span>
-              <PixelIcon name="arrow-right" size={16} />
+
+            <Link
+              href="/projects"
+              className="nb-btn shrink-0 bg-[#4A90E2] px-4 py-2.5 text-xs text-white"
+            >
+              <span>ALL {WORK_PROJECTS.length} PROJECTS</span>
+              <PixelIcon name="arrow-right" size={15} />
             </Link>
           </div>
 
-          <div
-            data-equal-row="home-work"
-            className="grid grid-cols-1 gap-5 md:grid-cols-2"
-          >
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {featured.map((project) => (
-              <article
-                key={project.slug}
-                className="pixel-box flex h-full flex-col justify-between p-5 transition-colors hover:border-[var(--accent)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--border-strong)] pb-2.5">
-                    <span className="font-pixel-ui text-xs text-[var(--gold-bright)]">
-                      [{project.questCode}] // {project.category}
-                    </span>
-                    <span className="font-pixel-ui text-[12px] text-[var(--accent)]">
-                      {project.statusBadge}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 flex items-start gap-4">
-                    <div className="pixel-box-dark flex h-16 w-16 shrink-0 items-center justify-center p-1.5">
-                      <img
-                        src={project.spriteSrc}
-                        width={48}
-                        height={48}
-                        alt={project.spriteAlt}
-                        className="pixelated h-12 w-12"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="font-pixel-ui text-sm leading-snug text-[var(--ink)]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1 font-pixel-term text-lg text-[var(--accent)]">
-                        {project.keyMetric.value}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="mt-3 text-sm text-[var(--ink-muted)]">{project.tagline}</p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between gap-2 border-t-2 border-[var(--border-strong)] pt-3.5">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="pixel-btn pixel-btn-primary !min-h-[40px] text-xs"
-                  >
-                    <span>READ LOG</span>
-                    <PixelIcon name="arrow-right" size={16} />
-                  </Link>
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="pixel-btn !min-h-[40px] text-xs"
-                    >
-                      <PixelIcon name="github" size={16} />
-                      <span>REPO</span>
-                    </a>
-                  )}
-                </div>
-              </article>
+              <ProjectWindowCard key={project.slug} project={project} />
             ))}
-          </div>
-        </section>
-
-        {/* Interactive Dual-Node Mesh Topology */}
-        <MeshFailoverSim />
-
-        {/* Interactive ML Benchmark Terminal */}
-        <MlBenchmarkBench />
-
-        <div className="pixel-divider" aria-hidden="true" />
-
-        {/* Equal-Height Bottom Row: Experience Chronicle + Comms CTA */}
-        <section
-          data-equal-row="home-bottom"
-          className="grid grid-cols-1 gap-5 lg:grid-cols-12"
-        >
-          <div className="pixel-box flex h-full flex-col justify-between p-5 lg:col-span-7">
-            <div>
-              <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--border-strong)] pb-3">
-                <span className="font-pixel-ui text-xs text-[var(--accent)]">
-                  {"// QUEST CHRONICLE"}
-                </span>
-                <Link
-                  href="/journey"
-                  className="font-pixel-ui text-xs text-[var(--gold-bright)] hover:underline"
-                >
-                  FULL LOG -&gt;
-                </Link>
-              </div>
-              <ul className="mt-4 space-y-3">
-                {EXPERIENCE_LIST.slice(0, 3).map((item) => (
-                  <li
-                    key={item.index}
-                    className="pixel-box-dark flex flex-col justify-between gap-1 p-3 sm:flex-row sm:items-center"
-                  >
-                    <div>
-                      <p className="font-pixel-ui text-xs text-[var(--ink)]">
-                        {item.org} <span className="text-[var(--accent)]">{"//"} {item.role}</span>
-                      </p>
-                      <p className="mt-1 text-xs text-[var(--ink-muted)]">{item.outcome}</p>
-                    </div>
-                    <span className="shrink-0 font-pixel-term text-lg text-[var(--gold)]">
-                      {item.period}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="pixel-box-accent flex h-full flex-col justify-between p-5 lg:col-span-5">
-            <div>
-              <p className="font-pixel-ui text-xs text-[var(--gold-bright)]">
-                {"// BBS COMMS RELAY"}
-              </p>
-              <h2 className="font-pixel-display mt-3 text-base leading-relaxed text-[var(--ink)]">
-                NEED AN ENGINEER WHO VERIFIES EVERYTHING?
-              </h2>
-              <p className="mt-3 text-sm text-[var(--ink-muted)]">
-                Available for freelance backend/AI builds and paid internships. Direct response from
-                Yogyakarta (UTC+7).
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/contact" className="pixel-btn pixel-btn-primary text-xs">
-                <PixelIcon name="mail" size={16} />
-                <span>OPEN COMMS</span>
-              </Link>
-              <Link href="/journey" className="pixel-btn text-xs">
-                <PixelIcon name="grad" size={16} />
-                <span>CHARACTER SHEET</span>
-              </Link>
-            </div>
           </div>
         </section>
       </div>

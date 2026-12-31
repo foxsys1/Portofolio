@@ -3,25 +3,25 @@ import PageTransition from "@/components/PageTransition";
 import ContactPanel from "@/components/ContactPanel";
 
 export const metadata: Metadata = {
-  title: "Contact & Comms",
+  title: "Contact",
   description:
-    "Direct email, GitHub, and LinkedIn channels for Muhammad Arifudin Yazid Ata in Yogyakarta (UTC+7).",
+    "Reach Muhammad Arifudin Yazid Ata in Yogyakarta (UTC+7) via email, GitHub, or LinkedIn.",
 };
 
 export default function ContactPage() {
   return (
     <PageTransition>
-      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-        <header className="pixel-box p-5 sm:p-6">
-          <p className="font-pixel-ui text-xs text-[var(--accent)]">
-            {"// COMMS :: YOGYAKARTA UTC+7"}
-          </p>
-          <h1 className="font-pixel-display mt-3 text-[clamp(1.1rem,2.2vw,1.65rem)] leading-[1.6] text-[var(--ink)]">
-            BBS COMMS TERMINAL
+      <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+        <header className="space-y-3">
+          <h1 className="font-display flex flex-wrap items-center gap-3 text-lg leading-relaxed text-[var(--ink)] sm:text-2xl">
+            <span>LET&apos;S</span>{" "}
+            <span className="inline-block -rotate-2 border-[3px] border-[var(--border)] bg-[#50E3C2] px-3 py-1 text-[#101010] shadow-[4px_4px_0_var(--shadow-color)]">
+              CONNECT
+            </span>
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-[var(--ink-muted)]">
-            Reach out directly for freelance backend/AI systems builds, paid engineering
-            internships, or technical collaborations.
+          <p className="max-w-xl text-sm text-[var(--ink-muted)] sm:text-base">
+            Have an interesting systems problem, a Go/Next.js role, or a benchmark worth
+            talking through? Send a signal.
           </p>
         </header>
 

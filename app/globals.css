@@ -1,80 +1,149 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ==========================================================================
+   SELF-HOSTED TYPOGRAPHY (local public/fonts/ — zero external network calls)
+   ========================================================================== */
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/fonts/press-start-2p/press-start-2p-400-normal-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/fonts/press-start-2p/press-start-2p-400-normal-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono/geist-mono-400-normal-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono/geist-mono-400-normal-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono/space-mono-400-normal-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono/space-mono-700-normal-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme inline {
-  --font-display: var(--font-pixel-display), ui-monospace, monospace;
-  --font-ui: var(--font-pixel-ui), ui-monospace, monospace;
-  --font-term: var(--font-pixel-term), ui-monospace, monospace;
-  --font-sans: var(--font-body-mono), ui-monospace, Menlo, monospace;
-  --font-mono: var(--font-body-mono), ui-monospace, Menlo, monospace;
+  --font-display: "Press Start 2P", ui-monospace, monospace;
+  --font-sans: "Geist Mono", "Space Mono", ui-monospace, Menlo, monospace;
+  --font-mono: "Geist Mono", "Space Mono", ui-monospace, Menlo, monospace;
 }
 
 /* ==========================================================================
-   CRT WORKSTATION PALETTE (Phosphor Green Default)
-   All text-on-surface pairs verified >= WCAG AA (4.94:1 to 16.29:1).
-   --border-strong (#594a61) is strictly for pixel borders, dividers & chrome.
+   NEO-BRUTALIST COMIC + PIXEL-POP DESIGN TOKENS (LIGHT DEFAULT)
    ========================================================================== */
 :root {
-  --bg: #0b071b;
-  --surface: #1a1620;
-  --surface-2: #0e0b1e;
-  --surface-warm: #2c1810;
+  --bg: #f4f4f0;
+  --paper: #fffefa;
+  --paper-alt: #f2f2ec;
+  --ink: #101010;
+  --ink-muted: #52524e;
+  --border: #101010;
+  --shadow-color: #101010;
 
-  --ink: #ccc7cb;
-  --ink-muted: #988599;
-  --ink-on-accent: #0b071b;
-
-  --border: #3a3044;
-  --border-strong: #594a61;
-  --border-hi: #988599;
-
-  --accent: #38b764;
-  --accent-dim: #308757;
-  --accent-soft: rgba(56, 183, 100, 0.14);
-  --accent-glow: rgba(56, 183, 100, 0.34);
-
-  --gold: #c09e36;
-  --gold-dim: #765f39;
-  --gold-bright: #ffec27;
-  --amber: #ffa300;
-  --warm: #ef7d57;
-  --coral: #b13e53;
+  --comic-blue: #4a90e2;
+  --comic-yellow: #f8e71c;
+  --comic-mint: #50e3c2;
+  --comic-coral: #ff554d;
+  --comic-pink: #ff79c6;
+  --comic-cream: #fffbe4;
+  --comic-slate: #334155;
 }
 
-/* CRT Amber Theme Override */
-[data-crt-theme="amber"] {
-  --accent: #ffa300;
-  --accent-dim: #765f39;
-  --accent-soft: rgba(255, 163, 0, 0.16);
-  --accent-glow: rgba(255, 163, 0, 0.36);
-  --gold: #ffec27;
+html[data-theme="dark"] {
+  --bg: #121216;
+  --paper: #1c1c22;
+  --paper-alt: #262630;
+  --ink: #f4f4f0;
+  --ink-muted: #b8b8c4;
+  --border: #f4f4f0;
+  --shadow-color: #4a90e2;
 }
 
 html,
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body-mono), ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono", "Space Mono", ui-monospace, Menlo, monospace;
   font-size: 15px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle warm comic newsprint dot texture */
+body {
+  background-image: radial-gradient(
+    rgba(16, 16, 16, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+}
+
+html[data-theme="dark"] body {
+  background-image: radial-gradient(
+    rgba(244, 244, 240, 0.07) 1px,
+    transparent 1px
+  );
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--ink-on-accent);
+  background: var(--comic-yellow);
+  color: #101010;
 }
 
 button,
 a,
-[role="button"],
-summary {
+select,
+[role="button"] {
   cursor: pointer;
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold-bright);
+  outline: 3px solid var(--comic-blue);
   outline-offset: 2px;
+}
+
+.font-display {
+  font-family: "Press Start 2P", ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+
+.font-code {
+  font-family: "Geist Mono", "Space Mono", ui-monospace, Menlo, monospace;
 }
 
 .pixelated {
@@ -82,237 +151,126 @@ summary {
   image-rendering: crisp-edges;
 }
 
-/* Typography helpers */
-.font-pixel-display {
-  font-family: var(--font-pixel-display), ui-monospace, monospace;
-  letter-spacing: 0.02em;
+/* Hard zero-blur offset shadows & thick ink borders */
+.nb-sheet {
+  background-color: var(--paper);
+  border: 4px solid var(--border);
+  box-shadow: 8px 8px 0 var(--shadow-color);
 }
 
-.font-pixel-ui {
-  font-family: var(--font-pixel-ui), ui-monospace, monospace;
-  letter-spacing: 0.03em;
+.nb-card {
+  background-color: var(--paper);
+  border: 3px solid var(--border);
+  box-shadow: 6px 6px 0 var(--shadow-color);
 }
 
-.font-pixel-term {
-  font-family: var(--font-pixel-term), ui-monospace, monospace;
-  letter-spacing: 0.02em;
+.nb-box {
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow-color);
 }
 
-.font-body-mono {
-  font-family: var(--font-body-mono), ui-monospace, Menlo, monospace;
+.nb-chip {
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0 var(--shadow-color);
 }
 
-/* Retro stepped pixel containers (0px radius, zero SaaS blur) */
-.pixel-box {
-  background-color: var(--surface);
-  border: 2px solid var(--border-strong);
-  border-radius: 0;
-  box-shadow:
-    inset 2px 2px 0 rgba(204, 199, 203, 0.06),
-    inset -2px -2px 0 rgba(11, 7, 27, 0.65),
-    4px 4px 0 #070412;
-}
-
-.pixel-box-dark {
-  background-color: var(--surface-2);
-  border: 2px solid var(--border-strong);
-  border-radius: 0;
-  box-shadow:
-    inset 2px 2px 0 rgba(11, 7, 27, 0.9),
-    inset -2px -2px 0 rgba(89, 74, 97, 0.35);
-}
-
-.pixel-box-accent {
-  background-color: var(--surface);
-  border: 2px solid var(--accent);
-  border-radius: 0;
-  box-shadow:
-    inset 2px 2px 0 rgba(255, 255, 255, 0.06),
-    4px 4px 0 #070412;
-}
-
-.pixel-card-9slice {
-  background-color: var(--surface);
-  border: 8px solid transparent;
-  border-image: url("/pixel/frames/frame-card-9slice.png") 8 stretch;
-  image-rendering: pixelated;
-}
-
-.pixel-dialog-9slice {
-  background-color: var(--surface);
-  border: 8px solid transparent;
-  border-image: url("/pixel/frames/frame-dialog-9slice.png") 8 stretch;
-  image-rendering: pixelated;
-}
-
-.pixel-crt-bezel {
-  background-color: var(--surface-2);
-  border: 10px solid transparent;
-  border-image: url("/pixel/frames/frame-crt-bezel-9slice.png") 8 stretch;
-  image-rendering: pixelated;
-  box-shadow:
-    0 0 24px var(--accent-glow),
-    6px 6px 0 #05030d;
-}
-
-/* Stepped tactile pixel buttons */
-.pixel-btn {
+/* Tactile press-down button physics */
+.nb-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 0.95rem;
-  background-color: var(--surface);
-  color: var(--ink);
-  border: 2px solid var(--border-strong);
-  border-radius: 0;
-  font-family: var(--font-pixel-ui), ui-monospace, monospace;
-  font-size: 13px;
-  line-height: 1.2;
+  gap: 0.45rem;
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+  font-family: "Space Mono", "Geist Mono", monospace;
+  font-weight: 700;
   text-transform: uppercase;
-  box-shadow:
-    inset -2px -2px 0 #0b071b,
-    inset 2px 2px 0 rgba(204, 199, 203, 0.12),
-    3px 3px 0 #05030d;
-  transition: border-color 120ms steps(2), color 120ms steps(2), background-color 120ms steps(2);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
 }
 
-.pixel-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.nb-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-color);
 }
 
-.pixel-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow:
-    inset 2px 2px 0 #0b071b,
-    1px 1px 0 #05030d;
+.nb-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--shadow-color);
 }
 
-.pixel-btn-primary {
-  background-color: var(--accent);
-  color: var(--ink-on-accent);
-  border-color: var(--gold-bright);
-  box-shadow:
-    inset -2px -2px 0 rgba(11, 7, 27, 0.45),
-    inset 2px 2px 0 rgba(255, 255, 255, 0.25),
-    3px 3px 0 #05030d;
+.nb-btn-static {
+  transition: background-color 120ms ease;
 }
 
-.pixel-btn-primary:hover {
-  background-color: var(--gold-bright);
-  color: var(--ink-on-accent);
-  border-color: var(--ink);
+/* Two-tone Press Start 2P hard pixel shadow */
+.hero-shadow-dark {
+  text-shadow: 4px 4px 0 rgba(16, 16, 16, 0.16);
 }
 
-/* Pixel horizontal divider tile */
-.pixel-divider {
-  height: 8px;
-  width: 100%;
-  background-image: url("/pixel/tiles/tile-divider-pixel.png");
-  background-repeat: repeat-x;
-  background-position: left center;
-  image-rendering: pixelated;
+html[data-theme="dark"] .hero-shadow-dark {
+  text-shadow: 4px 4px 0 rgba(74, 144, 226, 0.55);
 }
 
-.pixel-dither-bg {
-  background-image: url("/pixel/tiles/tile-checker-dither.png");
-  background-repeat: repeat;
-  image-rendering: pixelated;
+.hero-shadow-blue {
+  text-shadow: 4px 4px 0 #101010;
 }
 
-/* Segmented pixel progress bar */
-.pixel-bar-track {
-  height: 14px;
-  width: 100%;
-  background-color: var(--surface-2);
-  border: 2px solid var(--border-strong);
-  padding: 2px;
+html[data-theme="dark"] .hero-shadow-blue {
+  text-shadow: 4px 4px 0 rgba(244, 244, 240, 0.3);
 }
 
-.pixel-bar-fill {
-  height: 100%;
+/* Comic warning diagonal stripe for Boss Alert modal */
+.hazard-stripe {
   background-image: repeating-linear-gradient(
-    90deg,
-    var(--accent) 0px,
-    var(--accent) 8px,
-    var(--surface-2) 8px,
-    var(--surface-2) 10px
+    -45deg,
+    #f8e71c,
+    #f8e71c 12px,
+    #101010 12px,
+    #101010 24px
   );
 }
 
-.pixel-bar-fill-warm {
-  height: 100%;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--warm) 0px,
-    var(--warm) 8px,
-    var(--surface-2) 8px,
-    var(--surface-2) 10px
-  );
+/* Animated pixel EQ bars (active only while sequencer is playing) */
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 
-.pixel-bar-fill-muted {
-  height: 100%;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--ink-muted) 0px,
-    var(--ink-muted) 8px,
-    var(--surface-2) 8px,
-    var(--surface-2) 10px
-  );
+.eq-bar {
+  transform-origin: bottom;
 }
 
-/* Restricted focal CRT phosphor glow (only on hero CRT & primary readouts) */
-.crt-glow-text {
-  text-shadow: 0 0 8px var(--accent-glow);
+.eq-bar-active {
+  animation: eqBounce 0.42s steps(4, end) infinite;
 }
 
-/* CRT scanline + subtle edge vignette overlay */
-.crt-scanlines {
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(11, 7, 27, 0.22) 0px,
-      rgba(11, 7, 27, 0.22) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    radial-gradient(
-      circle at center,
-      transparent 68%,
-      rgba(11, 7, 27, 0.42) 100%
-    );
+/* Reversible Boss Alert glitch jitter */
+@keyframes glitchJitter {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-4px, 2px) rotate(-0.6deg); }
+  40% { transform: translate(4px, -2px) rotate(0.6deg); }
+  60% { transform: translate(-3px, -2px) rotate(-0.3deg); }
+  80% { transform: translate(3px, 2px) rotate(0.4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
 }
 
-[data-crt-scanlines="off"] .crt-scanlines {
-  display: none;
-}
-
-[data-crt-scanlines="off"] .crt-glow-text {
-  text-shadow: none;
-}
-
-@keyframes pixelBlink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-.pixel-cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1em;
-  vertical-align: -0.14em;
-  background-color: var(--accent);
-  animation: pixelBlink 1s steps(1, end) infinite;
+.boss-glitch {
+  animation: glitchJitter 0.24s steps(2, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pixel-cursor {
-    animation: none;
+  .nb-btn,
+  .nb-btn:hover,
+  .nb-btn:active {
+    transition: none;
+    transform: none;
   }
-  .crt-scanlines {
-    background: none;
+  .eq-bar-active,
+  .boss-glitch {
+    animation: none;
   }
 }
