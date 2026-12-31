@@ -219,22 +219,30 @@ export default function MeshFailoverSim() {
           </ul>
         </div>
 
-        {/* System Architecture Diagram */}
-        <div className="rw-panel-recessed overflow-x-auto bg-[#0E1014] p-3">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <p className="text-[11px] font-bold tracking-wider text-[#6A8496] uppercase">
-              SYSTEM ARCHITECTURE {"//"} DUAL-NODE MESH
-            </p>
-            <span className="text-[10px] font-bold tracking-wider text-[var(--accent-ochre)] uppercase sm:hidden">
-              SWIPE TO PAN -&gt;
+        {/* Collapsible System Architecture Diagram */}
+        <details className="rw-panel-recessed bg-[#0E1014]">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-[11px] font-bold tracking-wider text-[var(--text-secondary)] uppercase hover:text-[var(--text-primary)]">
+            <span>VIEW SYSTEM ARCHITECTURE DIAGRAM</span>
+            <span className="text-[10px] text-[var(--accent-ochre)]">
+              [ + / - ]
             </span>
+          </summary>
+          <div className="overflow-x-auto border-t border-[var(--border-muted)]/60 p-3">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="text-[11px] font-bold tracking-wider text-[#6A8496] uppercase">
+                SYSTEM ARCHITECTURE {"//"} DUAL-NODE MESH
+              </p>
+              <span className="text-[10px] font-bold tracking-wider text-[var(--accent-ochre)] uppercase sm:hidden">
+                SWIPE TO PAN -&gt;
+              </span>
+            </div>
+            <img
+              src="/assets/diagrams/alfred-homelab-mesh.svg"
+              alt="Dual-node Linux homelab architecture diagram"
+              className="h-auto w-full min-w-[680px]"
+            />
           </div>
-          <img
-            src="/assets/diagrams/alfred-homelab-mesh.svg"
-            alt="Dual-node Linux homelab architecture diagram"
-            className="h-auto w-full min-w-[680px]"
-          />
-        </div>
+        </details>
       </div>
     </section>
   );

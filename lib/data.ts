@@ -178,7 +178,7 @@ export const IDENTITY: Identity = {
   shortName: "Yazid Ata",
   roleBanner: "INF. ENG. @ UGM",
   stickerText: "YOGYAKARTA · UTC+7",
-  bio: "Information Engineering student at UGM, Yogyakarta. I build resilient dual-node Linux infrastructure at $0/mo inference cost, layered Go/Gin REST APIs, and chronological ML pipelines verified against deterministic baselines.",
+  bio: "Information Engineering student at UGM, Yogyakarta. I build resilient dual-node Linux homelabs at $0/mo inference cost, layered Go/Gin APIs, and leak-free ML pipelines.",
   affiliation: "Information Engineering @ UGM",
   institution: "Universitas Gadjah Mada (UGM)",
   location: "Yogyakarta, Indonesia",
@@ -201,15 +201,11 @@ export const ROLE_PILLS: string[] = [
 export const PROFILE_STATS: ProfileStat[] = [
   { key: "CHESS_HOLDOUT", value: "74.91%", tone: "rain" },
   { key: "MESH_COST", value: "$0.00/MO", tone: "default" },
-  { key: "FREE_MODELS", value: "90+", tone: "default" },
-  { key: "LOC", value: "YOGYAKARTA // UTC+7", tone: "default" },
   { key: "STATUS", value: "ONLINE", tone: "online" },
 ];
 
 export const TECH_ARSENAL: string[] = [
   "Go",
-  "Gin",
-  "GORM",
   "TypeScript",
   "Next.js",
   "Python",
@@ -217,8 +213,6 @@ export const TECH_ARSENAL: string[] = [
   "PostgreSQL",
   "Docker",
   "Linux",
-  "WireGuard",
-  "Tailwind CSS",
   "Redis",
   "Flutter",
 ];
@@ -251,7 +245,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     relicId: "shelter-homelab",
     techStack: ["Linux", "Docker", "WireGuard", "PostgreSQL", "pgvector", "Python"],
     featured: true,
-    labLink: "/lab",
+    labLink: "/lab#mesh",
     metrics: [
       { label: "Node A (Control Plane)", value: "3.2 GiB RAM", detail: "Orchestration runtime + multi-provider LLM router" },
       { label: "Node B (Data & Workers)", value: "3.3 GiB RAM", detail: "PostgreSQL pgvector HNSW + BM25 + Redis queue" },
@@ -648,21 +642,21 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
     title: "HOMELAB & INFRA",
     description:
       "Constrained Linux servers, multi-provider $0 LLM routing, vector/KG storage, and automated verification.",
-    items: ["Linux", "Docker", "WireGuard", "PostgreSQL", "pgvector", "Redis", "Git", "GitHub"],
+    items: ["Linux", "Docker", "WireGuard", "PostgreSQL", "pgvector", "Redis"],
   },
   {
     id: "backend",
     title: "BACKEND & WEB",
     description:
       "Handwritten layered Go/Gin APIs, TypeScript services, responsive Next.js frontends, and Flutter clients.",
-    items: ["Go", "Gin", "GORM", "JWT", "TypeScript", "Next.js", "Tailwind CSS", "Flutter", "REST APIs"],
+    items: ["Go", "Gin", "GORM", "TypeScript", "Next.js", "Flutter"],
   },
   {
     id: "ml",
     title: "MEASURED ML & DATA",
     description:
       "Chronological hold-outs, in-fold target encoding, gradient boosting, and honest failure reporting.",
-    items: ["Python", "CatBoost", "Scikit-Learn", "Pandas", "NumPy", "python-chess", "PyTorch", "Jupyter"],
+    items: ["Python", "CatBoost", "Scikit-Learn", "Pandas", "NumPy", "PyTorch"],
   },
 ];
 

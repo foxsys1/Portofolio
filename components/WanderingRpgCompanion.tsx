@@ -218,28 +218,6 @@ export function SlugBytePatrol({
         variant === "hero" ? "h-12 sm:h-14" : "h-10 sm:h-11"
       }`}
     >
-      {variant === "hero" && (
-        <div className="pointer-events-none absolute right-2 bottom-2 hidden items-center gap-1.5 text-[10px] font-bold tracking-widest text-[var(--text-secondary)] uppercase sm:flex">
-          <span
-            className="inline-block h-2 w-2"
-            style={{
-              backgroundColor: bossModalOpen
-                ? "var(--accent-rust)"
-                : deckPlaying
-                  ? "var(--accent-ochre)"
-                  : "var(--accent-rain)",
-            }}
-          />
-          <span>
-            {bossModalOpen
-              ? "SLUG-BYTE: HUDDLE"
-              : deckPlaying
-                ? "SLUG-BYTE: JAMMING"
-                : "SLUG-BYTE: CLICK TO CHAT"}
-          </span>
-        </div>
-      )}
-
       {dialogueIdx !== null && (
         <div
           role="status"

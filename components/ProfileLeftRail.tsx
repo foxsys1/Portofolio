@@ -46,16 +46,6 @@ export default function ProfileLeftRail() {
       {/* Karma-Framed Shelter Portrait + Quiet Oxidized Metal Plaque */}
       <div className="mx-auto w-full max-w-[260px] lg:mx-0 lg:max-w-none">
         <div className="rw-panel-karma overflow-hidden">
-          <div className="flex items-center gap-2 border-b-2 border-[var(--border-muted)] bg-[var(--bg-recessed)] px-3 py-1.5">
-            <span
-              aria-hidden="true"
-              className="inline-block h-2 w-2 shrink-0 bg-[var(--accent-rust)]"
-            />
-            <span className="font-rpg text-[11px] font-bold tracking-wider text-[var(--accent-ochre)] uppercase">
-              {IDENTITY.stickerText}
-            </span>
-          </div>
-
           <div className="p-2">
             <div className="group relative aspect-[3/4] w-full overflow-hidden border-2 border-[var(--border-muted)] bg-[#0A0B0D]">
               <img
@@ -69,9 +59,6 @@ export default function ProfileLeftRail() {
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-200 group-hover:opacity-100"
               />
-              <div className="pointer-events-none absolute right-2 bottom-2 border border-[var(--border-muted)] bg-[#0E1014]/90 px-2 py-0.5 font-rpg text-[10px] font-bold tracking-wider text-[var(--accent-ochre)] uppercase">
-                HOVER: LANTERN LIT
-              </div>
             </div>
           </div>
         </div>
@@ -83,10 +70,9 @@ export default function ProfileLeftRail() {
       </div>
 
       {/* Authentic Rain World Hibernation Karma & Rain-Timer Widget */}
-      <div className="rw-panel-recessed w-full px-3.5 py-3 text-center">
-          <div className="flex items-center justify-between gap-2 text-[10px] font-bold tracking-widest text-[var(--text-secondary)] uppercase">
+      <div className="rw-panel-recessed w-full px-3 py-2.5 text-center">
+          <div className="text-[10px] font-bold tracking-widest text-[var(--text-secondary)] uppercase">
             <span className="font-rpg">HIBERNATION {"//"} K-0{karma}</span>
-            <span className="text-[var(--accent-ochre)]">CLICK</span>
           </div>
 
           <div className="my-2.5 flex items-center justify-center gap-4">

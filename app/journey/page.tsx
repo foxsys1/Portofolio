@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PageTransition from "@/components/PageTransition";
 import PixelIcon from "@/components/PixelIcon";
-import { AlfredSentinelBadge } from "@/components/WanderingRpgCompanion";
 import { EXPERIENCE_LIST, IDENTITY, TOOLKIT_GROUPS } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -13,9 +12,9 @@ export const metadata: Metadata = {
 export default function JourneyPage() {
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-5 sm:px-6 sm:py-6">
         {/* Monolithic Header */}
-        <header className="space-y-4">
+        <header className="space-y-2">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <div className="rw-panel-recessed flex h-12 w-12 items-center justify-center text-[var(--accent-ochre)]">
               <PixelIcon name="calendar" size={26} />
@@ -31,9 +30,9 @@ export default function JourneyPage() {
           </p>
         </header>
 
-        {/* UGM Education Feature Card */}
+        {/* UGM Education Strip */}
         <section className="rw-panel-concrete overflow-hidden">
-          <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+          <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2">
             <span className="flex items-center gap-2 font-rpg text-xs font-bold uppercase">
               <PixelIcon name="trophy" size={16} />
               <span>EDUCATION {"//"} {IDENTITY.institution}</span>
@@ -42,40 +41,37 @@ export default function JourneyPage() {
               {IDENTITY.timezone}
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
-            <div>
-              <h2 className="font-display text-2xl leading-none text-[var(--text-primary)] sm:text-3xl">
-                {IDENTITY.affiliation}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Department of Electrical Engineering and Information Technology (DTETI),
-                Universitas Gadjah Mada, {IDENTITY.location}. Focused on backend APIs,
-                self-hosted Linux infrastructure, and disciplined machine learning.
-              </p>
-            </div>
-            <AlfredSentinelBadge size={56} compact />
+          <div className="p-4 sm:p-5">
+            <h2 className="font-display text-2xl leading-none text-[var(--text-primary)] sm:text-3xl">
+              {IDENTITY.affiliation}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Department of Electrical Engineering and Information Technology (DTETI),
+              Universitas Gadjah Mada, {IDENTITY.location}. Focused on backend APIs,
+              self-hosted Linux infrastructure, and disciplined machine learning.
+            </p>
           </div>
         </section>
 
-        <hr className="rw-divider-pipe" />
+        {/* Unified Experience & Leadership Sheet */}
+        <section
+          aria-labelledby="timeline-heading"
+          className="rw-panel-concrete overflow-hidden"
+        >
+          <div className="rw-header-strip px-4 py-2.5">
+            <h2
+              id="timeline-heading"
+              className="font-rpg text-xs font-bold tracking-wider text-[var(--text-primary)] uppercase"
+            >
+              EXPERIENCE &amp; CAMPUS LEADERSHIP
+            </h2>
+          </div>
 
-        {/* Timeline Cards (Uniform Industrial Headers) */}
-        <section aria-labelledby="timeline-heading" className="space-y-5">
-          <h2
-            id="timeline-heading"
-            className="font-rpg text-sm font-bold tracking-wider text-[var(--text-primary)] uppercase"
-          >
-            EXPERIENCE &amp; CAMPUS LEADERSHIP
-          </h2>
-
-          <div className="space-y-5 border-l-2 border-[var(--accent-ochre)] pl-5 sm:pl-7">
+          <div className="divide-y divide-dashed divide-[var(--border-muted)]/60">
             {EXPERIENCE_LIST.map((item) => (
-              <article
-                key={item.index}
-                className="rw-panel-concrete relative overflow-hidden"
-              >
-                <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2">
-                  <span className="font-rpg text-xs font-bold uppercase">
+              <article key={item.index} className="px-4 py-3.5 sm:px-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-rpg text-xs font-bold uppercase text-[var(--text-primary)] sm:text-sm">
                     [{item.index}] {item.org}
                   </span>
                   <div className="flex items-center gap-2">
@@ -90,28 +86,25 @@ export default function JourneyPage() {
                   </div>
                 </div>
 
-                <div className="p-4 sm:p-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-rpg text-base font-bold text-[var(--text-primary)]">
-                      {item.role}
-                    </h3>
-                    <span className="text-xs font-bold text-[var(--accent-rain)] uppercase">
-                      {item.context}
-                    </span>
-                  </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {item.outcome}
-                  </p>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                  <h3 className="text-xs font-bold text-[var(--accent-rain)] sm:text-sm">
+                    {item.role}
+                  </h3>
+                  <span className="text-[11px] text-[var(--text-muted)] uppercase">
+                    {item.context}
+                  </span>
                 </div>
+
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                  {item.outcome}
+                </p>
               </article>
             ))}
           </div>
         </section>
 
-        <hr className="rw-divider-pipe" />
-
         {/* Core Toolkit Groups */}
-        <section aria-labelledby="stack-heading" className="space-y-5">
+        <section aria-labelledby="stack-heading" className="space-y-4">
           <h2
             id="stack-heading"
             className="font-rpg text-sm font-bold tracking-wider text-[var(--text-primary)] uppercase"

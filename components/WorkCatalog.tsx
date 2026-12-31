@@ -1,28 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import {
-  WORK_CATEGORIES,
-  WORK_PROJECTS,
-  type WorkCategory,
-} from "@/lib/data";
+import { WORK_PROJECTS } from "@/lib/data";
 import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
 import ProjectWindowCard from "@/components/ProjectWindowCard";
 
+const PAGE_SIZE = 4;
+
 export default function WorkCatalog() {
-  const [category, setCategory] = useState<WorkCategory>("ALL");
+  const [page, setPage] = useState(1);
   const { sfx } = useTheme();
 
-  const filtered =
-    category === "ALL"
-      ? WORK_PROJECTS
-      : WORK_PROJECTS.filter((p) => p.category === category);
+  const totalPages = Math.ceil(WORK_PROJECTS.length / PAGE_SIZE);
+  const pageItems = WORK_PROJECTS.slice(
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE
+  );
+
+  const goToPage = (next: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, next));
+    setPage(clamped);
+    sfx("toggle");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
-    <div className="space-y-8">
-      {/* Monolithic Header (Zero Tilted Comic Stickers) */}
-      <header className="space-y-4">
+    <div className="space-y-6">
+      {/* Monolithic Header */}
+      <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <div className="rw-panel-recessed flex h-12 w-12 items-center justify-center text-[var(--accent-ochre)]">
             <PixelIcon name="folder" size={26} />
@@ -41,84 +47,63 @@ export default function WorkCatalog() {
 
       <hr className="rw-divider-pipe" />
 
-      {/* Category Filter Buttons */}
-      <div
-        role="tablist"
-        aria-label="Filter projects by category"
-        className="flex flex-wrap gap-2.5"
-      >
-        {WORK_CATEGORIES.map((cat) => {
-          const active = cat === category;
-          const count =
-            cat === "ALL"
-              ? WORK_PROJECTS.length
-              : WORK_PROJECTS.filter((p) => p.category === cat).length;
-
-          return (
-            <button
-              key={cat}
-              role="tab"
-              type="button"
-              aria-selected={active}
-              onClick={() => {
-                setCategory(cat);
-                sfx("toggle");
-              }}
-              className={`rw-btn px-3.5 py-2 text-xs ${
-                active ? "rw-btn-active" : "rw-btn-stone"
-              }`}
-            >
-              <span>{cat}</span>
-              <span
-                className={`border px-1.5 py-0.5 text-[10px] leading-none ${
-                  active
-                    ? "border-[#0A0B0D] bg-[#0A0B0D] text-[#EAE6DF]"
-                    : "border-[var(--border-muted)] bg-[var(--bg-recessed)] text-[var(--accent-ochre)]"
-                }`}
-              >
-                {count}
-              </span>
-            </button>
-          );
-        })}
+      {/* Balanced 2x2 Window Catalog */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {pageItems.map((project, idx) => (
+          <ProjectWindowCard
+            key={project.slug}
+            project={project}
+            wide={pageItems.length % 2 === 1 && idx === pageItems.length - 1}
+          />
+        ))}
       </div>
 
-      {/* Balanced 2-Column Window Catalog */}
-      {filtered.length === 0 ? (
-        <div className="rw-panel-concrete p-8 text-center">
-          <p className="font-display text-2xl text-[var(--text-primary)]">
-            NO PROJECTS IN {category}
-          </p>
+      {/* Pagination Bar */}
+      <nav
+        aria-label="Projects pagination"
+        className="flex flex-wrap items-center justify-between gap-3 pt-1"
+      >
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => {
-              setCategory("ALL");
-              sfx("click");
-            }}
-            className="rw-btn rw-btn-moss mt-4 px-4 py-2 text-xs"
+            disabled={page <= 1}
+            onClick={() => goToPage(page - 1)}
+            className="rw-btn rw-btn-stone px-3 py-2 text-xs disabled:pointer-events-none disabled:opacity-40"
           >
-            SHOW ALL ({WORK_PROJECTS.length})
+            &lt; PREV
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
+            const active = p === page;
+            return (
+              <button
+                key={p}
+                type="button"
+                aria-current={active ? "page" : undefined}
+                onClick={() => goToPage(p)}
+                className={`rw-btn px-3 py-2 text-xs tabular-nums ${
+                  active ? "rw-btn-active" : "rw-btn-stone"
+                }`}
+              >
+                [0{p}]
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            disabled={page >= totalPages}
+            onClick={() => goToPage(page + 1)}
+            className="rw-btn rw-btn-stone px-3 py-2 text-xs disabled:pointer-events-none disabled:opacity-40"
+          >
+            NEXT &gt;
           </button>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {filtered.map((project, idx) => (
-            <ProjectWindowCard
-              key={project.slug}
-              project={project}
-              wide={filtered.length % 2 === 1 && idx === filtered.length - 1}
-            />
-          ))}
-        </div>
-      )}
 
-      {/* Footer Telemetry Line */}
-      <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
-        <span className="rw-slot px-2.5 py-1 text-[var(--accent-ochre)]">[01]</span>
-        <span>
-          SHOWING {filtered.length} OF {WORK_PROJECTS.length} VERIFIED PROJECTS
+        <span className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase tabular-nums">
+          PAGE {page} OF {totalPages} {"//"} {WORK_PROJECTS.length} PROJECTS
         </span>
-      </div>
+      </nav>
     </div>
   );
 }

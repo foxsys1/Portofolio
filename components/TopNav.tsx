@@ -3,10 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SHELTER_ROUTES } from "@/lib/data";
 import { useTheme } from "@/components/ThemeProvider";
 import PixelIcon from "@/components/PixelIcon";
-import { LanternMoteBadge } from "@/components/WanderingRpgCompanion";
 
 interface NavItem {
   href: string;
@@ -28,7 +26,7 @@ const NAV_ITEMS: NavItem[] = [
 
 export default function TopNav() {
   const pathname = usePathname();
-  const { theme, toggleTheme, openBossModal, visitedShelters, sfx } = useTheme();
+  const { theme, toggleTheme, openBossModal, sfx } = useTheme();
   const [openedOnPath, setOpenedOnPath] = useState<string | null>(null);
   const menuOpen = openedOnPath === pathname;
 
@@ -88,8 +86,6 @@ export default function TopNav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <LanternMoteBadge />
-
           <button
             type="button"
             onClick={toggleTheme}
@@ -232,15 +228,6 @@ export default function TopNav() {
             </nav>
 
             <hr className="rw-divider-pipe" />
-
-            <div className="rw-panel-recessed flex items-center justify-between px-3 py-2 text-xs font-bold">
-              <span className="font-rpg text-[var(--text-secondary)] uppercase">
-                SHELTERS VISITED
-              </span>
-              <span className="text-[var(--accent-ochre)] tabular-nums">
-                {visitedShelters.length}/{SHELTER_ROUTES.length}
-              </span>
-            </div>
 
             <button
               type="button"

@@ -46,26 +46,16 @@ export default function ProjectWindowCard({
         {project.summary}
       </p>
 
-      {/* Proof Metric Strip */}
-      <div className="rw-panel-recessed mt-3 px-2.5 py-1.5 text-[11px] font-bold text-[var(--accent-rain)]">
-        {project.proofLine}
-      </div>
-
       {/* Uniform Inventory Tech Stack Slots */}
-      <div className="mt-4">
-        <p className="mb-1.5 text-[10px] font-bold tracking-widest text-[var(--text-secondary)] uppercase">
-          TECH STACK
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="rw-slot px-2 py-0.5 text-[11px] font-bold"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {project.techStack.slice(0, 4).map((tech) => (
+          <span
+            key={tech}
+            className="rw-slot px-2 py-0.5 text-[11px] font-bold"
+          >
+            {tech}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -94,7 +84,7 @@ export default function ProjectWindowCard({
         </a>
       ) : (
         <Link
-          href={project.labLink ?? "/lab"}
+          href={project.labLink ?? "/lab#mesh"}
           onClick={() => sfx("nav")}
           className="rw-btn rw-btn-stone px-3 py-2 text-xs"
         >
@@ -126,7 +116,7 @@ export default function ProjectWindowCard({
             {project.category}
           </span>
         </div>
-        <span className="rw-slot px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+        <span className="text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase">
           APP_ID: {project.appId}
         </span>
       </div>

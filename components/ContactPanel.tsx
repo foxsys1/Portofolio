@@ -82,27 +82,6 @@ export default function ContactPanel() {
           </button>
         </div>
 
-        {/* GitHub Card */}
-        <a
-          href={IDENTITY.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => sfx("click")}
-          className="rw-panel-concrete flex items-center gap-4 p-4 transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
-        >
-          <div className="rw-panel-recessed flex h-12 w-12 shrink-0 items-center justify-center text-[var(--text-primary)]">
-            <PixelIcon name="github" size={22} />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[11px] font-bold tracking-wider text-[var(--text-secondary)] uppercase">
-              GITHUB
-            </p>
-            <p className="truncate text-sm font-bold text-[var(--text-primary)]">
-              {IDENTITY.githubHandle}
-            </p>
-          </div>
-        </a>
-
         {/* Location Card */}
         <div className="rw-panel-concrete flex items-center gap-4 p-4">
           <div className="rw-panel-recessed flex h-12 w-12 shrink-0 items-center justify-center text-[var(--accent-moss)]">

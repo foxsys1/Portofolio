@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageTransition from "@/components/PageTransition";
 import PixelIcon from "@/components/PixelIcon";
-import VoxelRelicViewer from "@/components/VoxelRelicViewer";
+import CaseStudyMediaTabs from "@/components/CaseStudyMediaTabs";
 import { KARMA_ICONS, WORK_PROJECTS, getRelicById } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -43,7 +43,7 @@ export default async function ProjectDetailPage({
 
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-5 sm:px-6 sm:py-6">
         {/* Top Back Row */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -53,10 +53,6 @@ export default async function ProjectDetailPage({
             <PixelIcon name="arrow-left" size={14} />
             <span>BACK TO PROJECTS</span>
           </Link>
-
-          <span className="rw-slot px-3 py-1 text-xs font-bold text-[var(--accent-ochre)]">
-            $ cat /builds/{project.slug}.md
-          </span>
         </div>
 
         {/* Main Shelter Sheet Header + Banner */}
@@ -80,7 +76,7 @@ export default async function ProjectDetailPage({
             </span>
           </div>
 
-          <div className="space-y-6 p-5 sm:p-8">
+          <div className="space-y-5 p-5 sm:p-6">
             <div className="space-y-3">
               <span className="rw-slot px-2.5 py-1 font-rpg text-[11px] font-bold text-[var(--accent-ochre)] uppercase">
                 {project.badge}
@@ -177,85 +173,8 @@ export default async function ProjectDetailPage({
           </div>
         </article>
 
-        {/* Matching Interactive 3D Model Showcase */}
-        <section className="rw-panel-concrete overflow-hidden">
-          <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
-            <span className="flex items-center gap-2 font-rpg text-xs font-bold uppercase">
-              <PixelIcon name="cpu" size={15} />
-              <span>INTERACTIVE MODEL {"//"} {relic.name}</span>
-            </span>
-            <span className="rw-slot px-2 py-0.5 text-[10px] font-bold text-[var(--accent-ochre)]">
-              DRAG TO ORBIT
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 p-4 sm:p-6 md:grid-cols-12 md:items-center">
-            <div className="md:col-span-7">
-              <VoxelRelicViewer
-                glbSrc={relic.glbSrc}
-                posterSrc={relic.posterSrc}
-                alt={relic.name}
-                accent={relic.accent}
-                heightClass="h-[270px] sm:h-[320px]"
-              />
-            </div>
-            <div className="space-y-3 md:col-span-5">
-              <span className="rw-slot px-2 py-0.5 text-[10px] font-bold text-[var(--accent-ochre)] uppercase">
-                {relic.subtitle}
-              </span>
-              <h2 className="font-display text-2xl leading-none text-[var(--text-primary)]">
-                {relic.name}
-              </h2>
-              <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                {relic.lore}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {relic.specs.map((spec) => (
-                  <span
-                    key={spec}
-                    className="rw-slot px-2 py-0.5 text-[10px] font-bold"
-                  >
-                    {spec}
-                  </span>
-                ))}
-              </div>
-              <div className="pt-2">
-                <Link
-                  href="/lab"
-                  className="rw-btn rw-btn-stone px-3.5 py-2 text-[11px]"
-                >
-                  <PixelIcon name="zap" size={14} />
-                  <span>OPEN SYSTEMS LAB</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* System Architecture Diagram */}
-        <section className="rw-panel-concrete overflow-hidden">
-          <div className="rw-header-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2">
-            <span className="flex items-center gap-2 font-rpg text-xs font-bold uppercase">
-              <PixelIcon name="cpu" size={15} />
-              <span>SYSTEM ARCHITECTURE</span>
-            </span>
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase">
-                {project.category}
-              </span>
-              <span className="text-[10px] font-bold tracking-wider text-[var(--accent-ochre)] uppercase sm:hidden">
-                SWIPE TO PAN -&gt;
-              </span>
-            </div>
-          </div>
-          <div className="overflow-x-auto bg-[#0A0B0D] p-4">
-            <img
-              src={project.diagramSrc}
-              alt={project.diagramAlt}
-              className="h-auto w-full min-w-[660px]"
-            />
-          </div>
-        </section>
+        {/* Streamlined Media Tabs: Architecture (default) & Lazy 3D Model */}
+        <CaseStudyMediaTabs project={project} relic={relic} />
 
         {/* 2x2 Narrative Breakdown (Uniform Industrial Headers) */}
         <section className="grid grid-cols-1 gap-5 md:grid-cols-2">

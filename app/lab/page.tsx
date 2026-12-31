@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import PageTransition from "@/components/PageTransition";
-import RelicChamberSection from "@/components/RelicChamberSection";
-import MeshFailoverSim from "@/components/MeshFailoverSim";
-import MlBenchmarkBench from "@/components/MlBenchmarkBench";
+import LabWorkbench from "@/components/LabWorkbench";
 import PixelIcon from "@/components/PixelIcon";
 
 export const metadata: Metadata = {
@@ -14,8 +12,8 @@ export const metadata: Metadata = {
 export default function LabPage() {
   return (
     <PageTransition>
-      <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
-        <header className="space-y-4">
+      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-5 sm:px-6 sm:py-6">
+        <header className="space-y-2">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <div className="rw-panel-recessed flex h-12 w-12 items-center justify-center text-[var(--accent-moss)]">
               <PixelIcon name="zap" size={26} />
@@ -33,10 +31,7 @@ export default function LabPage() {
 
         <hr className="rw-divider-pipe" />
 
-        <RelicChamberSection mode="forge" />
-        <hr className="rw-divider-pipe" />
-        <MeshFailoverSim />
-        <MlBenchmarkBench />
+        <LabWorkbench />
       </div>
     </PageTransition>
   );
