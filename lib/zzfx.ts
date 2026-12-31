@@ -331,10 +331,24 @@ export function playChiptuneNote(
   osc.stop(now + Math.max(0.05, durationSec + 0.02));
 }
 
-export interface ChiptuneTrack {
+export interface BaseDeckTrack {
   id: string;
   title: string;
   subtitle: string;
+  coverUrl: string;
+  coverAlt: string;
+  coverPixelated: boolean;
+}
+
+export interface AudioDeckTrack extends BaseDeckTrack {
+  kind: "audio";
+  audioUrl: string;
+  startOffsetSec: number;
+  durationSec: number;
+}
+
+export interface ChiptuneDeckTrack extends BaseDeckTrack {
+  kind: "chiptune";
   bpm: number;
   melody: number[];
   bass: number[];
@@ -342,11 +356,60 @@ export interface ChiptuneTrack {
   bassWave: OscillatorType;
 }
 
-export const CHIPTUNE_TRACKS: ChiptuneTrack[] = [
+export type DeckTrack = AudioDeckTrack | ChiptuneDeckTrack;
+export type ChiptuneTrack = DeckTrack;
+
+export const DECK_TRACKS: DeckTrack[] = [
+  {
+    id: "estranged-solo",
+    kind: "audio",
+    title: "ESTRANGED (GUITAR SOLO)",
+    subtitle: "GUNS N' ROSES // USE YOUR ILLUSION II",
+    audioUrl:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/cd/66/88cd663e-6e81-973c-4d78-b0fbd46a8bbb/mzaf_7039512846041747701.plus.aac.p.m4a",
+    startOffsetSec: 11,
+    durationSec: 30,
+    coverUrl:
+      "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/db/8e/35/db8e356d-76e8-1e10-d7cb-87870bdbfad2/18UMGIM31437.rgb.jpg/600x600bb.jpg",
+    coverAlt: "Guns N' Roses Use Your Illusion II album cover",
+    coverPixelated: false,
+  },
+  {
+    id: "estranged-live-full",
+    kind: "audio",
+    title: "ESTRANGED (LIVE '87-'93)",
+    subtitle: "GUNS N' ROSES // PIANO INTRO -> SOLO",
+    audioUrl:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/cd/66/88cd663e-6e81-973c-4d78-b0fbd46a8bbb/mzaf_7039512846041747701.plus.aac.p.m4a",
+    startOffsetSec: 0,
+    durationSec: 30,
+    coverUrl:
+      "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cf/d7/0a/cfd70aa5-a0e7-e474-9f49-896d08290c4b/00606949055127.rgb.jpg/600x600bb.jpg",
+    coverAlt: "Guns N' Roses Live Era 87-93 album cover",
+    coverPixelated: false,
+  },
+  {
+    id: "estranged-studio",
+    kind: "audio",
+    title: "ESTRANGED (STUDIO CUT)",
+    subtitle: "GUNS N' ROSES // 2022 REMASTER",
+    audioUrl:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/e2/15/39e21572-f373-1e8f-83dc-35c766b1ec87/mzaf_9900317874481934645.plus.aac.p.m4a",
+    startOffsetSec: 0,
+    durationSec: 30,
+    coverUrl:
+      "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/c9/f3/b6/c9f3b617-28ac-7c38-36c0-0fdc20dd8400/22UMGIM84637.rgb.jpg/600x600bb.jpg",
+    coverAlt: "Guns N' Roses Use Your Illusion II 2022 Remaster cover",
+    coverPixelated: false,
+  },
   {
     id: "laptopold-mod",
+    kind: "chiptune",
     title: "LAPTOPOLD_8BIT.MOD",
     subtitle: "$0 MESH // 90+ MODELS · 2 NODES",
+    coverUrl: "/assets/pixel-pop/mascot-alfred.png",
+    coverAlt: "Alfred pixel mascot cover portrait",
+    coverPixelated: true,
     bpm: 138,
     leadWave: "square",
     bassWave: "triangle",
@@ -355,8 +418,12 @@ export const CHIPTUNE_TRACKS: ChiptuneTrack[] = [
   },
   {
     id: "bgp-failover",
+    kind: "chiptune",
     title: "BGP_FAILOVER_BEAT",
     subtitle: "429 DETECTED -> REROUTE IN 12ms",
+    coverUrl: "/assets/pixel-pop/banner-alfred-mesh.png",
+    coverAlt: "Alfred multi-node mesh pixel cover portrait",
+    coverPixelated: true,
     bpm: 152,
     leadWave: "sawtooth",
     bassWave: "square",
@@ -365,8 +432,12 @@ export const CHIPTUNE_TRACKS: ChiptuneTrack[] = [
   },
   {
     id: "lichess-endgame",
+    kind: "chiptune",
     title: "LICHESS_ENDGAME_LOOP",
     subtitle: "CATBOOST 0.7491 // DATED HOLD-OUT",
+    coverUrl: "/assets/pixel-pop/banner-chess-ml.png",
+    coverAlt: "Lichess endgame ML pixel cover portrait",
+    coverPixelated: true,
     bpm: 124,
     leadWave: "triangle",
     bassWave: "triangle",
@@ -375,8 +446,12 @@ export const CHIPTUNE_TRACKS: ChiptuneTrack[] = [
   },
   {
     id: "yogya-midnight",
+    kind: "chiptune",
     title: "YOGYA_MIDNIGHT_CHIP",
     subtitle: "UTC+7 WIB // DUNE-API & GO/GIN SESSION",
+    coverUrl: "/assets/pixel-pop/banner-dune-api.png",
+    coverAlt: "Dune API pixel cover portrait",
+    coverPixelated: true,
     bpm: 118,
     leadWave: "square",
     bassWave: "triangle",
@@ -384,3 +459,5 @@ export const CHIPTUNE_TRACKS: ChiptuneTrack[] = [
     bass: [36, 36, 43, 43, 45, 45, 40, 40, 38, 38, 41, 41, 43, 43, 43, 36],
   },
 ];
+
+export const CHIPTUNE_TRACKS = DECK_TRACKS;
